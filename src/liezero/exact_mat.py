@@ -162,6 +162,11 @@ class IntMat:
             lines.append(f"[ {cells} ]")
         return "\n".join(lines)
 
+    def _repr_html_(self) -> str:
+        from .visuals import show_matrix
+
+        return show_matrix(self)._repr_html_()
+
 
 def zero_mat(nrows: int, ncols: int | None = None) -> IntMat:
     """Construct an exact nrows x ncols zero matrix (square if ncols is omitted)."""

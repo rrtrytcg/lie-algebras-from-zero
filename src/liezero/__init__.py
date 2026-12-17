@@ -34,10 +34,20 @@ from .graders import (
     check_m1_ex3,
     check_m1_ex4,
 )
+from .visuals import (
+    VisualHTML,
+    show_book_comparison,
+    show_book_moves,
+    show_cyclic_wheel,
+    show_k2_relay,
+    show_k2_vs_sl2,
+    show_matrix,
+)
 
 __all__ = [
     "IntMat",
     "GradeResult",
+    "VisualHTML",
     "apply_move",
     "commutator",
     "zero_mat",
@@ -64,4 +74,10 @@ __all__ = [
     "check_m1_ex2",
     "check_m1_ex3",
     "check_m1_ex4",
+    "show_book_comparison",
+    "show_book_moves",
+    "show_cyclic_wheel",
+    "show_k2_relay",
+    "show_k2_vs_sl2",
+    "show_matrix",
 ]
