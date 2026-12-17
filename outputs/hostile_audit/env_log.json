@@ -1,0 +1,8 @@
+{
+  "os": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python_version": "3.14.4 (main, Apr  7 2026, 13:13:20) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "pinned_seeds": "none (all local checks deterministic/exhaustive)",
+  "python_flint_installed_locally": false,
+  "jupyterlite_build_executed_locally": false
+}

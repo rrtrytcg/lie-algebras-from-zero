@@ -1,0 +1,20 @@
+protocol: MESHUGAH-1.1 + PED
+target: "module_00_why_symmetry / v0.1.0-alpha.1 / uncommitted-local-slice"
+artifacts_available: ["text", "python", "notebook"]
+browser_runtime: "jupyterlite-core>=0.8.0,<0.9.0 + jupyterlite-pyodide-kernel 0.8.8 + python-flint>=0.9.0 (configured; browser smoke test pending CI/browser execution)"
+ci_audit_runtime: "macOS arm64, Python 3.14.4 (stdlib exact-integer engine), zero random seeds (exhaustive)"
+headline_claims_verified: "2 / 3 (M0-C01, M0-C03 verified; M0-MOT pending human beginner test)"
+ledger_coverage: "7 verified / 9 total, including displayed identities and answer keys"
+verified_clean_breakdown: "7 exhaustive, 0 sampled, 0 prose-audited"
+auditor_judgment_calls: "4 items: 3 LaTeX<->Code convention mappings (docs/convention_map.md sec. 2), 1 PED bibliographic-line exclusion (audit/ped_checker.py)"
+mutation_testing: "12 killed / 0 equivalent / 0 insensitive"
+could_not_verify_count: "2 items (M0-CIT1 primary-text section numbers; Day-0 Pyodide browser smoke test)"
+terms_before_definition: 0
+code_symbols_before_intro: 0
+learner_tests: "0 learners tested yet (awaiting >=1 no-background tester under Section 9 two-part Motivation 'Why' rubric)"
+findings:
+  P0: 0
+  P1_headline_escalated: 0
+  P1_standard: 0
+  P2: 0
+verdict: "INCOMPLETE AUDIT (NO P0 FOUND)"

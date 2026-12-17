@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this course, its notebooks, or its exact-arithmetic verification engine, please cite it as below."
+title: "Lie Algebras from Zero: An Interactive, Computation-First Course"
+type: software
+authors:
+  - family-names: Menet
+    given-names: Julien
+    email: julienmenet57@gmail.com
+    affiliation: "Independent researcher, Singapore"
+repository-code: "https://github.com/rrtrytcg/lie-algebras-from-zero"
+url: "https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=START_HERE.ipynb"
+license: MIT
+version: "0.1.0-alpha.1"
+date-released: "2026-12-18"
+keywords:
+  - "Lie algebras"
+  - "graph Lie algebras"
+  - "Dani-Mainkar graph Lie algebras"
+  - "exact arithmetic"
+  - "interactive mathematics"
+  - "JupyterLite"
+  - "Pyodide"
+  - "MESHUGAH-1.1"
+references:
+  - type: article
+    title: "The Vicinal Preorder Dictionary for Dani–Mainkar Graph Lie Algebras: Derivations, Biderivations, and the Leger–Luks Tower"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    identifiers:
+      - type: other
+        value: "arXiv:2612.26226"
+        description: "arXiv preprint (math.CO, math.RA)"
+    url: "https://arxiv.org/abs/2612.26226"

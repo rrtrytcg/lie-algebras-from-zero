@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "protocol": "MESHUGAH-1.1-PED",
+  "terms": [
+    {
+      "id": "symmetry",
+      "term": "symmetry",
+      "aliases": ["symmetries"],
+      "introduced_in": 0,
+      "motivation_why": "Lets us study transformations that preserve an object's shape or structure without changing what the object is.",
+      "definition": "A move or transformation that leaves an object's essential shape or structure intact (for example, turning a book by 90 degrees without bending or tearing it)."
+    },
+    {
+      "id": "composition",
+      "term": "composition",
+      "aliases": ["compose", "composing"],
+      "introduced_in": 0,
+      "motivation_why": "Lets us combine two moves one after another into a single combined move.",
+      "definition": "Doing one transformation and then immediately doing a second transformation. Order matters: doing B then A can give a different result from doing A then B."
+    },
+    {
+      "id": "commute",
+      "term": "commute",
+      "aliases": ["commuting", "commutative", "non-commutative"],
+      "introduced_in": 0,
+      "motivation_why": "Tells us whether the order in which we apply two moves changes the final outcome.",
+      "definition": "Two moves commute when doing A then B ends in the exact same state as doing B then A. If the two orders disagree, they fail to commute."
+    },
+    {
+      "id": "bracket",
+      "term": "bracket",
+      "aliases": ["commutator bracket"],
+      "introduced_in": 0,
+      "motivation_why": "Captures the exact leftover created when two infinitesimal moves fail to commute, turning order-sensitivity into a concrete calculation.",
+      "definition": "Written [A, B], the operation that measures the leftover difference between composing A and B in the two possible orders: [A, B] = A B - B A."
+    },
+    {
+      "id": "exact-integer-arithmetic",
+      "term": "exact integer arithmetic",
+      "aliases": ["exact integers"],
+      "introduced_in": 0,
+      "motivation_why": "Eliminates floating-point rounding errors so a zero leftover is genuinely zero, never 1e-16.",
+      "definition": "Computing exclusively with whole numbers (..., -2, -1, 0, 1, 2, ...) without decimal approximations."
+    },
+    {
+      "id": "vector",
+      "term": "vector",
+      "aliases": ["vectors", "state vector"],
+      "introduced_in": 1,
+      "motivation_why": "Packages a list of numbers (like a point's x, y, z coordinates) into one object that an action can move.",
+      "definition": "An ordered list of numbers representing a state or position, such as (x, y, z), written as a column when a matrix acts on it."
+    },
+    {
+      "id": "matrix",
+      "term": "matrix",
+      "aliases": ["matrices"],
+      "introduced_in": 1,
+      "motivation_why": "Turns a linear action (like a rotation, shear, or shift) into a concrete grid of numbers we can multiply and subtract.",
+      "definition": "A rectangular grid of numbers that encodes a rule for transforming one vector into another."
+    },
+    {
+      "id": "matrix-multiplication",
+      "term": "matrix multiplication",
+      "aliases": ["matrix product"],
+      "introduced_in": 1,
+      "motivation_why": "Computes the single matrix representing two actions done one after another.",
+      "definition": "The operation A B whose action on any vector v equals applying B first and then A: (A B) v = A(B v)."
+    },
+    {
+      "id": "commutator",
+      "term": "commutator",
+      "aliases": ["commutators"],
+      "introduced_in": 1,
+      "motivation_why": "Measures exactly how badly two matrices fail to commute: it is zero if and only if AB = BA.",
+      "definition": "For two square matrices A and B of the same size, the matrix [A, B] = A B - B A."
+    },
+    {
+      "id": "strictly-upper-triangular",
+      "term": "strictly upper-triangular",
+      "aliases": ["strictly upper triangular"],
+      "introduced_in": 1,
+      "motivation_why": "Produces actions that always step forward and eventually die out to zero, giving our simplest non-commutative algebra.",
+      "definition": "A square matrix whose entries on and below the main diagonal are all 0; only entries strictly above the diagonal can be nonzero."
+    },
+    {
+      "id": "graph",
+      "term": "graph",
+      "aliases": ["simple graph"],
+      "introduced_in": 1,
+      "motivation_why": "Gives a visual blueprint (dots and connecting lines) whose connections encode which basis moves have a nonzero commutator.",
+      "definition": "A collection of dots (vertices) together with lines (edges) connecting pairs of distinct vertices."
+    },
+    {
+      "id": "heisenberg-algebra",
+      "term": "Heisenberg algebra",
+      "aliases": ["Heisenberg"],
+      "introduced_in": 1,
+      "motivation_why": "Our running benchmark example: the simplest non-commutative algebra where the leftover [X, Y] = Z commutes with everything.",
+      "definition": "The 3-dimensional algebra spanned by 3x3 strictly upper-triangular matrices X, Y, Z with [X, Y] = Z and [X, Z] = [Y, Z] = 0; also the graph Lie algebra of a single edge K_2."
+    },
+    {
+      "id": "sl2",
+      "term": "sl_2",
+      "aliases": ["\\mathfrak{sl}_2"],
+      "introduced_in": 1,
+      "motivation_why": "Provides an immediate contrast to Heisenberg: taking repeated commutators here never dies out to zero.",
+      "definition": "The 3-dimensional algebra of 2x2 matrices with diagonal entries summing to zero (trace 0), spanned by H, E, F with [H, E] = 2E, [H, F] = -2F, and [E, F] = H."
+    },
+    {
+      "id": "lie-algebra",
+      "term": "Lie algebra",
+      "aliases": ["Lie algebras"],
+      "introduced_in": 2,
+      "motivation_why": "Extracts the three minimal rules (bilinearity, alternation, Jacobi) that any consistent commutator system must obey.",
+      "definition": "A vector space (or module over Z) equipped with a bilinear bracket satisfying [x, x] = 0 and the Jacobi identity."
+    },
+    {
+      "id": "jacobi-identity",
+      "term": "Jacobi identity",
+      "aliases": ["Jacobi"],
+      "introduced_in": 2,
+      "motivation_why": "Guarantees that bracket leftovers remain consistent when combining three moves.",
+      "definition": "The identity [x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0 for all elements x, y, z."
+    },
+    {
+      "id": "strict-alternation",
+      "term": "strict alternation",
+      "aliases": ["alternating"],
+      "introduced_in": 2,
+      "motivation_why": "Forces every element to have zero bracket with itself even in characteristic 2 where x = -x.",
+      "definition": "The axiom [x, x] = 0 for all x."
+    },
+    {
+      "id": "ideal",
+      "term": "ideal",
+      "aliases": ["ideals"],
+      "introduced_in": 3,
+      "motivation_why": "Identifies the exact sub-parts you can safely collapse to zero without breaking the bracket.",
+      "definition": "A subspace I such that [x, y] stays in I whenever x is anywhere in the algebra and y is in I."
+    },
+    {
+      "id": "center",
+      "term": "center",
+      "aliases": ["central"],
+      "introduced_in": 3,
+      "motivation_why": "Collects the invisible elements that commute with every move in the algebra.",
+      "definition": "The set of all elements z such that [z, x] = 0 for every element x in the algebra."
+    },
+    {
+      "id": "nilpotent",
+      "term": "nilpotent",
+      "aliases": ["nilpotency", "2-step nilpotent"],
+      "introduced_in": 4,
+      "motivation_why": "Measures whether taking repeated commutators eventually collapses completely to zero.",
+      "definition": "An algebra whose lower central series reaches {0} after finitely many steps."
+    },
+    {
+      "id": "graph-lie-algebra",
+      "term": "graph Lie algebra",
+      "aliases": ["graph Lie algebras", "Dani-Mainkar"],
+      "introduced_in": 5,
+      "motivation_why": "Turns any simple graph G into a 2-step nilpotent algebra n_G whose algebraic properties mirror the graph's combinatorics.",
+      "definition": "The 2-step nilpotent Lie algebra n_G spanned by vertices and oriented edges of G with [v_u, v_v] = e_{uv} for edges u < v."
+    },
+    {
+      "id": "derivation",
+      "term": "derivation",
+      "aliases": ["derivations"],
+      "introduced_in": 6,
+      "motivation_why": "Captures infinitesimal symmetries of the multiplication table itself.",
+      "definition": "A linear map D satisfying the product rule D([x, y]) = [D(x), y] + [x, D(y)]."
+    },
+    {
+      "id": "vicinal-preorder",
+      "term": "vicinal preorder",
+      "aliases": ["vicinal"],
+      "introduced_in": 6,
+      "motivation_why": "Reads the degree-0 derivations of a graph Lie algebra directly off vertex neighborhoods.",
+      "definition": "The relation w <=_G u defined by N_G(w) subseteq N_G[u]."
+    },
+    {
+      "id": "cohomology",
+      "term": "cohomology",
+      "aliases": ["H^2_CE", "cocycle", "coboundary"],
+      "introduced_in": 7,
+      "motivation_why": "Filters out fake coordinate relabelings to count only genuinely new nearby algebras.",
+      "definition": "The quotient of cocycles (valid infinitesimal bracket tweaks) modulo coboundaries (trivial basis changes)."
+    },
+    {
+      "id": "smith-normal-form",
+      "term": "Smith Normal Form",
+      "aliases": ["SNF"],
+      "introduced_in": 8,
+      "motivation_why": "Diagonalizes an integer matrix without using fractions, revealing torsion primes that rational arithmetic misses.",
+      "definition": "The unique diagonal form D = U M V of an integer matrix M with unimodular integer matrices U, V and d_1 | d_2 | ... | d_r."
+    }
+  ]
+}

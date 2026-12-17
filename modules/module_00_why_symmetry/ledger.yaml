@@ -1,0 +1,111 @@
+module: module_00_why_symmetry
+title: "Module 0: Why symmetry?"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M0-C01
+    statement: "On (1, 0, 0), applying R_x then R_y yields (0, 0, -1), while applying R_y then R_x yields (0, 1, 0), so R_x and R_y do not commute."
+    location: "lesson.md#sec-1; notebook.ipynb#m0-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Discrete 6-face labeled cube permutation model in S_6 (no matrix multiplication)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: face-permutation model matches R_x then R_y -> (0, 0, -1) and R_y then R_x -> (0, 1, 0) on all 6 signed axes"
+    status: computationally verified
+
+  - id: M0-C02
+    statement: "All entries of R_x, R_y, R_z and L_x, L_y, L_z lie in {-1, 0, 1} (exact integer arithmetic, zero floats)."
+    location: "lesson.md#sec-2,sec-3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Exhaustive inspection of all 54 entries across the 6 matrices plus runtime float-rejection test"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: 54/54 entries in {-1, 0, 1} and exact int type"
+    status: computationally verified
+
+  - id: M0-C03
+    statement: "Cyclic brackets of infinitesimal rotation generators satisfy [L_x, L_y] = L_z, [L_y, L_z] = L_x, [L_z, L_x] = L_y."
+    location: "lesson.md#sec-3; notebook.ipynb#m0-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "3D vector cross-product operator representation v |-> e_i x v tested on standard basis {e_1, e_2, e_3}"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: cross-product composition matches cyclic brackets on all basis vectors"
+    status: computationally verified
+
+  - id: M0-C04
+    statement: "Reversing bracket order negates the result: [L_y, L_x] = -L_z and [L_x, L_y] + [L_y, L_x] = 0."
+    location: "lesson.md#sec-3; notebook.ipynb#m0-ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "3D vector cross-product operator representation on {e_1, e_2, e_3}"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: [L_y, L_x] = -L_z and sum is identically 0"
+    status: computationally verified
+
+  - id: M0-EX1
+    statement: "Exercise 1 answer key and auto-grader check_m0_ex1((0, 0, -1), (0, 1, 0))."
+    location: "notebook.ipynb#m0-ex1; src/liezero/graders.py:check_m0_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent face-permutation key + mutation suite (swapped args, wrong coords, floats)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M0-EX2
+    statement: "Exercise 2 answer key and auto-grader check_m0_ex2(L_z, L_x, L_y)."
+    location: "notebook.ipynb#m0-ex2; src/liezero/graders.py:check_m0_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent cross-product key + mutation suite (sign flips, cyclic shifts, zero matrix)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M0-EX3
+    statement: "Exercise 3 answer key and auto-grader check_m0_ex3(-L_z, zero_mat(3, 3))."
+    location: "notebook.ipynb#m0-ex3; src/liezero/graders.py:check_m0_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent cross-product key + mutation suite (positive L_z, nonzero sum, wrong shape)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M0-MOT
+    statement: "Headline Motivation 'Why': 3D rotations fail to commute when order is reversed, so listing moves loses information; the bracket [A, B] captures the exact leftover difference between the two orders as a concrete move."
+    location: "lesson.md#sec-1,sec-3,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check (preceding problem present) + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M0-CIT1
+    statement: "Textbook anchor: Erdmann-Wildon Introduction (and Hall optional geometry) exact section/page numbers."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: chapter title confirmed via TOC; exact section/page numbers not inspected from primary text"
+    status: drafted

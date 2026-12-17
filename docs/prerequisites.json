@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "modules": [
+    {
+      "id": 0,
+      "slug": "module_00_why_symmetry",
+      "title": "Module 0: Why symmetry?",
+      "prerequisites": [],
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "IntMat",
+        "R_x",
+        "R_y",
+        "R_z",
+        "L_x",
+        "L_y",
+        "L_z",
+        "apply_move",
+        "commutator",
+        "check_m0_ex1",
+        "check_m0_ex2",
+        "check_m0_ex3"
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "module_01_matrices_commutators_k2",
+      "title": "Module 1: Matrices as actions, commutators, and your first graph",
+      "prerequisites": [0],
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "K2_X",
+        "K2_Y",
+        "K2_Z",
+        "SL2_H",
+        "SL2_E",
+        "SL2_F",
+        "zero_mat",
+        "is_zero",
+        "check_m1_ex1",
+        "check_m1_ex2",
+        "check_m1_ex3",
+        "check_m1_ex4"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "module_02_what_a_lie_algebra_is",
+      "title": "Module 2: What a Lie algebra is",
+      "prerequisites": [1],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 3,
+      "slug": "module_03_subalgebras_ideals_center",
+      "title": "Module 3: Subalgebras, ideals, quotients, and the center",
+      "prerequisites": [2],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 4,
+      "slug": "module_04_derived_lower_central_series",
+      "title": "Module 4: Derived and lower central series",
+      "prerequisites": [3],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 5,
+      "slug": "module_05_graph_lie_algebras",
+      "title": "Module 5: Graph Lie algebras",
+      "prerequisites": [4],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 6,
+      "slug": "module_06_derivations",
+      "title": "Module 6: Derivations (symmetries of the bracket)",
+      "prerequisites": [5],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 7,
+      "slug": "module_07_deformations_h2",
+      "title": "Module 7: Nearby algebras and obstructions (H^2_CE)",
+      "prerequisites": [6],
+      "status": "planned",
+      "code_symbols_introduced": []
+    },
+    {
+      "id": 8,
+      "slug": "module_08_rigidity_lattices_k3",
+      "title": "Module 8: Rigidity, integral lattices, and the k = 3 frontier",
+      "prerequisites": [7],
+      "status": "planned",
+      "code_symbols_introduced": []
+    }
+  ]
+}

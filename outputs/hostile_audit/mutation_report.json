@@ -1,0 +1,412 @@
+{
+  "protocol": "MESHUGAH-1.1 Art. IV.3",
+  "overall": {
+    "baseline_pass": 7,
+    "baseline_fail": 0,
+    "killed": 29,
+    "equivalent": 2,
+    "insensitive": 0,
+    "equivalent_unexpectedly_killed": 0
+  },
+  "by_module": {
+    "0": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 12,
+      "equivalent": 0,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "1": {
+      "baseline_pass": 4,
+      "baseline_fail": 0,
+      "killed": 17,
+      "equivalent": 2,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    }
+  },
+  "cases": [
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex1",
+      "mutant_id": "M0-EX1-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Doing R_x then R_y sends (1, 0, 0) to (0, 0, -1), whereas R_y then R_x sends it to (0, 1, 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex1",
+      "mutant_id": "M0-EX1-M1",
+      "description": "Swapped order of arguments",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "You computed the two final positions accurately, but their order is swapped.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex1",
+      "mutant_id": "M0-EX1-M2",
+      "description": "Sign flip on z-coordinate",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "after_x_then_y = (0, 0, 1) is not the final position of (1, 0, 0) after R_x then R_y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex1",
+      "mutant_id": "M0-EX1-M3",
+      "description": "Float coordinates violate C-01",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both answers must be 3-tuples of exact integers (no floats).",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex1",
+      "mutant_id": "M0-EX1-M4",
+      "description": "Both equal (false commuting claim)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "after_y_then_x = (0, 0, -1) is not the final position of (1, 0, 0) after R_y then R_x.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! The cyclic brackets close cleanly: [L_x, L_y] = L_z, [L_y, L_z] = L_x, [L_z, L_x] = L_y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-M1",
+      "description": "Sign flip on [L_x, L_y]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "At least one cyclic bracket has the opposite sign.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-M2",
+      "description": "Sign flip on [L_y, L_z]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "At least one cyclic bracket has the opposite sign.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-M3",
+      "description": "Sign flip on [L_z, L_x]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "At least one cyclic bracket has the opposite sign.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-M4",
+      "description": "Permuted cyclic targets",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[L_x, L_y] does not match the expected 3x3 matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex2",
+      "mutant_id": "M0-EX2-M5",
+      "description": "Zero matrix substituted",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[L_x, L_y] does not match the expected 3x3 matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex3",
+      "mutant_id": "M0-EX3-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Reversing order flips the sign ([L_y, L_x] = -L_z), and the two opposites cancel to 0.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex3",
+      "mutant_id": "M0-EX3-M1",
+      "description": "Forgot sign flip (+L_z)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[L_y, L_x] is not +L_z \u2014 reversing the order flips the sign.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex3",
+      "mutant_id": "M0-EX3-M2",
+      "description": "Nonzero sum (2*L_z)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[L_x, L_y] + [L_y, L_x] is not the 3x3 zero matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 0,
+      "grader": "check_m0_ex3",
+      "mutant_id": "M0-EX3-M3",
+      "description": "Wrong shape 2x2 zero matrix",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both matrices must have shape (3, 3).",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex1",
+      "mutant_id": "M1-EX1-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! K2_X @ K2_Y = K2_Z, K2_Y @ K2_X = 0, so [K2_X, K2_Y] = K2_Z.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex1",
+      "mutant_id": "M1-EX1-M1",
+      "description": "Swapped XY and YX",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "prod_xy and prod_yx are swapped.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex1",
+      "mutant_id": "M1-EX1-M2",
+      "description": "Sign flip on commutator (-Z)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "comm_xy does not equal [K2_X, K2_Y] = K2_X @ K2_Y - K2_Y @ K2_X.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex1",
+      "mutant_id": "M1-EX1-M3",
+      "description": "Claimed commutator is 0",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "comm_xy does not equal [K2_X, K2_Y] = K2_X @ K2_Y - K2_Y @ K2_X.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex2",
+      "mutant_id": "M1-EX2-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Both [K2_X, K2_Z] and [K2_Y, K2_Z] are 0 \u2014 the leftover Z commutes with everything in K_2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex2",
+      "mutant_id": "M1-EX2-M1",
+      "description": "Nonzero [X, Z]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "At least one of [K2_X, K2_Z] or [K2_Y, K2_Z] is nonzero.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex2",
+      "mutant_id": "M1-EX2-M2",
+      "description": "Nonzero [Y, Z]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "At least one of [K2_X, K2_Z] or [K2_Y, K2_Z] is nonzero.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex2",
+      "mutant_id": "M1-EX2-M3",
+      "description": "Wrong shape 2x2 zero",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "comm_xz must be a 3x3 IntMat.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex3",
+      "mutant_id": "M1-EX3-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! [H, E] = 2E, [H, F] = -2F, [E, F] = H \u2014 unlike K_2, sl_2 never dies out under repeated brackets.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex3",
+      "mutant_id": "M1-EX3-M1",
+      "description": "Missing factor 2 on [H, E]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[H, E] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex3",
+      "mutant_id": "M1-EX3-M2",
+      "description": "Sign flip on [H, F] (+2F)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[H, F] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex3",
+      "mutant_id": "M1-EX3-M3",
+      "description": "Sign flip on [E, F] (-H)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[E, F] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex3",
+      "mutant_id": "M1-EX3-M4",
+      "description": "Swapped E and F targets",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[H, E] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-BASE",
+      "description": "Valid baseline (5*K2_Z)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Your matrix (5 * K2_Z) is strictly upper-triangular, nonzero, and commutes with both K2_X and K2_Y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-EQ1",
+      "description": "Equivalent multiple (1*K2_Z)",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your matrix (1 * K2_Z) is strictly upper-triangular, nonzero, and commutes with both K2_X and K2_Y.",
+      "rationale": "Any nonzero integer multiple k*K2_Z (k in Z\\{0}) is strictly upper-triangular, nonzero, and commutes with K2_X and K2_Y."
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-EQ2",
+      "description": "Equivalent negative multiple (-7*K2_Z)",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your matrix (-7 * K2_Z) is strictly upper-triangular, nonzero, and commutes with both K2_X and K2_Y.",
+      "rationale": "Negative nonzero integer multiples of K2_Z satisfy the exact same open-ended specification."
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M1",
+      "description": "Zero matrix (trivial)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "The zero matrix commutes with everything trivially, so the prompt asks for a NONZERO matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M2",
+      "description": "Identity matrix I_3 (commutes but not strictly upper-triangular)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your matrix is not strictly upper-triangular (entries on or below the diagonal must all be 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M3",
+      "description": "K2_X (does not commute with K2_Y)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your matrix fails to commute with K2_X or K2_Y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M4",
+      "description": "K2_Y (does not commute with K2_X)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your matrix fails to commute with K2_X or K2_Y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M5",
+      "description": "K2_X + K2_Z (does not commute with K2_Y)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your matrix fails to commute with K2_X or K2_Y.",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M6",
+      "description": "Lower-triangular entry (1 at (2,0))",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your matrix is not strictly upper-triangular (entries on or below the diagonal must all be 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 1,
+      "grader": "check_m1_ex4",
+      "mutant_id": "M1-EX4-M7",
+      "description": "Wrong size 2x2 upper-triangular",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Matrix has shape (2, 2); expected (3, 3).",
+      "rationale": ""
+    }
+  ],
+  "passed": true
+}

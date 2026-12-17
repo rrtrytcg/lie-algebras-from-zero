@@ -1,0 +1,123 @@
+module: module_01_matrices_commutators_k2
+title: "Module 1: Matrices as actions, commutators, and your first graph"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M1-C01
+    statement: "For K_2 (Heisenberg) matrices X = E_12, Y = E_23, Z = E_13: X Y = Z, Y X = 0, and [X, Y] = Z."
+    location: "lesson.md#sec-2; notebook.ipynb#m1-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Direct linear-operator action on state triples (a, b, c) in Z^3 (no matrix multiplication)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: operator action matches XY=Z, YX=0, [X,Y]=Z on all basis vectors of Z^3"
+    status: computationally verified
+
+  - id: M1-C02
+    statement: "In K_2 (Heisenberg), [X, Z] = 0 and [Y, Z] = 0."
+    location: "lesson.md#sec-2; notebook.ipynb#m1-ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Direct linear-operator action on Z^3 basis"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: [X, Z] = 0 and [Y, Z] = 0 on all basis vectors"
+    status: computationally verified
+
+  - id: M1-C03
+    statement: "In sl_2(Z), [H, E] = 2E, [H, F] = -2F, and [E, F] = H."
+    location: "lesson.md#sec-3; notebook.ipynb#m1-ex3"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Differential-operator representation on homogeneous degree-1 polynomials {x, y} (H = x d/dx - y d/dy, E = x d/dy, F = y d/dx)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: differential-operator commutators match [H,E]=2E, [H,F]=-2F, [E,F]=H"
+    status: computationally verified
+
+  - id: M1-C04
+    statement: "Among 3x3 strictly upper-triangular integer matrices, the matrices commuting with both K2_X and K2_Y are exactly the integer multiples k * K2_Z."
+    location: "lesson.md#sec-4; notebook.ipynb#m1-ex4"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Exhaustive brute force over all 3x3 strictly upper-triangular matrices with entries in {-3..3} (343 matrices) + symbolic linear equations"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exactly 7 of 343 matrices commute with X and Y, all of the form k*Z (k in -3..3)"
+    status: computationally verified
+
+  - id: M1-EX1
+    statement: "Exercise 1 answer key and auto-grader check_m1_ex1(K2_Z, zero_mat(3, 3), K2_Z)."
+    location: "notebook.ipynb#m1-ex1; src/liezero/graders.py:check_m1_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent operator key + mutation suite (swapped XY/YX, sign flip, wrong shape)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M1-EX2
+    statement: "Exercise 2 answer key and auto-grader check_m1_ex2(zero_mat(3, 3), zero_mat(3, 3))."
+    location: "notebook.ipynb#m1-ex2; src/liezero/graders.py:check_m1_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent operator key + mutation suite (nonzero entry in either slot)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M1-EX3
+    statement: "Exercise 3 answer key and auto-grader check_m1_ex3(2*SL2_E, -2*SL2_F, SL2_H)."
+    location: "notebook.ipynb#m1-ex3; src/liezero/graders.py:check_m1_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent differential-operator key + mutation suite (missing factor 2, sign flip, wrong target)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: answer key verified; all injected mutants killed"
+    status: computationally verified
+
+  - id: M1-EX4
+    statement: "Exercise 4 open-ended auto-grader check_m1_ex4(candidate) accepts any nonzero k * K2_Z and rejects zero, diagonal, and non-commuting matrices."
+    location: "notebook.ipynb#m1-ex4; src/liezero/graders.py:check_m1_ex4"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite covering equivalent nonzero multiples (k=-7, k=1, k=5) and hostile mutants (0, I_3, K2_X, K2_Y, K2_X+K2_Z, 2x2)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: equivalent multiples accepted; all hostile mutants killed"
+    status: computationally verified
+
+  - id: M1-MOT
+    statement: "Headline Motivation 'Why': Testing individual states is piecemeal; matrices package actions into grids so [A, B] = AB - BA measures failure to commute globally, revealing the stark contrast between K_2 (dies out) and sl_2 (cycles forever)."
+    location: "lesson.md#sec-1,sec-3,sec-5"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check (preceding problem present) + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M1-CIT1
+    statement: "Textbook anchor: Erdmann-Wildon Chapter 1 and Appendix A exact section/theorem numbers."
+    location: "lesson.md#sec-6"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: chapter titles confirmed via TOC; exact section/theorem numbers not inspected from primary text"
+    status: drafted

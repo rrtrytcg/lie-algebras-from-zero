@@ -1,0 +1,31 @@
+{
+  "protocol": "MESHUGAH-1.1-PED",
+  "dag_errors": [],
+  "modules": [
+    {
+      "module_id": 0,
+      "slug": "module_00_why_symmetry",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
+    },
+    {
+      "module_id": 1,
+      "slug": "module_01_matrices_commutators_k2",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,59 @@
+{
+  "protocol": "MESHUGAH-1.1 Art. III",
+  "checks": [
+    {
+      "claim_id": "M0-C01",
+      "method": "S_6 signed-axis permutation model (exhaustive over 6 faces)",
+      "coverage": "exhaustive",
+      "xy_on_e1": [
+        0,
+        0,
+        -1
+      ],
+      "yx_on_e1": [
+        0,
+        1,
+        0
+      ],
+      "mismatches": [],
+      "passed": true
+    },
+    {
+      "claim_id": "M0-C02",
+      "method": "Exhaustive 54-entry audit + float/bool TypeError guard",
+      "coverage": "exhaustive",
+      "entry_count": 54,
+      "all_in_minus1_0_1": true,
+      "float_rejected": true,
+      "bool_rejected": true,
+      "passed": true
+    },
+    {
+      "claim_id": "M0-C03,M0-C04",
+      "method": "3D cross-product operator composition v |-> e_i x v (exhaustive over basis)",
+      "coverage": "exhaustive",
+      "passed": true
+    },
+    {
+      "claim_id": "M1-C01,M1-C02",
+      "method": "Direct coordinate-shift function composition on Z^3 basis",
+      "coverage": "exhaustive",
+      "passed": true
+    },
+    {
+      "claim_id": "M1-C03",
+      "method": "Differential-operator representation on homogeneous linear polynomials {x, y}",
+      "coverage": "exhaustive",
+      "passed": true
+    },
+    {
+      "claim_id": "M1-C04",
+      "method": "Exhaustive brute force over all 343 strictly upper-triangular matrices with entries in {-3..3}",
+      "coverage": "exhaustive",
+      "domain_size": 343,
+      "commuting_count": 7,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
