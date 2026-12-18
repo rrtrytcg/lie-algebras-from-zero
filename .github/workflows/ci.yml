@@ -62,7 +62,10 @@ jobs:
           test -f _output/files/START_HERE.ipynb
           test -f _output/files/smoke_test_pyodide_flint.ipynb
           test -f _output/files/modules/module_00_why_symmetry/notebook.ipynb
+          test -f _output/files/modules/module_00_why_symmetry/liezero/__init__.py
           test -f _output/files/modules/module_01_matrices_commutators_k2/notebook.ipynb
+          test -f _output/files/modules/module_01_matrices_commutators_k2/liezero/__init__.py
+          test -f _output/files/liezero/__init__.py
           test -f _output/files/src/liezero/exact_mat.py
       - name: Configure GitHub Pages
         if: github.ref == 'refs/heads/main'
