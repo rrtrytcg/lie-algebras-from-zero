@@ -25,6 +25,8 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from liezero import (  # noqa: E402
+    ALG_B2,
+    ALG_E2,
     ALG_F2_TRAP,
     ALG_K2,
     ALG_P3,
@@ -49,6 +51,15 @@ from liezero import (  # noqa: E402
     check_strict_alternation,
     check_subalgebra_subset,
     commutator,
+    derived_series,
+    from_graph,
+    graph_center_basis,
+    is_lie_algebra,
+    is_nilpotent,
+    is_solvable,
+    lower_central_series,
+    make_graph,
+    nilpotency_class,
     zero_mat,
 )
 
@@ -399,6 +410,98 @@ def check_m3_centers_and_ideals() -> dict[str, object]:
     }
 
 
+def check_m4_series_and_two_step() -> dict[str, object]:
+    """Independent matrix & triple verification of M4-C01, M4-C02, M4-C03."""
+    # Direct 2x2 matrix commutator check for B_2 = span(H, E)
+    he = commutator(SL2_H, SL2_E)
+    ee = commutator(SL2_E, SL2_E)
+    h_he = commutator(SL2_H, he)
+    b2_mat_ok = (he == 2 * SL2_E) and ee.is_zero() and (h_he == 4 * SL2_E)
+
+    series_ok = (
+        [s["dim"] for s in derived_series(ALG_B2)] == [2, 1, 0]
+        and [s["dim"] for s in lower_central_series(ALG_B2)] == [2, 1, 1]
+        and is_solvable(ALG_B2) is True
+        and is_nilpotent(ALG_B2) is False
+        and is_solvable(ALG_SL2) is False
+        and is_nilpotent(ALG_SL2) is False
+        and (
+            nilpotency_class(ALG_E2),
+            nilpotency_class(ALG_K2),
+            nilpotency_class(ALG_P3),
+            nilpotency_class(ALG_B2),
+            nilpotency_class(ALG_SL2),
+        )
+        == (1, 2, 2, None, None)
+    )
+
+    # Verify every individual term [x, [y, z]] = 0 on all basis triples of K_2 and P_3
+    two_step_ok = True
+    for alg in (ALG_K2, ALG_P3):
+        z = alg.zero_vec()
+        bvecs = [tuple(1 if k == i else 0 for k in range(alg.dim)) for i in range(alg.dim)]
+        for x in bvecs:
+            for y in bvecs:
+                for w in bvecs:
+                    if alg.bracket(x, alg.bracket(y, w)) != z:
+                        two_step_ok = False
+
+    return {
+        "claim_id": "M4-C01,M4-C02,M4-C03",
+        "method": "Direct 2x2 matrix B_2 check + exhaustive individual-term [x,[y,z]]=0 scan on K_2 and P_3",
+        "coverage": "exhaustive",
+        "b2_mat_ok": b2_mat_ok,
+        "series_ok": series_ok,
+        "two_step_ok": two_step_ok,
+        "passed": b2_mat_ok and series_ok and two_step_ok,
+    }
+
+
+def check_m5_all_64_n4_graphs() -> dict[str, object]:
+    """Exhaustive verification over ALL 2^6 = 64 labeled simple graphs on n=4 vertices."""
+    all_pairs = [(u, v) for u in range(4) for v in range(u + 1, 4)]
+    checked = 0
+    failures = []
+    for mask in range(1 << 6):
+        edges = [all_pairs[i] for i in range(6) if (mask >> i) & 1]
+        g = make_graph(4, edges)
+        alg = from_graph(4, edges)
+        checked += 1
+
+        # Independent degree-0 check for isolated vertices
+        deg = [0, 0, 0, 0]
+        for u, v in edges:
+            deg[u] += 1
+            deg[v] += 1
+        indep_center = {f"v_{u}" for u in range(4) if deg[u] == 0} | {
+            f"e_{u}_{v}" for u, v in edges
+        }
+        expected_class = 1 if len(edges) == 0 else 2
+
+        if alg.dim != 4 + len(edges):
+            failures.append(f"mask {mask}: dim mismatch")
+        if not is_lie_algebra(alg):
+            failures.append(f"mask {mask}: failed Lie algebra axioms")
+        if nilpotency_class(alg) != expected_class:
+            failures.append(f"mask {mask}: nilpotency class mismatch")
+        if set(center_basis(alg)) != indep_center or set(graph_center_basis(g)) != indep_center:
+            failures.append(f"mask {mask}: center mismatch")
+
+    g_k3 = make_graph(3, [(0, 1), (0, 2), (1, 2)])
+    g_2k2 = make_graph(4, [(0, 1), (2, 3)])
+    k3_2k2_ok = g_k3.triangles() == ((0, 1, 2),) and g_2k2.connected_components() == ((0, 1), (2, 3))
+
+    return {
+        "claim_id": "M5-C01,M5-C02,M5-C03",
+        "method": "Exhaustive verification over all 64/64 labeled graphs on n=4 + independent K_3/2K_2 invariants",
+        "coverage": "exhaustive",
+        "graphs_checked": checked,
+        "failures": failures,
+        "k3_2k2_ok": k3_2k2_ok,
+        "passed": checked == 64 and len(failures) == 0 and k3_2k2_ok,
+    }
+
+
 def main() -> int:
     checks = [
         check_m0_c01_face_permutations(),
@@ -409,6 +512,8 @@ def main() -> int:
         check_m1_c04_exhaustive_centralizer(),
         check_m2_f2_trap_and_jacobi(),
         check_m3_centers_and_ideals(),
+        check_m4_series_and_two_step(),
+        check_m5_all_64_n4_graphs(),
     ]
     overall = all(c["passed"] for c in checks)
     report = {

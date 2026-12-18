@@ -1,6 +1,8 @@
 """Lie Algebras from Zero: exact-integer course engine."""
 
 from .algebras import (
+    ALG_B2,
+    ALG_E2,
     ALG_F2_TRAP,
     ALG_K2,
     ALG_K2_F2,
@@ -14,8 +16,13 @@ from .algebras import (
     check_skew_symmetry,
     check_strict_alternation,
     check_subalgebra_subset,
+    derived_series,
     is_lie_algebra,
+    is_nilpotent,
+    is_solvable,
     jacobi_sum_mat,
+    lower_central_series,
+    nilpotency_class,
 )
 from .exact_mat import (
     IntMat,
@@ -56,6 +63,17 @@ from .graders import (
     check_m3_ex1,
     check_m3_ex2,
     check_m3_ex3,
+    check_m4_ex1,
+    check_m4_ex2,
+    check_m5_ex1,
+    check_m5_ex2,
+    check_m5_ex3,
+)
+from .graphs import (
+    SimpleGraph,
+    from_graph,
+    graph_center_basis,
+    make_graph,
 )
 from .visuals import (
     VisualHTML,
@@ -70,6 +88,7 @@ from .visuals import (
 __all__ = [
     "IntMat",
     "BasisAlgebra",
+    "SimpleGraph",
     "GradeResult",
     "VisualHTML",
     "apply_move",
@@ -87,6 +106,14 @@ __all__ = [
     "center_basis",
     "check_subalgebra_subset",
     "check_ideal_subset",
+    "derived_series",
+    "lower_central_series",
+    "is_solvable",
+    "is_nilpotent",
+    "nilpotency_class",
+    "make_graph",
+    "from_graph",
+    "graph_center_basis",
     "R_x",
     "R_y",
     "R_z",
@@ -99,6 +126,8 @@ __all__ = [
     "SL2_H",
     "SL2_E",
     "SL2_F",
+    "ALG_E2",
+    "ALG_B2",
     "ALG_K2",
     "ALG_K2_F2",
     "ALG_P3",
@@ -118,6 +147,11 @@ __all__ = [
     "check_m3_ex1",
     "check_m3_ex2",
     "check_m3_ex3",
+    "check_m4_ex1",
+    "check_m4_ex2",
+    "check_m5_ex1",
+    "check_m5_ex2",
+    "check_m5_ex3",
     "show_book_comparison",
     "show_book_moves",
     "show_cyclic_wheel",

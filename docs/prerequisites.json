@@ -92,16 +92,34 @@
       "slug": "module_04_derived_lower_central_series",
       "title": "Module 4: Derived and lower central series",
       "prerequisites": [3],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "ALG_E2",
+        "ALG_B2",
+        "derived_series",
+        "lower_central_series",
+        "is_solvable",
+        "is_nilpotent",
+        "nilpotency_class",
+        "check_m4_ex1",
+        "check_m4_ex2"
+      ]
     },
     {
       "id": 5,
       "slug": "module_05_graph_lie_algebras",
       "title": "Module 5: Graph Lie algebras",
       "prerequisites": [4],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "SimpleGraph",
+        "make_graph",
+        "from_graph",
+        "graph_center_basis",
+        "check_m5_ex1",
+        "check_m5_ex2",
+        "check_m5_ex3"
+      ]
     },
     {
       "id": 6,

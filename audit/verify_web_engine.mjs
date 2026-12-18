@@ -3,6 +3,8 @@
 
 import assert from "node:assert/strict";
 import {
+  ALG_B2,
+  ALG_E2,
   ALG_F2_TRAP,
   ALG_K2,
   ALG_P3,
@@ -20,6 +22,7 @@ import {
   SL2_E,
   SL2_F,
   SL2_H,
+  analyzeGraph,
   applyMove,
   centerBasis,
   checkIdealSubset,
@@ -28,13 +31,18 @@ import {
   checkStrictAlternation,
   checkSubalgebraSubset,
   commutator,
+  derivedSeries,
   identityMat,
+  isNilpotent,
+  isSolvable,
   isZeroMat,
   jacobiSumMat,
+  lowerCentralSeries,
   matEq,
   matMod,
   matMul,
   matScale,
+  nilpotencyClass,
 } from "../web/engine.js";
 
 // Module 0: 90-degree rotations
@@ -89,4 +97,29 @@ assert.equal(checkIdealSubset(ALG_SL2, ["H", "E"]).ok, false);
 assert.equal(checkIdealSubset(ALG_P3, ["A"]).ok, false);
 assert.equal(checkIdealSubset(ALG_P3, ["A", "e_AB"]).ok, true);
 
-console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (Modules 0-3 100% match with liezero)");
+// Module 4: derived series, lower central series, nilpotency class
+assert.deepEqual(derivedSeries(ALG_B2).map((s) => s.dim), [2, 1, 0]);
+assert.deepEqual(lowerCentralSeries(ALG_B2).map((s) => s.dim), [2, 1, 1]);
+assert.equal(isSolvable(ALG_B2), true);
+assert.equal(isNilpotent(ALG_B2), false);
+assert.equal(isSolvable(ALG_SL2), false);
+assert.equal(nilpotencyClass(ALG_E2), 1);
+assert.equal(nilpotencyClass(ALG_K2), 2);
+assert.equal(nilpotencyClass(ALG_P3), 2);
+assert.equal(nilpotencyClass(ALG_B2), null);
+
+// Module 5: general graph Lie algebras n_G (0-based 0..n-1)
+const gK3 = analyzeGraph(3, [[0, 1], [0, 2], [1, 2]]);
+assert.equal(gK3.dim, 6);
+assert.deepEqual(gK3.center, ["e_0_1", "e_0_2", "e_1_2"]);
+assert.deepEqual(gK3.triangles, [[0, 1, 2]]);
+assert.equal(gK3.nilpotencyClass, 2);
+
+const gIso = analyzeGraph(3, [[0, 1]]);
+assert.deepEqual(gIso.isolated, [2]);
+assert.deepEqual(gIso.center, ["v_2", "e_0_1"]);
+
+const g2K2 = analyzeGraph(4, [[0, 1], [2, 3]]);
+assert.deepEqual(g2K2.components, [[0, 1], [2, 3]]);
+
+console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (Modules 0-5 100% match with liezero)");

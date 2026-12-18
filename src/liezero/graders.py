@@ -5,15 +5,23 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .algebras import (
+    ALG_B2,
+    ALG_E2,
     ALG_F2_TRAP,
     ALG_K2,
     ALG_P3,
     ALG_SL2,
     check_ideal_subset,
     check_subalgebra_subset,
+    derived_series,
+    is_nilpotent,
+    is_solvable,
+    lower_central_series,
+    nilpotency_class,
 )
 from .exact_mat import IntMat, _require_int, commutator, zero_mat
 from .examples import K2_X, K2_Y, K2_Z, L_x, L_y, L_z, SL2_E, SL2_F, SL2_H
+from .graphs import SimpleGraph, from_graph, graph_center_basis, make_graph
 
 
 @dataclass(frozen=True)
@@ -504,4 +512,146 @@ def check_m3_ex3(is_subalg: object, is_ideal: object) -> GradeResult:
     return GradeResult(
         True,
         "Exact match! span(H, E) is closed on its own (subalgebra = True), but [F, H] = 2F escapes outside it (ideal = False).",
+    )
+
+
+# ===========================================================================
+# Module 4 Graders (Derived and lower central series)
+# ===========================================================================
+
+
+def check_m4_ex1(k2_nilp: object, b2_solv: object, b2_nilp: object, sl2_solv: object) -> GradeResult:
+    """Check Module 4 Exercise 1: classify K_2, B_2 = span(H, E), and sl_2."""
+    for name, val in (
+        ("k2_nilp", k2_nilp),
+        ("b2_solv", b2_solv),
+        ("b2_nilp", b2_nilp),
+        ("sl2_solv", sl2_solv),
+    ):
+        if not isinstance(val, bool):
+            return GradeResult(
+                False,
+                f"{name} must be a boolean (True or False).",
+                "Use is_nilpotent(alg) and is_solvable(alg).",
+            )
+    if k2_nilp is not True:
+        return GradeResult(False, "k2_nilp should be True.", "In K_2, g^2 = [g, [g, g]] = 0.")
+    if b2_solv is not True or b2_nilp is not False:
+        return GradeResult(
+            False,
+            "B_2 = span(H, E) is solvable (True) yet NOT nilpotent (False)!",
+            "Compare derived_series(ALG_B2) (hits 0 at step 2) vs lower_central_series(ALG_B2) (stuck at {E}).",
+        )
+    if sl2_solv is not False:
+        return GradeResult(False, "sl2_solv should be False.", "In sl_2, [g, g] = g forever.")
+    return GradeResult(
+        True,
+        "Exact match! K_2 is nilpotent, B_2 = span(H, E) separates solvable from nilpotent, and sl_2 is neither.",
+    )
+
+
+def check_m4_ex2(e2_class: object, k2_class: object, p3_class: object, b2_class: object) -> GradeResult:
+    """Check Module 4 Exercise 2: exact nilpotency classes (1, 2, 2, None)."""
+    expected = (1, 2, 2, None)
+    got = (e2_class, k2_class, p3_class, b2_class)
+    if any(isinstance(v, bool) for v in got):
+        return GradeResult(False, "Expected integers or None (not booleans).", "Call nilpotency_class(alg).")
+    if got != expected:
+        return GradeResult(
+            False,
+            f"Got nilpotency classes {got}; expected (1, 2, 2, None) for (E_2, K_2, P_3, B_2).",
+            "Call nilpotency_class on ALG_E2, ALG_K2, ALG_P3, and ALG_B2.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Abelian E_2 has class 1, both K_2 and P_3 are 2-step nilpotent (class 2), and B_2 returns None.",
+    )
+
+
+# ===========================================================================
+# Module 5 Graders (Graph Lie algebras n_G, 0-based 0..n-1)
+# ===========================================================================
+
+
+def check_m5_ex1(dim_k3: object, center_k3: object, tris_k3: object) -> GradeResult:
+    """Check Module 5 Exercise 1: triangle graph K_3 on {0, 1, 2}."""
+    if isinstance(dim_k3, bool) or dim_k3 != 6:
+        return GradeResult(
+            False,
+            f"dim_k3 = {dim_k3!r} is incorrect.",
+            "K_3 has 3 vertices (0, 1, 2) and 3 edges (0,1), (0,2), (1,2), so dim = |V| + |E| = 6.",
+        )
+    c_set = _parse_basis_names(center_k3, "center_k3")
+    if c_set != {"e_0_1", "e_0_2", "e_1_2"}:
+        return GradeResult(
+            False,
+            f"center_k3 = {center_k3!r} is incorrect.",
+            "K_3 has no isolated vertices, so its center is all 3 edges: ('e_0_1', 'e_0_2', 'e_1_2').",
+        )
+    if not isinstance(tris_k3, (list, tuple)) or tuple(tuple(t) for t in tris_k3) != ((0, 1, 2),):
+        return GradeResult(
+            False,
+            f"tris_k3 = {tris_k3!r} is incorrect.",
+            "Call g_k3.triangles(): K_3 has the single triangle (0, 1, 2).",
+        )
+    return GradeResult(
+        True,
+        "Exact match! K_3 on {0, 1, 2} yields a 6-dim 2-step nilpotent algebra with 3-dim center and 1 triangle.",
+    )
+
+
+def check_m5_ex2(center_k2_iso: object, comps_2k2: object) -> GradeResult:
+    """Check Module 5 Exercise 2: isolated vertex enters center; 2K_2 splits into 2 components."""
+    c_set = _parse_basis_names(center_k2_iso, "center_k2_iso")
+    if c_set != {"v_2", "e_0_1"}:
+        return GradeResult(
+            False,
+            f"center_k2_iso = {center_k2_iso!r} is incorrect.",
+            "For n=3 with single edge (0, 1), vertex 2 is isolated, so z(n_G) = {'v_2', 'e_0_1'}!",
+        )
+    if not isinstance(comps_2k2, (list, tuple)):
+        return GradeResult(False, "comps_2k2 must be a tuple or list of component tuples.", "Call g_2k2.connected_components().")
+    norm_comps = tuple(sorted(tuple(sorted(c)) for c in comps_2k2))
+    if norm_comps != ((0, 1), (2, 3)):
+        return GradeResult(
+            False,
+            f"comps_2k2 = {comps_2k2!r} is incorrect.",
+            "For 2K_2 on {0,1,2,3} with edges (0,1) and (2,3), the components are ((0, 1), (2, 3)).",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Isolated vertex v_2 joins the center alongside e_0_1, and 2K_2 splits cleanly into ((0, 1), (2, 3)).",
+    )
+
+
+def check_m5_ex3(user_graph: object) -> GradeResult:
+    """Open-ended Module 5 Exercise 3: build any simple graph on 4 vertices (0..3) with >= 1 triangle and 1 isolated vertex."""
+    if not isinstance(user_graph, SimpleGraph):
+        return GradeResult(
+            False,
+            f"Expected a SimpleGraph built with make_graph(4, edges); got {type(user_graph).__name__}.",
+            "Build a graph with make_graph(4, [...]).",
+        )
+    if user_graph.n != 4:
+        return GradeResult(
+            False,
+            f"Graph has {user_graph.n} vertices; expected n = 4 (vertices 0, 1, 2, 3).",
+            "Call make_graph(4, edges).",
+        )
+    if len(user_graph.triangles()) < 1:
+        return GradeResult(
+            False,
+            "Your graph has no triangle yet.",
+            "Connect 3 of the 4 vertices pairwise (3 edges) to form a triangle.",
+        )
+    if len(user_graph.isolated_vertices()) != 1:
+        return GradeResult(
+            False,
+            f"Your graph has {len(user_graph.isolated_vertices())} isolated vertices; expected exactly 1.",
+            "Leave one of the 4 vertices untouched by any edge!",
+        )
+    alg = from_graph(user_graph.n, user_graph.edges)
+    return GradeResult(
+        True,
+        f"Exact match! Your 4-vertex graph (K_3 + isolated vertex {user_graph.isolated_vertices()[0]}) gives dim(n_G) = {alg.dim}, center = {graph_center_basis(user_graph)}, and nilpotency class {nilpotency_class(alg)}.",
     )

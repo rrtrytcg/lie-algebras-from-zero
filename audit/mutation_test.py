@@ -45,7 +45,13 @@ from liezero import (  # noqa: E402
     check_m3_ex1,
     check_m3_ex2,
     check_m3_ex3,
+    check_m4_ex1,
+    check_m4_ex2,
+    check_m5_ex1,
+    check_m5_ex2,
+    check_m5_ex3,
     identity_mat,
+    make_graph,
     zero_mat,
 )
 
@@ -204,6 +210,57 @@ def run_suite() -> dict[str, object]:
     record(3, "check_m3_ex3", "M3-EX3-M3", "Swapped booleans", "killed", lambda: check_m3_ex3(False, True))
     record(3, "check_m3_ex3", "M3-EX3-M4", "Non-boolean input", "killed", lambda: check_m3_ex3("yes", "no"))
 
+    # --- Module 4 ---
+    record(4, "check_m4_ex1", "M4-EX1-BASE", "Valid baseline (True, True, False, False)", "baseline", lambda: check_m4_ex1(True, True, False, False))
+    record(4, "check_m4_ex1", "M4-EX1-M1", "Claimed K_2 not nilpotent", "killed", lambda: check_m4_ex1(False, True, False, False))
+    record(4, "check_m4_ex1", "M4-EX1-M2", "Claimed B_2 not solvable", "killed", lambda: check_m4_ex1(True, False, False, False))
+    record(4, "check_m4_ex1", "M4-EX1-M3", "Claimed B_2 nilpotent", "killed", lambda: check_m4_ex1(True, True, True, False))
+    record(4, "check_m4_ex1", "M4-EX1-M4", "Claimed sl_2 solvable", "killed", lambda: check_m4_ex1(True, True, False, True))
+    record(4, "check_m4_ex1", "M4-EX1-M5", "Non-boolean int input", "killed", lambda: check_m4_ex1(1, True, False, False))
+
+    record(4, "check_m4_ex2", "M4-EX2-BASE", "Valid baseline (1, 2, 2, None)", "baseline", lambda: check_m4_ex2(1, 2, 2, None))
+    record(4, "check_m4_ex2", "M4-EX2-M1", "Wrong E_2 class (0)", "killed", lambda: check_m4_ex2(0, 2, 2, None))
+    record(4, "check_m4_ex2", "M4-EX2-M2", "Wrong K_2 class (1)", "killed", lambda: check_m4_ex2(1, 1, 2, None))
+    record(4, "check_m4_ex2", "M4-EX2-M3", "Wrong P_3 class (3)", "killed", lambda: check_m4_ex2(1, 2, 3, None))
+    record(4, "check_m4_ex2", "M4-EX2-M4", "Claimed B_2 has class 2", "killed", lambda: check_m4_ex2(1, 2, 2, 2))
+    record(4, "check_m4_ex2", "M4-EX2-M5", "Boolean True masquerading as int 1", "killed", lambda: check_m4_ex2(True, 2, 2, None))
+
+    # --- Module 5 ---
+    record(5, "check_m5_ex1", "M5-EX1-BASE", "Valid baseline K_3", "baseline", lambda: check_m5_ex1(6, ("e_0_1", "e_0_2", "e_1_2"), ((0, 1, 2),)))
+    record(5, "check_m5_ex1", "M5-EX1-M1", "Wrong dim (3)", "killed", lambda: check_m5_ex1(3, ("e_0_1", "e_0_2", "e_1_2"), ((0, 1, 2),)))
+    record(5, "check_m5_ex1", "M5-EX1-M2", "Missing edge in center", "killed", lambda: check_m5_ex1(6, ("e_0_1", "e_0_2"), ((0, 1, 2),)))
+    record(5, "check_m5_ex1", "M5-EX1-M3", "Empty triangle list", "killed", lambda: check_m5_ex1(6, ("e_0_1", "e_0_2", "e_1_2"), ()))
+
+    record(5, "check_m5_ex2", "M5-EX2-BASE", "Valid baseline", "baseline", lambda: check_m5_ex2(("v_2", "e_0_1"), ((0, 1), (2, 3))))
+    record(5, "check_m5_ex2", "M5-EX2-M1", "Omitted isolated vertex v_2 from center", "killed", lambda: check_m5_ex2(("e_0_1",), ((0, 1), (2, 3))))
+    record(5, "check_m5_ex2", "M5-EX2-M2", "Merged components of 2K_2", "killed", lambda: check_m5_ex2(("v_2", "e_0_1"), ((0, 1, 2, 3),)))
+    record(5, "check_m5_ex2", "M5-EX2-M3", "Wrong isolated vertex v_0", "killed", lambda: check_m5_ex2(("v_0", "e_0_1"), ((0, 1), (2, 3))))
+
+    record(5, "check_m5_ex3", "M5-EX3-BASE", "Valid baseline (K_3 on {0,1,2} + iso 3)", "baseline", lambda: check_m5_ex3(make_graph(4, [(0, 1), (0, 2), (1, 2)])))
+    record(
+        5,
+        "check_m5_ex3",
+        "M5-EX3-EQ1",
+        "Equivalent relabeling (iso vertex 0)",
+        "equivalent",
+        lambda: check_m5_ex3(make_graph(4, [(1, 2), (1, 3), (2, 3)])),
+        rationale="Relabeling the isolated vertex to 0 yields an isomorphic 4-vertex graph with 1 triangle and 1 isolated vertex.",
+    )
+    record(
+        5,
+        "check_m5_ex3",
+        "M5-EX3-EQ2",
+        "Equivalent relabeling (iso vertex 1)",
+        "equivalent",
+        lambda: check_m5_ex3(make_graph(4, [(0, 2), (0, 3), (2, 3)])),
+        rationale="Relabeling the isolated vertex to 1 satisfies the exact same open-ended specification.",
+    )
+    record(5, "check_m5_ex3", "M5-EX3-M1", "Empty 4-vertex graph (no triangle)", "killed", lambda: check_m5_ex3(make_graph(4, [])))
+    record(5, "check_m5_ex3", "M5-EX3-M2", "P_4 (no triangle, no isolated vertex)", "killed", lambda: check_m5_ex3(make_graph(4, [(0, 1), (1, 2), (2, 3)])))
+    record(5, "check_m5_ex3", "M5-EX3-M3", "K_4 (triangles but 0 isolated vertices)", "killed", lambda: check_m5_ex3(make_graph(4, [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)])))
+    record(5, "check_m5_ex3", "M5-EX3-M4", "K_3 on 3 vertices (wrong n=3)", "killed", lambda: check_m5_ex3(make_graph(3, [(0, 1), (0, 2), (1, 2)])))
+    record(5, "check_m5_ex3", "M5-EX3-M5", "Raw list instead of SimpleGraph", "killed", lambda: check_m5_ex3([(0, 1), (0, 2), (1, 2)]))
+
     def summarize(mod_filter: int | None = None) -> dict[str, int]:
         subset = [c for c in cases if mod_filter is None or c["module_id"] == mod_filter]
         return {
@@ -232,6 +289,8 @@ def run_suite() -> dict[str, object]:
             "1": summarize(1),
             "2": summarize(2),
             "3": summarize(3),
+            "4": summarize(4),
+            "5": summarize(5),
         },
         "cases": cases,
         "passed": passed,

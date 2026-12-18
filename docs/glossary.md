@@ -108,10 +108,48 @@ Every mathematical term introduced in *Lie Algebras from Zero* is listed below a
 
 ---
 
-## Upcoming Modules (Modules 4–8, reserved anchors)
+## Module 4: Derived and lower central series
 
-- **Module 4:** <a id="nilpotent"></a>nilpotent
-- **Module 5:** <a id="graph-lie-algebra"></a>graph Lie algebra
+### <a id="derived-series"></a>derived series
+- **Why it exists:** Measures whether taking brackets of brackets (shrinking both inputs together) eventually collapses an algebra to zero.
+- **Definition:** The descending chain $\mathfrak{g}^{(0)} = \mathfrak{g}$, $\mathfrak{g}^{(k+1)} = [\mathfrak{g}^{(k)}, \mathfrak{g}^{(k)}]$.
+
+### <a id="lower-central-series"></a>lower central series
+- **Why it exists:** A stricter ruler than the derived series: keeps bracketing with the entire algebra $\mathfrak{g}$ at every step to count how many steps until every nested bracket vanishes.
+- **Definition:** The descending chain $\mathfrak{g}^0 = \mathfrak{g}$, $\mathfrak{g}^{k+1} = [\mathfrak{g}, \mathfrak{g}^k]$.
+
+### <a id="solvable"></a>solvable
+- **Why it exists:** Captures algebras (like `span(H, E)`) that die to zero under the derived series even when the stricter lower central series stays stuck.
+- **Definition:** A Lie algebra whose derived series reaches $\{0\}$ after finitely many steps.
+
+### <a id="nilpotent"></a>nilpotent
+- **Why it exists:** Measures whether repeated brackets with the entire algebra eventually collapse to zero — and at 2 steps makes the Jacobi identity automatic.
+- **Definition:** A Lie algebra whose lower central series reaches $\{0\}$ after finitely many steps. When $[\mathfrak{g}, [\mathfrak{g}, \mathfrak{g}]] = 0$ (and $[\mathfrak{g}, \mathfrak{g}] \neq 0$), it is 2-step nilpotent.
+
+---
+
+## Module 5: Graph Lie algebras
+
+### <a id="graph-lie-algebra"></a>graph Lie algebra
+- **Why it exists:** Turns any simple graph $G$ into a 2-step nilpotent Lie algebra $\mathfrak{n}_G$ over $\mathbb{Z}$ whose algebraic invariants mirror the graph's combinatorics.
+- **Definition:** The 2-step nilpotent Lie algebra $\mathfrak{n}_G$ on 0-based vertices $\{v_0, \dots, v_{n-1}\}$ and oriented edges $\{e_{u,v} : u < v\}$ with $[v_u, v_v] = +e_{u,v}$.
+
+### <a id="isolated-vertex"></a>isolated vertex
+- **Why it exists:** Shows up directly in the algebra as an extra central vertex direction commuting with everything.
+- **Definition:** A vertex with no edges touching it (degree 0).
+
+### <a id="connected-component"></a>connected component
+- **Why it exists:** Splits $\mathfrak{n}_G$ cleanly into independent non-interacting direct summands whose brackets never mix.
+- **Definition:** A maximal piece of a graph in which every pair of vertices is joined by a path of edges.
+
+### <a id="triangle"></a>triangle
+- **Why it exists:** The smallest closed cycle (3 pairwise connected vertices); in later modules, triangles drive extra algebraic structure and obstructions.
+- **Definition:** Three distinct vertices $(a, b, c)$ with all three edges $\{a, b\}, \{a, c\}, \{b, c\}$ present.
+
+---
+
+## Upcoming Modules (Modules 6–8, reserved anchors)
+
 - **Module 6:** <a id="derivation"></a>derivation, <a id="vicinal-preorder"></a>vicinal preorder
 - **Module 7:** <a id="cohomology"></a>cohomology
 - **Module 8:** <a id="smith-normal-form"></a>Smith Normal Form

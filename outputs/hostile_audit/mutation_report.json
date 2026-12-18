@@ -1,10 +1,10 @@
 {
   "protocol": "MESHUGAH-1.1 Art. IV.3",
   "overall": {
-    "baseline_pass": 13,
+    "baseline_pass": 18,
     "baseline_fail": 0,
-    "killed": 52,
-    "equivalent": 4,
+    "killed": 73,
+    "equivalent": 6,
     "insensitive": 0,
     "equivalent_unexpectedly_killed": 0
   },
@@ -37,6 +37,22 @@
       "baseline_pass": 3,
       "baseline_fail": 0,
       "killed": 12,
+      "equivalent": 2,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "4": {
+      "baseline_pass": 2,
+      "baseline_fail": 0,
+      "killed": 10,
+      "equivalent": 0,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "5": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 11,
       "equivalent": 2,
       "insensitive": 0,
       "equivalent_unexpectedly_killed": 0
@@ -731,6 +747,286 @@
       "expected": "killed",
       "outcome": "killed",
       "grader_message": "Both arguments must be booleans (True or False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-BASE",
+      "description": "Valid baseline (True, True, False, False)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! K_2 is nilpotent, B_2 = span(H, E) separates solvable from nilpotent, and sl_2 is neither.",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-M1",
+      "description": "Claimed K_2 not nilpotent",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "k2_nilp should be True.",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-M2",
+      "description": "Claimed B_2 not solvable",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "B_2 = span(H, E) is solvable (True) yet NOT nilpotent (False)!",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-M3",
+      "description": "Claimed B_2 nilpotent",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "B_2 = span(H, E) is solvable (True) yet NOT nilpotent (False)!",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-M4",
+      "description": "Claimed sl_2 solvable",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "sl2_solv should be False.",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex1",
+      "mutant_id": "M4-EX1-M5",
+      "description": "Non-boolean int input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "k2_nilp must be a boolean (True or False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-BASE",
+      "description": "Valid baseline (1, 2, 2, None)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Abelian E_2 has class 1, both K_2 and P_3 are 2-step nilpotent (class 2), and B_2 returns None.",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-M1",
+      "description": "Wrong E_2 class (0)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Got nilpotency classes (0, 2, 2, None); expected (1, 2, 2, None) for (E_2, K_2, P_3, B_2).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-M2",
+      "description": "Wrong K_2 class (1)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Got nilpotency classes (1, 1, 2, None); expected (1, 2, 2, None) for (E_2, K_2, P_3, B_2).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-M3",
+      "description": "Wrong P_3 class (3)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Got nilpotency classes (1, 2, 3, None); expected (1, 2, 2, None) for (E_2, K_2, P_3, B_2).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-M4",
+      "description": "Claimed B_2 has class 2",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Got nilpotency classes (1, 2, 2, 2); expected (1, 2, 2, None) for (E_2, K_2, P_3, B_2).",
+      "rationale": ""
+    },
+    {
+      "module_id": 4,
+      "grader": "check_m4_ex2",
+      "mutant_id": "M4-EX2-M5",
+      "description": "Boolean True masquerading as int 1",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Expected integers or None (not booleans).",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex1",
+      "mutant_id": "M5-EX1-BASE",
+      "description": "Valid baseline K_3",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! K_3 on {0, 1, 2} yields a 6-dim 2-step nilpotent algebra with 3-dim center and 1 triangle.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex1",
+      "mutant_id": "M5-EX1-M1",
+      "description": "Wrong dim (3)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "dim_k3 = 3 is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex1",
+      "mutant_id": "M5-EX1-M2",
+      "description": "Missing edge in center",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_k3 = ('e_0_1', 'e_0_2') is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex1",
+      "mutant_id": "M5-EX1-M3",
+      "description": "Empty triangle list",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "tris_k3 = () is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex2",
+      "mutant_id": "M5-EX2-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Isolated vertex v_2 joins the center alongside e_0_1, and 2K_2 splits cleanly into ((0, 1), (2, 3)).",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex2",
+      "mutant_id": "M5-EX2-M1",
+      "description": "Omitted isolated vertex v_2 from center",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_k2_iso = ('e_0_1',) is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex2",
+      "mutant_id": "M5-EX2-M2",
+      "description": "Merged components of 2K_2",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "comps_2k2 = ((0, 1, 2, 3),) is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex2",
+      "mutant_id": "M5-EX2-M3",
+      "description": "Wrong isolated vertex v_0",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_k2_iso = ('v_0', 'e_0_1') is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-BASE",
+      "description": "Valid baseline (K_3 on {0,1,2} + iso 3)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Your 4-vertex graph (K_3 + isolated vertex 3) gives dim(n_G) = 7, center = ('v_3', 'e_0_1', 'e_0_2', 'e_1_2'), and nilpotency class 2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-EQ1",
+      "description": "Equivalent relabeling (iso vertex 0)",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex graph (K_3 + isolated vertex 0) gives dim(n_G) = 7, center = ('v_0', 'e_1_2', 'e_1_3', 'e_2_3'), and nilpotency class 2.",
+      "rationale": "Relabeling the isolated vertex to 0 yields an isomorphic 4-vertex graph with 1 triangle and 1 isolated vertex."
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-EQ2",
+      "description": "Equivalent relabeling (iso vertex 1)",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex graph (K_3 + isolated vertex 1) gives dim(n_G) = 7, center = ('v_1', 'e_0_2', 'e_0_3', 'e_2_3'), and nilpotency class 2.",
+      "rationale": "Relabeling the isolated vertex to 1 satisfies the exact same open-ended specification."
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-M1",
+      "description": "Empty 4-vertex graph (no triangle)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph has no triangle yet.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-M2",
+      "description": "P_4 (no triangle, no isolated vertex)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph has no triangle yet.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-M3",
+      "description": "K_4 (triangles but 0 isolated vertices)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph has 0 isolated vertices; expected exactly 1.",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-M4",
+      "description": "K_3 on 3 vertices (wrong n=3)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Graph has 3 vertices; expected n = 4 (vertices 0, 1, 2, 3).",
+      "rationale": ""
+    },
+    {
+      "module_id": 5,
+      "grader": "check_m5_ex3",
+      "mutant_id": "M5-EX3-M5",
+      "description": "Raw list instead of SimpleGraph",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Expected a SimpleGraph built with make_graph(4, edges); got list.",
       "rationale": ""
     }
   ],

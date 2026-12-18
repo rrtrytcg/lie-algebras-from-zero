@@ -1,4 +1,6 @@
 import {
+  ALG_B2,
+  ALG_E2,
   ALG_F2_TRAP,
   ALG_K2,
   ALG_P3,
@@ -17,6 +19,7 @@ import {
   SL2_F,
   SL2_H,
   algBracketBasis,
+  analyzeGraph,
   applyMove,
   centerBasis,
   checkIdealSubset,
@@ -25,15 +28,20 @@ import {
   checkStrictAlternation,
   checkSubalgebraSubset,
   commutator,
+  derivedSeries,
   formatAlgVec,
   identityMat,
+  isNilpotent,
+  isSolvable,
   isZeroMat,
   jacobiSumMat,
+  lowerCentralSeries,
   matAdd,
   matEq,
   matMod,
   matMul,
   matScale,
+  nilpotencyClass,
 } from "./engine.js";
 
 // ---------------------------------------------------------------------------
@@ -918,7 +926,262 @@ document.getElementById("btn-toggle-why3").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Glossary Tab (mirrors docs/glossary.json for Modules 0 through 3)
+// Module 4: Dual Ruler Lab (Derived Series vs Lower Central Series)
+// ---------------------------------------------------------------------------
+
+const M4_ALGS = {
+  e2: ALG_E2,
+  k2: ALG_K2,
+  p3: ALG_P3,
+  b2: ALG_B2,
+  sl2: ALG_SL2,
+};
+let m4AlgKey = "b2";
+
+function renderLadderCard(title, ruleText, steps, reachesZero, accentColor) {
+  const rungs = steps
+    .map((s) => {
+      const spanTxt = s.dim === 0 ? "{ 0 }" : `{ ${s.basis.join(", ")} }`;
+      const bg = s.dim === 0 ? "#dcfce7" : "#ffffff";
+      const bd = s.dim === 0 ? "#16a34a" : "#cbd5e1";
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:${bg};border:1.5px solid ${bd};margin-bottom:6px;font-family:ui-monospace,monospace;font-size:0.86rem;">
+          <span><strong>Step ${s.step}</strong>: ${spanTxt}</span>
+          <span style="font-weight:700;color:${s.dim === 0 ? "#15803d" : "#475569"};">dim ${s.dim}</span>
+        </div>`;
+    })
+    .join("");
+  const tailNote = reachesZero
+    ? `<div class="banner banner-pass small"><strong>Hits {0} at step ${steps[steps.length - 1].step}!</strong></div>`
+    : `<div class="banner banner-fail small"><strong>Stuck at dim ${steps[steps.length - 1].dim} forever!</strong> Never reaches {0}.</div>`;
+  return `
+    <div style="border:1.5px solid ${accentColor};border-radius:12px;padding:14px;background:#ffffff;">
+      <h3 style="margin:0 0 4px;">${title}</h3>
+      <div class="small muted" style="margin-bottom:10px;">${ruleText}</div>
+      ${rungs}
+      ${tailNote}
+    </div>`;
+}
+
+function renderM4Rulers() {
+  document.querySelectorAll("[data-m4-alg]").forEach((b) =>
+    b.classList.toggle("btn-selected", b.dataset.m4Alg === m4AlgKey)
+  );
+  const alg = M4_ALGS[m4AlgKey];
+  const der = derivedSeries(alg, 4);
+  const lcs = lowerCentralSeries(alg, 4);
+  const solv = isSolvable(alg);
+  const nilp = isNilpotent(alg);
+  const cls = nilpotencyClass(alg);
+
+  document.getElementById("m4-rulers-out").innerHTML = `
+    <div class="split-grid" style="margin-top:12px;">
+      ${renderLadderCard("Derived Series (g^(k))", "Bracket each rung with ITSELF: [g^(k), g^(k)]", der, solv, "#7c3aed")}
+      ${renderLadderCard("Lower Central Series (g^k)", "Bracket with the WHOLE algebra: [g, g^k]", lcs, nilp, "#0f766e")}
+    </div>
+    <div class="banner ${nilp ? "banner-pass" : solv ? "banner-warn" : "banner-info"} small">
+      <strong>Verdict for ${alg.name}:</strong>
+      Solvable? <strong>${solv ? "YES" : "NO"}</strong> &middot;
+      Nilpotent? <strong>${nilp ? `YES (class ${cls})` : "NO"}</strong>
+      ${solv && !nilp ? " — This is the exact example showing why we need BOTH rulers!" : ""}
+    </div>`;
+}
+
+document.querySelectorAll("[data-m4-alg]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    m4AlgKey = btn.dataset.m4Alg;
+    renderM4Rulers();
+  });
+});
+renderM4Rulers();
+
+document.getElementById("btn-toggle-why4").addEventListener("click", () => {
+  const box = document.getElementById("why4-answer");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+});
+
+// ---------------------------------------------------------------------------
+// Module 5: Interactive Draw-Any-Graph -> Instant Lie Algebra n_G Builder
+// ---------------------------------------------------------------------------
+
+let m5N = 4;
+let m5Edges = [[0, 1], [0, 2], [1, 2]]; // Start on K_3 + isolated vertex 3!
+let m5SelectedVertex = null;
+
+function vertexPositions(n, cx = 165, cy = 140, radius = 92) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    pts.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+  }
+  return pts;
+}
+
+function toggleM5Edge(u, v) {
+  const a = Math.min(u, v);
+  const b = Math.max(u, v);
+  const idx = m5Edges.findIndex(([x, y]) => x === a && y === b);
+  if (idx >= 0) m5Edges.splice(idx, 1);
+  else m5Edges.push([a, b]);
+  renderM5Builder();
+}
+
+function renderM5Builder() {
+  document.querySelectorAll("[data-m5-n]").forEach((b) =>
+    b.classList.toggle("btn-selected", Number(b.dataset.m5N) === m5N)
+  );
+  const info = analyzeGraph(m5N, m5Edges);
+  m5Edges = info.edges;
+
+  const pts = vertexPositions(m5N);
+  const isoSet = new Set(info.isolated);
+
+  // Shaded triangles
+  const triSvg = info.triangles
+    .map(([a, b, c]) => {
+      const p = [pts[a], pts[b], pts[c]].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+      return `<polygon points="${p}" fill="rgba(15, 118, 110, 0.14)" stroke="none"/>`;
+    })
+    .join("");
+
+  // Edges + labels
+  const edgeSvg = info.edges
+    .map(([u, v]) => {
+      const [x1, y1] = pts[u];
+      const [x2, y2] = pts[v];
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      return `
+        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+              stroke="#0f766e" stroke-width="3.2" style="cursor:pointer;" data-edge-u="${u}" data-edge-v="${v}"/>
+        <rect x="${(mx - 18).toFixed(1)}" y="${(my - 9).toFixed(1)}" width="36" height="18" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+        <text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#115e59" style="pointer-events:none;">e_${u}_${v}</text>`;
+    })
+    .join("");
+
+  // Vertices (clickable!)
+  const vertSvg = pts
+    .map(([x, y], u) => {
+      const isSel = m5SelectedVertex === u;
+      const isIso = isoSet.has(u);
+      const fill = isSel ? "#0f172a" : isIso ? "#fef3c7" : "#dbeafe";
+      const stroke = isSel ? "#0f172a" : isIso ? "#d97706" : "#2563eb";
+      const txtCol = isSel ? "#ffffff" : isIso ? "#92400e" : "#1e40af";
+      return `
+        <g data-vertex="${u}" style="cursor:pointer;">
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3.5 : 2.4}"/>
+          <text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${txtCol}">${u}</text>
+        </g>`;
+    })
+    .join("");
+
+  const canvasEl = document.getElementById("m5-graph-canvas");
+  canvasEl.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="330" height="280" viewBox="0 0 330 280"
+         style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;user-select:none;">
+      ${triSvg}
+      ${edgeSvg}
+      ${vertSvg}
+      <text x="165" y="268" text-anchor="middle" font-size="10.5" fill="#475569">
+        Blue = connected &middot; Amber = isolated (enters center!) &middot; Teal fill = triangle
+      </text>
+    </svg>`;
+
+  canvasEl.querySelectorAll("[data-vertex]").forEach((g) => {
+    g.addEventListener("click", () => {
+      const u = Number(g.dataset.vertex);
+      if (m5SelectedVertex === null) {
+        m5SelectedVertex = u;
+        renderM5Builder();
+      } else if (m5SelectedVertex === u) {
+        m5SelectedVertex = null;
+        renderM5Builder();
+      } else {
+        const first = m5SelectedVertex;
+        m5SelectedVertex = null;
+        toggleM5Edge(first, u);
+      }
+    });
+  });
+
+  canvasEl.querySelectorAll("[data-edge-u]").forEach((line) => {
+    line.addEventListener("click", () => {
+      m5SelectedVertex = null;
+      toggleM5Edge(Number(line.dataset.edgeU), Number(line.dataset.edgeV));
+    });
+  });
+
+  document.getElementById("m5-draw-hint").textContent =
+    m5SelectedVertex === null
+      ? "Click any vertex to start adding or removing an edge (or click an edge to erase it)."
+      : `Vertex ${m5SelectedVertex} selected — now click a second vertex to toggle the edge!`;
+
+  const compStr = info.components.map((c) => `{${c.join(", ")}}`).join("  ⊔  ");
+  const triStr = info.triangles.length
+    ? info.triangles.map((t) => `(${t.join(", ")})`).join(", ")
+    : "None (triangle-free)";
+  const isoStr = info.isolated.length ? info.isolated.map((u) => `v_${u}`).join(", ") : "None";
+
+  document.getElementById("m5-readout").innerHTML = `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;">
+      <h3 style="margin:0 0 8px;">Instant Algebra Readout: <code>n_G</code></h3>
+      <div class="small" style="display:grid;gap:6px;">
+        <div><strong>Dimension:</strong> <code>|V| + |E| = ${info.n} + ${info.edges.length} = ${info.dim}</code></div>
+        <div><strong>Nilpotency class:</strong> <code>${info.nilpotencyClass}</code> ${info.nilpotencyClass === 2 ? "(2-step nilpotent &rarr; Jacobi automatic ✓)" : "(abelian &rarr; all brackets 0 ✓)"}</div>
+        <div><strong>Isolated vertices:</strong> <code>${isoStr}</code></div>
+        <div><strong>Center z(n_G) (dim ${info.center.length}):</strong> <code>{ ${info.center.join(", ")} }</code></div>
+        <div><strong>Connected components (${info.components.length}):</strong> <code>${compStr}</code></div>
+        <div><strong>Triangles (${info.triangles.length}):</strong> <code>${triStr}</code></div>
+      </div>
+    </div>`;
+
+  const bracketLines = info.edges.length
+    ? info.edges.map(([u, v]) => `<code>[v_${u}, v_${v}] = +e_${u}_${v}</code>`).join(" &nbsp;&middot;&nbsp; ")
+    : `<span class="muted">All brackets are 0 (empty graph = abelian Lie algebra).</span>`;
+
+  const pyEdges = `[${info.edges.map(([u, v]) => `(${u}, ${v})`).join(", ")}]`;
+  document.getElementById("m5-brackets-box").innerHTML = `
+    <div class="banner banner-info small">
+      <strong>Exact integer nonzero brackets (u &lt; v):</strong><br />
+      <div style="margin-top:4px;">${bracketLines}</div>
+    </div>
+    <div style="margin-top:8px;font-family:ui-monospace,monospace;font-size:0.82rem;background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;">
+      from liezero import make_graph, from_graph<br />
+      g = make_graph(${info.n}, ${pyEdges})<br />
+      alg = from_graph(${info.n}, g.edges)
+    </div>`;
+}
+
+document.querySelectorAll("[data-m5-n]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    m5N = Number(btn.dataset.m5N);
+    m5Edges = m5Edges.filter(([u, v]) => u < m5N && v < m5N);
+    m5SelectedVertex = null;
+    renderM5Builder();
+  });
+});
+document.getElementById("m5-clear-edges").addEventListener("click", () => {
+  m5Edges = []; m5SelectedVertex = null; renderM5Builder();
+});
+const setPreset = (n, edges) => {
+  m5N = n; m5Edges = edges.map((e) => [...e]); m5SelectedVertex = null; renderM5Builder();
+};
+document.getElementById("m5-pre-k2").addEventListener("click", () => setPreset(2, [[0, 1]]));
+document.getElementById("m5-pre-k3").addEventListener("click", () => setPreset(3, [[0, 1], [0, 2], [1, 2]]));
+document.getElementById("m5-pre-iso").addEventListener("click", () => setPreset(3, [[0, 1]]));
+document.getElementById("m5-pre-2k2").addEventListener("click", () => setPreset(4, [[0, 1], [2, 3]]));
+document.getElementById("m5-pre-p4").addEventListener("click", () => setPreset(4, [[0, 1], [1, 2], [2, 3]]));
+document.getElementById("m5-pre-c4").addEventListener("click", () => setPreset(4, [[0, 1], [1, 2], [2, 3], [0, 3]]));
+document.getElementById("m5-pre-c5").addEventListener("click", () => setPreset(5, [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]]));
+renderM5Builder();
+
+document.getElementById("btn-toggle-why5").addEventListener("click", () => {
+  const box = document.getElementById("why5-answer");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+});
+
+// ---------------------------------------------------------------------------
+// Glossary Tab (mirrors docs/glossary.json for Modules 0 through 5)
 // ---------------------------------------------------------------------------
 
 const GLOSSARY_TERMS = [
@@ -942,6 +1205,14 @@ const GLOSSARY_TERMS = [
   { term: "ideal", mod: 3, why: "Identifies the exact sub-parts you can safely collapse to 0 without leaking external brackets.", def: "A linear subset I where [x, y] stays in I for EVERY x in the whole algebra and y in I." },
   { term: "quotient", mod: 3, why: "Simplifies an algebra into a smaller shadow algebra by declaring an ideal equal to 0.", def: "The algebra g / I formed by collapsing an ideal I to zero." },
   { term: "center", mod: 3, why: "Isolates the invisible elements that commute with every single move in the algebra.", def: "All elements z such that [z, x] = 0 for every x in the algebra." },
+  { term: "derived series", mod: 4, why: "Measures whether bracketing leftovers with themselves eventually collapses an algebra to 0.", def: "g^(0) = g, g^(k+1) = [g^(k), g^(k)]. Reaching {0} means solvable." },
+  { term: "lower central series", mod: 4, why: "Stricter ruler: keeps bracketing with the entire algebra g to measure nilpotency class.", def: "g^0 = g, g^(k+1) = [g, g^k]. Reaching {0} means nilpotent." },
+  { term: "solvable", mod: 4, why: "Captures algebras like B_2 = span(H, E) that die under the derived series even when the lower central series stays stuck.", def: "A Lie algebra whose derived series reaches {0}." },
+  { term: "nilpotent", mod: 4, why: "Measures how many nested brackets until everything vanishes; 2-step nilpotent makes Jacobi automatic.", def: "A Lie algebra whose lower central series reaches {0}." },
+  { term: "graph Lie algebra (n_G)", mod: 5, why: "Turns any simple graph on 0..n−1 into an exact 2-step nilpotent Lie algebra over Z.", def: "Spanned by vertices v_0..v_{n-1} and edges e_{u,v} (u < v) with [v_u, v_v] = +e_{u,v}." },
+  { term: "isolated vertex", mod: 5, why: "Shows up directly in n_G as an extra central vertex commuting with everything.", def: "A vertex with no edges touching it (degree 0)." },
+  { term: "connected component", mod: 5, why: "Splits n_G cleanly into independent non-interacting direct summands.", def: "A maximal connected piece of a graph." },
+  { term: "triangle", mod: 5, why: "Smallest closed cycle (3 pairwise connected vertices); drives deeper structure in Modules 6–8.", def: "Three vertices (a, b, c) with all three edges {a,b}, {a,c}, {b,c} present." },
 ];
 
 document.getElementById("glossary-list").innerHTML = GLOSSARY_TERMS.map(

@@ -179,20 +179,68 @@
       "definition": "Written z(g), the set of all elements z such that [z, x] = 0 for every element x in g. Always an ideal."
     },
     {
+      "id": "derived-series",
+      "term": "derived series",
+      "aliases": ["derived algebra"],
+      "introduced_in": 4,
+      "motivation_why": "Measures whether taking brackets of brackets (shrinking both inputs together) eventually collapses an algebra to zero.",
+      "definition": "The descending chain g^(0) = g, g^(k+1) = [g^(k), g^(k)]."
+    },
+    {
+      "id": "lower-central-series",
+      "term": "lower central series",
+      "aliases": ["central series"],
+      "introduced_in": 4,
+      "motivation_why": "A stricter ruler than the derived series: keeps bracketing with the ENTIRE algebra g at every step to measure how many steps until every nested bracket vanishes.",
+      "definition": "The descending chain g^0 = g, g^(k+1) = [g, g^k]."
+    },
+    {
+      "id": "solvable",
+      "term": "solvable",
+      "aliases": ["solvability"],
+      "introduced_in": 4,
+      "motivation_why": "Captures algebras (like span(H, E)) that eventually die to zero under the derived series even when the stricter lower central series stays stuck.",
+      "definition": "A Lie algebra whose derived series reaches {0} after finitely many steps."
+    },
+    {
       "id": "nilpotent",
       "term": "nilpotent",
       "aliases": ["nilpotency", "2-step nilpotent"],
       "introduced_in": 4,
-      "motivation_why": "Measures whether taking repeated commutators eventually collapses completely to zero.",
-      "definition": "An algebra whose lower central series reaches {0} after finitely many steps."
+      "motivation_why": "Measures whether taking repeated brackets with the whole algebra eventually collapses completely to zero — and at 2 steps makes Jacobi automatic.",
+      "definition": "A Lie algebra whose lower central series reaches {0} after finitely many steps. When [g, [g, g]] = 0 (with [g, g] != 0), it is 2-step nilpotent."
     },
     {
       "id": "graph-lie-algebra",
       "term": "graph Lie algebra",
       "aliases": ["graph Lie algebras", "Dani-Mainkar"],
       "introduced_in": 5,
-      "motivation_why": "Turns any simple graph G into a 2-step nilpotent algebra n_G whose algebraic properties mirror the graph's combinatorics.",
-      "definition": "The 2-step nilpotent Lie algebra n_G spanned by vertices and oriented edges of G with [v_u, v_v] = e_{uv} for edges u < v."
+      "motivation_why": "Turns any simple graph G into a 2-step nilpotent Lie algebra n_G over Z whose algebraic structure mirrors the graph's combinatorics.",
+      "definition": "The 2-step nilpotent Lie algebra n_G spanned by vertices {v_0, ..., v_{n-1}} and oriented edges {e_{u,v} : u < v} with [v_u, v_v] = +e_{u,v}."
+    },
+    {
+      "id": "isolated-vertex",
+      "term": "isolated vertex",
+      "aliases": ["isolated vertices"],
+      "introduced_in": 5,
+      "motivation_why": "Shows up directly in the algebra as an extra central vertex direction that commutes with everything.",
+      "definition": "A vertex in a graph with no edges touching it (degree 0)."
+    },
+    {
+      "id": "connected-component",
+      "term": "connected component",
+      "aliases": ["connected components"],
+      "introduced_in": 5,
+      "motivation_why": "Splits the graph Lie algebra cleanly into independent non-interacting pieces whose brackets never mix.",
+      "definition": "A maximal piece of a graph in which every pair of vertices is linked by a path of edges."
+    },
+    {
+      "id": "triangle",
+      "term": "triangle",
+      "aliases": ["triangles"],
+      "introduced_in": 5,
+      "motivation_why": "The smallest closed cycle (3 pairwise connected vertices); in later modules, triangles create extra algebraic structure and obstructions.",
+      "definition": "Three distinct vertices (a, b, c) in a graph with all three edges {a,b}, {a,c}, {b,c} present (a copy of K_3)."
     },
     {
       "id": "derivation",

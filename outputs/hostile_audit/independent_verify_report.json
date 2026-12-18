@@ -78,6 +78,24 @@
         ]
       ],
       "passed": true
+    },
+    {
+      "claim_id": "M4-C01,M4-C02,M4-C03",
+      "method": "Direct 2x2 matrix B_2 check + exhaustive individual-term [x,[y,z]]=0 scan on K_2 and P_3",
+      "coverage": "exhaustive",
+      "b2_mat_ok": true,
+      "series_ok": true,
+      "two_step_ok": true,
+      "passed": true
+    },
+    {
+      "claim_id": "M5-C01,M5-C02,M5-C03",
+      "method": "Exhaustive verification over all 64/64 labeled graphs on n=4 + independent K_3/2K_2 invariants",
+      "coverage": "exhaustive",
+      "graphs_checked": 64,
+      "failures": [],
+      "k3_2k2_ok": true,
+      "passed": true
     }
   ],
   "passed": true

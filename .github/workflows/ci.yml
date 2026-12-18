@@ -76,6 +76,10 @@ jobs:
           test -f _output/files/modules/module_02_what_a_lie_algebra_is/liezero/__init__.py
           test -f _output/files/modules/module_03_subalgebras_ideals_center/notebook.ipynb
           test -f _output/files/modules/module_03_subalgebras_ideals_center/liezero/__init__.py
+          test -f _output/files/modules/module_04_derived_lower_central_series/notebook.ipynb
+          test -f _output/files/modules/module_04_derived_lower_central_series/liezero/__init__.py
+          test -f _output/files/modules/module_05_graph_lie_algebras/notebook.ipynb
+          test -f _output/files/modules/module_05_graph_lie_algebras/liezero/__init__.py
           test -f _output/files/liezero/__init__.py
           test -f _output/files/src/liezero/exact_mat.py
       - name: Configure GitHub Pages

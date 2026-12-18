@@ -14,10 +14,12 @@
           <span class="brand-badge">Zero-Prereq Interactive</span>
         </div>
         <nav class="nav-tabs" aria-label="Course modules">
-          <button class="tab-btn active" data-tab="mod0">Module 0: Symmetry</button>
-          <button class="tab-btn" data-tab="mod1">Module 1: Actions &amp; K_2</button>
-          <button class="tab-btn" data-tab="mod2">Module 2: Lie Algebra</button>
-          <button class="tab-btn" data-tab="mod3">Module 3: Ideals &amp; Center</button>
+          <button class="tab-btn active" data-tab="mod0">0: Symmetry</button>
+          <button class="tab-btn" data-tab="mod1">1: Actions &amp; K_2</button>
+          <button class="tab-btn" data-tab="mod2">2: Lie Algebra</button>
+          <button class="tab-btn" data-tab="mod3">3: Ideals &amp; Center</button>
+          <button class="tab-btn" data-tab="mod4">4: Series Rulers</button>
+          <button class="tab-btn" data-tab="mod5">5: Graph Builder</button>
           <button class="tab-btn" data-tab="glossary">Glossary</button>
         </nav>
         <a
@@ -412,13 +414,149 @@
           </ol>
           <div class="btn-row">
             <button class="btn" id="btn-toggle-why3">Show plain-English check</button>
-            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
-              Open Python Lab (Modules 0–3 Notebooks) &#8599;
-            </a>
+            <button class="btn btn-teal" data-goto="mod4">Continue to Module 4 &rarr;</button>
           </div>
           <div id="why3-answer" class="why-box" style="display:none;">
             <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Even though <code>{H, E}</code> is closed on its own (a subalgebra), bracketing from outside gives <code>[F, H] = 2F</code>, which leaks out and blows up elements we did not want to erase.</p>
             <p style="margin:0;"><strong>(b) Job of ideals &amp; center:</strong> Ideals absorb every external bracket so collapsing them yields a clean smaller quotient algebra; the center pinpoints the completely invisible elements that commute with every move.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 4 ==================== -->
+      <section id="panel-mod4" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 4 &middot; Measuring distance from commutative</div>
+          <h1>Derived and lower central series</h1>
+          <p class="lead">
+            <strong>Big question:</strong> How far from commutative is a Lie algebra?<br />
+            <strong>One idea to land:</strong> Two descending bracket ladders separate <strong>nilpotent</strong> algebras from merely <strong>solvable</strong> ones — and 2-step nilpotency makes Jacobi automatic!
+          </p>
+        </div>
+
+        <!-- Step 1: Dual Ruler Stepper -->
+        <div class="card card-accent-teal">
+          <h2>1. The Dual Ruler Lab: Derived vs. Lower Central Series</h2>
+          <p>
+            Pick an algebra below to compare both rulers side by side. Pay special attention to <strong><code>B_2 = span(H, E)</code></strong> (our subalgebra from Module 3): bracketing the leftover <em>with itself</em> hits 0 (<strong>solvable</strong>), while bracketing with the <em>whole algebra</em> stays stuck at <code>{E}</code> forever (<strong>not nilpotent</strong>)!
+          </p>
+          <div class="btn-row" id="m4-alg-picker">
+            <button class="btn" data-m4-alg="e2">E_2 (Abelian)</button>
+            <button class="btn" data-m4-alg="k2">K_2 (Heisenberg)</button>
+            <button class="btn" data-m4-alg="p3">P_3 (Path A-B-C)</button>
+            <button class="btn btn-selected" data-m4-alg="b2">B_2 = span(H, E) (Split!)</button>
+            <button class="btn" data-m4-alg="sl2">sl_2 (Over Z)</button>
+          </div>
+          <div id="m4-rulers-out"></div>
+        </div>
+
+        <!-- Step 2: Why 2-step nilpotent makes Jacobi automatic -->
+        <div class="card card-accent-purple">
+          <h2>2. The 2-Step Gift: Why Jacobi Becomes Automatic</h2>
+          <p>
+            Whenever the lower central series drops to <code>0</code> at step 2 (<code>[g, [g, g]] = 0</code>), every nested bracket <code>[x, [y, z]]</code> is <strong>individually zero</strong>!
+          </p>
+          <div class="banner banner-pass">
+            <strong>Automatic Jacobi:</strong>
+            <code>[x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0 + 0 + 0 = 0</code> — guaranteed for every triple without checking a single equation!
+          </div>
+          <p class="small muted" style="margin-top:10px;">
+            This is the exact doorway to Module 5: because any 2-step nilpotent rule passes Jacobi for free, we can turn <strong>any graph picture</strong> into a guaranteed valid Lie algebra!
+          </p>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-rose">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went missing when we only asked &ldquo;does it commute or not?&rdquo;</strong></li>
+            <li><strong>What jobs do the derived series and lower central series do — and why is 2-step nilpotency such a gift?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why4">Show plain-English check</button>
+            <button class="btn btn-teal" data-goto="mod5">Continue to Module 5 (Graph Builder!) &rarr;</button>
+          </div>
+          <div id="why4-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Calling K_2, B_2 = span(H, E), and sl_2 simply &ldquo;non-commutative&rdquo; hides the fact that K_2 dies in 2 steps, B_2 dies only when you shrink both inputs, and sl_2 never shrinks at all.</p>
+            <p style="margin:0;"><strong>(b) Job of the two rulers:</strong> Derived series tests solvability, lower central series tests nilpotency and counts exact steps to zero — and 2-step nilpotent algebras get the Jacobi identity for free (0 + 0 + 0 = 0).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 5 ==================== -->
+      <section id="panel-mod5" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 5 &middot; Completing Part I (Zero-Prereq Core)</div>
+          <h1>Graph Lie algebras (n_G)</h1>
+          <p class="lead">
+            <strong>Big question:</strong> Can any picture of dots and lines become an exact Lie algebra?<br />
+            <strong>One idea to land:</strong> Draw any graph on <strong>0-based vertices <code>0..n&minus;1</code></strong> to emit an exact 2-step nilpotent Lie algebra <code>n_G</code> over <strong>Z</strong> — and read its center, components, and triangles straight off the picture!
+          </p>
+        </div>
+
+        <!-- Step 1: One-Time 0-Based Indexing Banner -->
+        <div class="card card-accent-purple">
+          <h2>1. One-Time Indexing Switch: <code>A, B, C</code> &rarr; <code>0, 1, ..., n&minus;1</code></h2>
+          <p style="margin-bottom:0;">
+            Starting right here (and throughout Python and Lean 4), we label vertices starting at <strong>0</strong> (<code>0, 1, 2, ...</code>) and orient every edge from smaller to larger vertex: <code>[v_u, v_v] = +e_{u,v}</code> for <code>u &lt; v</code>. Zero off-by-one translation between math, Python, and formal proofs!
+          </p>
+        </div>
+
+        <!-- Step 2: Interactive Draw-Any-Graph Builder -->
+        <div class="card card-accent-teal">
+          <h2>2. Interactive Builder: Draw Any Graph &rarr; Instant Lie Algebra n_G</h2>
+          <p class="small muted">
+            <strong>How to draw:</strong> Click one vertex, then click another vertex on the canvas to add or remove an edge — or pick a famous preset from Papers 1–4!
+          </p>
+          <div class="btn-row" style="align-items:center;">
+            <span class="small"><strong>Vertices (n):</strong></span>
+            <button class="btn" data-m5-n="2">2</button>
+            <button class="btn" data-m5-n="3">3</button>
+            <button class="btn btn-selected" data-m5-n="4">4</button>
+            <button class="btn" data-m5-n="5">5</button>
+            <button class="btn" data-m5-n="6">6</button>
+            <button class="btn" id="m5-clear-edges">Clear edges</button>
+          </div>
+          <div class="small muted">Presets from the research series:</div>
+          <div class="btn-row">
+            <button class="btn" id="m5-pre-k2">K_2</button>
+            <button class="btn" id="m5-pre-k3">K_3 (Triangle)</button>
+            <button class="btn" id="m5-pre-iso">K_2 + isolated 2</button>
+            <button class="btn" id="m5-pre-2k2">2K_2 (2 components)</button>
+            <button class="btn" id="m5-pre-p4">P_4</button>
+            <button class="btn" id="m5-pre-c4">C_4</button>
+            <button class="btn" id="m5-pre-c5">C_5</button>
+          </div>
+
+          <div class="split-grid" style="margin-top:12px;">
+            <div class="book-stage">
+              <div id="m5-graph-canvas"></div>
+              <div class="small muted" id="m5-draw-hint">Click any vertex to start drawing or erasing an edge.</div>
+            </div>
+            <div id="m5-readout"></div>
+          </div>
+
+          <div id="m5-brackets-box" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-rose">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check (Part I Complete!)</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went missing when we tried building Lie algebras one matrix family at a time?</strong></li>
+            <li><strong>What job does the graph-to-algebra dictionary <code>G &rarr; n_G</code> do when we turn it on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why5">Show plain-English check</button>
+            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
+              Open Python Lab (Modules 0–5 Notebooks) &#8599;
+            </a>
+          </div>
+          <div id="why5-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Guessing matrices and hand-checking Jacobi for every new example does not scale to dozens or hundreds of algebras.</p>
+            <p style="margin:0;"><strong>(b) Job of G &rarr; n_G:</strong> Any simple graph on <code>0..n&minus;1</code> instantly generates a guaranteed valid 2-step nilpotent Lie algebra over Z whose center (isolated vertices + edges), direct-sum splitting (components), and triangle structure can be read straight off the drawing.</p>
           </div>
         </div>
       </section>

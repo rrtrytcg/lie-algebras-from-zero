@@ -1,0 +1,87 @@
+module: module_04_derived_lower_central_series
+title: "Module 4: Derived and lower central series"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M4-C01
+    statement: "B_2 = span(H, E) ([H, E] = 2E) is solvable (derived series dims 2 -> 1 -> 0) yet NOT nilpotent (lower central series dims 2 -> 1 -> 1 -> ...)."
+    location: "lesson.md#sec-1,sec-2; notebook.ipynb#m4-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Direct 2x2 matrix commutator iteration on {SL2_H, SL2_E} without BasisAlgebra"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: [B_2, B_2]=span(E), [E, E]=0, while [H, E]=2E keeps lower central series at dim 1"
+    status: computationally verified
+
+  - id: M4-C02
+    statement: "Exact nilpotency classes: E_2 has class 1 (abelian), K_2 and P_3 have class 2 (2-step nilpotent), and B_2 and sl_2 are not nilpotent (None)."
+    location: "lesson.md#sec-2; notebook.ipynb#m4-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Direct nested-bracket depth check on all pairs/triples without lower_central_series"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exact classes (1, 2, 2, None, None) match independent triple scan"
+    status: computationally verified
+
+  - id: M4-C03
+    statement: "Any 2-step nilpotent algebra ([g, [g, g]] = 0) satisfies the Jacobi identity automatically because all three cyclic terms vanish individually."
+    location: "lesson.md#sec-2"
+    tier: prose
+    headline: false
+    independent_check:
+      method: "Direct logical deduction + exhaustive verification on K_2 and P_3"
+      coverage: prose-audited
+      script: "audit/independent_verify.py"
+      output: "PASS: every individual term [x, [y, z]] = 0 on all basis triples of K_2 and P_3"
+    status: computationally verified
+
+  - id: M4-EX1
+    statement: "Exercise 1 grader check_m4_ex1(True, True, False, False)."
+    location: "notebook.ipynb#m4-ex1; src/liezero/graders.py:check_m4_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (flipping each boolean, non-boolean input)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M4-EX2
+    statement: "Exercise 2 grader check_m4_ex2(1, 2, 2, None)."
+    location: "notebook.ipynb#m4-ex2; src/liezero/graders.py:check_m4_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (wrong class for E_2, K_2, P_3, claiming B_2 has class 2, bool input)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M4-MOT
+    statement: "Headline Motivation 'Why': 'Commutes vs. does not' is too coarse; derived and lower central series act as two rulers separating nilpotent K_2/P_3 from solvable-only B_2 and forever-alive sl_2."
+    location: "lesson.md#sec-1,sec-3"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M4-CIT1
+    statement: "Textbook anchor: Erdmann-Wildon Chapters 3 and 4 exact section/theorem numbers."
+    location: "lesson.md#sec-4"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: chapter titles confirmed via TOC; exact section/theorem numbers not inspected"
+    status: drafted

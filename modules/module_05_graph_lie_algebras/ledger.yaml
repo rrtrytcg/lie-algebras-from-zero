@@ -1,0 +1,99 @@
+module: module_05_graph_lie_algebras
+title: "Module 5: Graph Lie algebras"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M5-C01
+    statement: "For any simple graph G on {0, ..., n-1}, n_G has dim = |V| + |E|, satisfies strict alternation and Jacobi automatically, and has nilpotency class 1 if |E|=0 and class 2 if |E|>=1."
+    location: "lesson.md#sec-2; notebook.ipynb#m5-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive verification over all 2^6 = 64 labeled graphs on n=4 vertices (direct bracket check, zero reuse of graph_center_basis)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: all 64/64 labeled graphs on n=4 satisfy dim=|V|+|E|, strict alternation, Jacobi, and exact class 1/2"
+    status: computationally verified
+
+  - id: M5-C02
+    statement: "For every simple graph G, the center of n_G equals V^iso (+) E (isolated vertices plus all oriented edges)."
+    location: "lesson.md#sec-2; notebook.ipynb#m5-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive check across all 64/64 labeled graphs on n=4 comparing center_basis(from_graph) vs independent degree-0 vertex check"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: center_basis(n_G) == V^iso (+) E on all 64/64 graphs on n=4"
+    status: computationally verified
+
+  - id: M5-C03
+    statement: "K_3 has dim 6, center {e_0_1, e_0_2, e_1_2}, and 1 triangle (0,1,2); 2K_2 has 2 connected components ((0,1), (2,3))."
+    location: "lesson.md#sec-3; notebook.ipynb#m5-ex1,m5-ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Direct adjacency-set enumeration of triangles and BFS components on K_3 and 2K_2"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: K_3 and 2K_2 invariants verified independently"
+    status: computationally verified
+
+  - id: M5-EX1
+    statement: "Exercise 1 grader check_m5_ex1(6, ('e_0_1', 'e_0_2', 'e_1_2'), ((0, 1, 2),))."
+    location: "notebook.ipynb#m5-ex1; src/liezero/graders.py:check_m5_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (wrong dim, missing edge, wrong triangle)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M5-EX2
+    statement: "Exercise 2 grader check_m5_ex2(('v_2', 'e_0_1'), ((0, 1), (2, 3)))."
+    location: "notebook.ipynb#m5-ex2; src/liezero/graders.py:check_m5_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (omitting isolated vertex v_2, merged component)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M5-EX3
+    statement: "Exercise 3 open-ended grader check_m5_ex3(user_graph) accepts all 4 graphs isomorphic to K_3 + K_1 on {0,1,2,3} and rejects non-matching graphs."
+    location: "notebook.ipynb#m5-ex3; src/liezero/graders.py:check_m5_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite testing equivalent rotations (iso vertex 0 and 3) and hostile mutants (P_4, K_4, K_3 on n=3, empty graph)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: equivalent graphs accepted; all hostile mutants killed"
+    status: computationally verified
+
+  - id: M5-MOT
+    statement: "Headline Motivation 'Why': Hand-crafting matrices does not scale; G -> n_G turns any simple graph (0..n-1) into a guaranteed 2-step nilpotent Lie algebra whose center, splitting, and triangles can be read off the picture."
+    location: "lesson.md#sec-1,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M5-CIT1
+    statement: "Reference anchor: Dani-Mainkar (2005) exact theorem/section numbers (Paper 1 Def. 2.1 & Prop. 2.2 verified directly in workspace)."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required for Dani-Mainkar (2005) (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: Dani-Mainkar (2005) primary PDF not inspected; Paper 1 Def. 2.1 & Prop. 2.2 verified via definition_audit.md"
+    status: drafted

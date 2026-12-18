@@ -70,6 +70,24 @@ Ask the tester to close the notebook and answer in their own words (no formulas 
   - *Verbatim learner response:* `...`
 - **Module 3 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
 
+### Module 4: Derived and lower central series
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that "commutes vs. doesn't commute" is too coarse — algebras like `K_2`, `B_2 = span(H, E)`, and `sl_2` all fail to commute yet behave completely differently when you take repeated brackets.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that the derived series and lower central series act as two rulers measuring how fast repeated brackets collapse to zero (separating nilpotent `K_2` from merely solvable `B_2` and forever-alive `sl_2`), and why 2-step nilpotent algebras make Jacobi automatic (`0 + 0 + 0 = 0`).
+  - *Verbatim learner response:* `...`
+- **Module 4 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
+### Module 5: Graph Lie algebras
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that hand-crafting big matrix families and checking Jacobi for every new example does not scale.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that the graph-to-algebra rule `G -> n_G` turns any simple graph (using 0-based `0..n-1` labels) into a guaranteed valid 2-step nilpotent Lie algebra where isolated vertices, connected components, and triangles can be read directly off the picture.
+  - *Verbatim learner response:* `...`
+- **Module 5 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
 ---
 
 ## 4. Recording Results Back Into `certificate.yaml`
