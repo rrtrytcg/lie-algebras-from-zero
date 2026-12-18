@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "liezero"
-version = "0.1.0a1"
+version = "1.0.0rc1"
 description = "Exact-integer computational engine and MESHUGAH-1.1-PED audit suite for Lie Algebras from Zero"
 readme = "README.md"
 license = { file = "LICENSE" }

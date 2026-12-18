@@ -247,32 +247,112 @@
       "term": "derivation",
       "aliases": ["derivations"],
       "introduced_in": 6,
-      "motivation_why": "Captures infinitesimal symmetries of the multiplication table itself.",
-      "definition": "A linear map D satisfying the product rule D([x, y]) = [D(x), y] + [x, D(y)]."
+      "motivation_why": "Captures infinitesimal symmetries of the multiplication table itself — relabelings that respect the bracket without breaking it.",
+      "definition": "A linear map D : g -> g satisfying the product rule D([x, y]) = [D(x), y] + [x, D(y)] for all x, y in g."
     },
     {
       "id": "vicinal-preorder",
       "term": "vicinal preorder",
       "aliases": ["vicinal"],
       "introduced_in": 6,
-      "motivation_why": "Reads the degree-0 derivations of a graph Lie algebra directly off vertex neighborhoods.",
-      "definition": "The relation w <=_G u defined by N_G(w) subseteq N_G[u]."
+      "motivation_why": "Lets us read the degree-0 derivations of any graph Lie algebra straight off vertex neighborhoods without solving a single equation.",
+      "definition": "The relation w <=_G u on vertices of G defined by N_G(w) subseteq N_G[u] (every neighbor of w is either u itself or a neighbor of u)."
+    },
+    {
+      "id": "threshold-graph",
+      "term": "threshold graph",
+      "aliases": ["threshold graphs"],
+      "introduced_in": 6,
+      "motivation_why": "Pinpoints the exact graphs whose degree-0 derivations form a large triangular-like (parabolic) symmetry algebra.",
+      "definition": "A simple graph containing no induced copy of P_4, C_4, or 2K_2 — equivalently, a graph whose vicinal preorder is total (every two vertices are comparable)."
+    },
+    {
+      "id": "antichain",
+      "term": "antichain",
+      "aliases": ["vicinal antichain"],
+      "introduced_in": 6,
+      "motivation_why": "Identifies graphs whose vertex symmetry algebra Der_0(n_G) shrinks to the bare minimum (only diagonal scalings, with zero off-diagonal mixing).",
+      "definition": "A graph where no two distinct vertices satisfy w <=_G u (so |<=_G| = |V|); for example, C_5 or the Petersen graph."
     },
     {
       "id": "cohomology",
       "term": "cohomology",
-      "aliases": ["H^2_CE", "cocycle", "coboundary"],
+      "aliases": ["H^2_CE", "Chevalley-Eilenberg cohomology"],
       "introduced_in": 7,
-      "motivation_why": "Filters out fake coordinate relabelings to count only genuinely new nearby algebras.",
-      "definition": "The quotient of cocycles (valid infinitesimal bracket tweaks) modulo coboundaries (trivial basis changes)."
+      "motivation_why": "Acts as a filter that throws away fake coordinate relabelings and counts only genuinely new nearby Lie algebras.",
+      "definition": "Written H^2_CE(g, g) = ker(d^2) / im(d^1), the quotient of cocycles (valid first-order bracket tweaks) modulo coboundaries (trivial basis changes)."
+    },
+    {
+      "id": "deformation",
+      "term": "deformation",
+      "aliases": ["deformations"],
+      "introduced_in": 7,
+      "motivation_why": "Tests whether an algebra sits alone as an isolated island or lives inside a continuous family of neighboring bracket rules.",
+      "definition": "A family of valid Lie brackets mu_t(x, y) = [x, y] + t*phi(x, y) + ... obtained by perturbing the original bracket while preserving alternation and Jacobi."
+    },
+    {
+      "id": "cocycle",
+      "term": "cocycle",
+      "aliases": ["cocycles"],
+      "introduced_in": 7,
+      "motivation_why": "Screens out bracket tweaks that immediately break the Jacobi identity at first order.",
+      "definition": "An alternating bilinear tweak phi in Hom(Lambda^2 g, g) satisfying the linearized Jacobi equation d^2(phi) = 0."
+    },
+    {
+      "id": "coboundary",
+      "term": "coboundary",
+      "aliases": ["coboundaries"],
+      "introduced_in": 7,
+      "motivation_why": "Catches 'fake' bracket tweaks that look different on paper only because someone renamed the basis vectors.",
+      "definition": "A cocycle of the form phi = d^1(f), where (d^1 f)(x, y) = [x, f(y)] + [f(x), y] - f([x, y]), produced by an infinitesimal basis change f."
+    },
+    {
+      "id": "modular-anomaly",
+      "term": "modular anomaly",
+      "aliases": ["modular anomalies"],
+      "introduced_in": 7,
+      "motivation_why": "Reveals special small primes (p = 2 or p = 3) where extra hidden deformations suddenly unlock that do not exist over Z or Q.",
+      "definition": "A jump dim H^2_CE(n_G; F_p) > dim H^2_CE(n_G; Q) caused when an integer obstruction becomes divisible by p and vanishes mod p."
     },
     {
       "id": "smith-normal-form",
       "term": "Smith Normal Form",
       "aliases": ["SNF"],
       "introduced_in": 8,
-      "motivation_why": "Diagonalizes an integer matrix without using fractions, revealing torsion primes that rational arithmetic misses.",
-      "definition": "The unique diagonal form D = U M V of an integer matrix M with unimodular integer matrices U, V and d_1 | d_2 | ... | d_r."
+      "motivation_why": "Diagonalizes an integer matrix without ever dividing by fractions, revealing hidden torsion primes that rational arithmetic erases.",
+      "definition": "The unique diagonal form D = U M V of an integer matrix M with unimodular integer matrices U, V (|det U| = |det V| = 1) and positive diagonal entries d_1 | d_2 | ... | d_r."
+    },
+    {
+      "id": "integral-lattice",
+      "term": "integral lattice",
+      "aliases": ["integral lattices"],
+      "introduced_in": 8,
+      "motivation_why": "Preserves exact whole-number divisibility information (like 2x = 0 or 3x = 0) that vanishes the moment you allow fractions.",
+      "definition": "A free Z-module (grid of integer linear combinations) equipped with an exact-integer Lie bracket, such as n_G over Z."
+    },
+    {
+      "id": "rigidity",
+      "term": "rigidity",
+      "aliases": ["graded 2-step rigid", "infinitesimally rigid"],
+      "introduced_in": 8,
+      "motivation_why": "Names algebras that cannot be deformed into any genuinely new neighbor (every valid tweak is just a fake relabeling).",
+      "definition": "Vanishing of the deformation cohomology: H^2_CE(g, g) = 0 (full rigidity) or H^2_CE(n_G, n_G)_0 = 0 (graded 2-step rigidity)."
+    },
+    {
+      "id": "torsion",
+      "term": "torsion",
+      "aliases": ["torsion prime", "torsion primes"],
+      "introduced_in": 8,
+      "motivation_why": "Pinpoints the exact primes p where modular anomalies appear, directly from the integer diagonal entries of Smith Normal Form.",
+      "definition": "An element or invariant factor d_i > 1 in a Z-module where a nonzero integer multiple collapses to zero; primes p dividing d_i cause rank drops mod p."
+    },
+    {
+      "id": "hypergraph",
+      "term": "hypergraph",
+      "aliases": ["hypergraphs", "3-uniform hypergraph"],
+      "introduced_in": 8,
+      "motivation_why": "Extends graph Lie algebras from 2-dot edges to 3-dot triangular faces, opening the live k = 3 research frontier.",
+      "definition": "A generalization of a graph where each hyperedge connects k vertices at once; in a 3-uniform hypergraph, every hyperedge is a 3-element set {a, b, c} defining a 3-bracket [v_a, v_b, v_c] = e_{a,b,c}."
     }
   ]
 }

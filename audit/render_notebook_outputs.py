@@ -24,6 +24,14 @@ VISUAL_CELL_IDS = {
     "m0-wheel",
     "m1-visual-relay",
     "m1-visual-contrast",
+    "m2-visual-trap",
+    "m3-visual-leak",
+    "m4-visual-rulers",
+    "m5-visual-graph",
+    "m6-visual-vicinal",
+    "m7-visual-h2",
+    "m8-visual-snf",
+    "m8-visual-h3",
 }
 
 
@@ -70,6 +78,13 @@ def main() -> None:
     for rel in (
         "modules/module_00_why_symmetry/notebook.ipynb",
         "modules/module_01_matrices_commutators_k2/notebook.ipynb",
+        "modules/module_02_what_a_lie_algebra_is/notebook.ipynb",
+        "modules/module_03_subalgebras_ideals_center/notebook.ipynb",
+        "modules/module_04_derived_lower_central_series/notebook.ipynb",
+        "modules/module_05_graph_lie_algebras/notebook.ipynb",
+        "modules/module_06_derivations/notebook.ipynb",
+        "modules/module_07_deformations_h2/notebook.ipynb",
+        "modules/module_08_rigidity_lattices_k3/notebook.ipynb",
     ):
         count = render_notebook(REPO_ROOT / rel)
         print(f"Pre-rendered {count} visual cell(s) in {rel}")

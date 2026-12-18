@@ -655,3 +655,291 @@ def check_m5_ex3(user_graph: object) -> GradeResult:
         True,
         f"Exact match! Your 4-vertex graph (K_3 + isolated vertex {user_graph.isolated_vertices()[0]}) gives dim(n_G) = {alg.dim}, center = {graph_center_basis(user_graph)}, and nilpotency class {nilpotency_class(alg)}.",
     )
+
+
+# ===========================================================================
+# Module 6 Graders (Derivations & Vicinal Preorder)
+# ===========================================================================
+
+
+def check_m6_ex1(valid_ok: object, broken_ok: object) -> GradeResult:
+    """Check Module 6 Exercise 1: derivation product-rule check on valid vs broken map on K_2."""
+    if not isinstance(valid_ok, bool) or not isinstance(broken_ok, bool):
+        return GradeResult(
+            False,
+            "Both valid_ok and broken_ok must be booleans (True or False).",
+            "Call check_derivation(ALG_K2, mat)[0] for both matrices.",
+        )
+    if valid_ok is not True:
+        return GradeResult(
+            False,
+            "valid_ok should be True.",
+            "Scaling A -> 2A, B -> 3B, e_AB -> 5*e_AB satisfies D([A, B]) = 5*e_AB = [2A, B] + [A, 3B].",
+        )
+    if broken_ok is not False:
+        return GradeResult(
+            False,
+            "broken_ok should be False.",
+            "Scaling A -> 2A, B -> 3B, e_AB -> 6*e_AB breaks the product rule (6 != 2 + 3 = 5)!",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Derivations obey the additive product rule D([A, B]) = (2 + 3)*e_AB = 5*e_AB, not 2*3 = 6.",
+    )
+
+
+def check_m6_ex2(
+    p4_vic_count: object,
+    p4_der_dim: object,
+    k3_vic_count: object,
+    k3_der_dim: object,
+) -> GradeResult:
+    """Check Module 6 Exercise 2: vicinal count and dim Der(n_G) = |<=_G| + n*m on P_4 and K_3."""
+    for name, val in (
+        ("p4_vic_count", p4_vic_count),
+        ("p4_der_dim", p4_der_dim),
+        ("k3_vic_count", k3_vic_count),
+        ("k3_der_dim", k3_der_dim),
+    ):
+        if isinstance(val, bool) or not isinstance(val, int):
+            return GradeResult(
+                False,
+                f"{name} must be an exact integer (got {type(val).__name__}).",
+                "Use len(vicinal_relations(g)) and derivation_dim(g).",
+            )
+    if (p4_vic_count, p4_der_dim) != (8, 20):
+        return GradeResult(
+            False,
+            f"For P_4 got (|<=|, dim Der) = ({p4_vic_count}, {p4_der_dim}); expected (8, 20).",
+            "P_4 has 4 vertices, 3 edges, 8 vicinal pairs, so dim Der = 8 + 4*3 = 20.",
+        )
+    if (k3_vic_count, k3_der_dim) != (9, 18):
+        return GradeResult(
+            False,
+            f"For K_3 got (|<=|, dim Der) = ({k3_vic_count}, {k3_der_dim}); expected (9, 18).",
+            "In K_3 every vertex pair satisfies w <= u (9 pairs), and 3*3 = 9, so dim Der = 9 + 9 = 18.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! P_4 gives 8 + 12 = 20 and K_3 gives 9 + 9 = 18 — vicinal neighborhoods predict dim Der(n_G) exactly.",
+    )
+
+
+def check_m6_ex3(user_graph: object) -> GradeResult:
+    """Open-ended Module 6 Exercise 3: build any 4-vertex non-threshold graph (P_4, C_4, or 2K_2)."""
+    from .research import is_threshold_graph, vicinal_relations
+
+    if not isinstance(user_graph, SimpleGraph):
+        return GradeResult(
+            False,
+            f"Expected a SimpleGraph built with make_graph(4, edges); got {type(user_graph).__name__}.",
+            "Build a 4-vertex graph with make_graph(4, [...]).",
+        )
+    if user_graph.n != 4:
+        return GradeResult(
+            False,
+            f"Graph has {user_graph.n} vertices; expected n = 4.",
+            "Use make_graph(4, edges).",
+        )
+    if is_threshold_graph(user_graph):
+        return GradeResult(
+            False,
+            "Your graph is a threshold graph (its vicinal preorder is total!).",
+            "Build one of the three forbidden 4-vertex obstructions: P_4, C_4, or 2K_2.",
+        )
+    return GradeResult(
+        True,
+        f"Exact match! Your 4-vertex graph (|E|={user_graph.num_edges}, |<=_G|={len(vicinal_relations(user_graph))}) is a forbidden non-threshold obstruction (P_4, C_4, or 2K_2)!",
+    )
+
+
+# ===========================================================================
+# Module 7 Graders (Cohomology H^2_CE & Modular Anomalies)
+# ===========================================================================
+
+
+def check_m7_ex1(coboundary_is_cocycle: object, broken_is_cocycle: object) -> GradeResult:
+    """Check Module 7 Exercise 1: every coboundary d^1(f) passes d^2 = 0, while a broken tweak fails."""
+    if not isinstance(coboundary_is_cocycle, bool) or not isinstance(broken_is_cocycle, bool):
+        return GradeResult(
+            False,
+            "Both arguments must be booleans (True or False).",
+            "Call check_cocycle(alg, phi)[0] on ce_coboundary(...) and on the broken tweak.",
+        )
+    if coboundary_is_cocycle is not True:
+        return GradeResult(
+            False,
+            "coboundary_is_cocycle should be True.",
+            "Every fake relabeling d^1(f) automatically satisfies linearized Jacobi: d^2(d^1(f)) = 0!",
+        )
+    if broken_is_cocycle is not False:
+        return GradeResult(
+            False,
+            "broken_is_cocycle should be False.",
+            "A tweak that violates linearized Jacobi on (A, B, C) must be rejected by check_cocycle.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Fake coordinate relabelings d^1(f) always sneak past d^2 = 0 (which is why H^2_CE divides them out), while Jacobi-breaking tweaks are caught.",
+    )
+
+
+def check_m7_ex2(h0_p4: object, h0_p4_comp: object, h0_c4: object, h0_2k2: object) -> GradeResult:
+    """Check Module 7 Exercise 2: complement duality on P_4 and graded 2-step rigidity on C_4, 2K_2."""
+    vals = (h0_p4, h0_p4_comp, h0_c4, h0_2k2)
+    if any(isinstance(v, bool) or not isinstance(v, int) for v in vals):
+        return GradeResult(
+            False,
+            "All four dimensions must be exact integers.",
+            "Compute h2_weight0_dim(g) for P_4, graph_complement(P_4), C_4, and 2K_2.",
+        )
+    if (h0_p4, h0_p4_comp) != (1, 1):
+        return GradeResult(
+            False,
+            f"For P_4 and its complement got ({h0_p4}, {h0_p4_comp}); expected (1, 1).",
+            "P_4 is self-complementary with m=3, mbar=3, |<=|=8 -> 3*3 - 16 + 8 = 1.",
+        )
+    if (h0_c4, h0_2k2) != (0, 0):
+        return GradeResult(
+            False,
+            f"For C_4 and 2K_2 got ({h0_c4}, {h0_2k2}); expected (0, 0).",
+            "C_4 and 2K_2 are complementary graphs and both are graded 2-step rigid (H^2_0 = 0)!",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Complement duality matches P_4 (1 = 1) and pairs the sporadic rigid graphs C_4 and 2K_2 (0 = 0).",
+    )
+
+
+def check_m7_ex3(
+    k3_generic: object,
+    k3_f3: object,
+    s3_generic: object,
+    s3_f2: object,
+) -> GradeResult:
+    """Check Module 7 Exercise 3: modular anomalies in weight -2 (K_3 char 3: 6->9; S_3 char 2: 12->18)."""
+    vals = (k3_generic, k3_f3, s3_generic, s3_f2)
+    if any(isinstance(v, bool) or not isinstance(v, int) for v in vals):
+        return GradeResult(
+            False,
+            "All four cohomology dimensions must be exact integers.",
+            "Call h2_weight_neg2_dim(g, p) with p=10007, p=3, and p=2.",
+        )
+    if (k3_generic, k3_f3) != (6, 9):
+        return GradeResult(
+            False,
+            f"For K_3 weight -2 got (generic, F_3) = ({k3_generic}, {k3_f3}); expected (6, 9).",
+            "Over F_3, K_3 gains +3 triangle-form cocycles: 6 -> 9!",
+        )
+    if (s3_generic, s3_f2) != (12, 18):
+        return GradeResult(
+            False,
+            f"For S_3 = K_{{1,3}} weight -2 got (generic, F_2) = ({s3_generic}, {s3_f2}); expected (12, 18).",
+            "Over F_2, the star S_3 gains +6 leaf-cherry cocycles: 3*4 = 12 -> 3*6 = 18!",
+        )
+    return GradeResult(
+        True,
+        "Exact match! You caught both flagship modular anomalies: K_3 jumps 6 -> 9 at p = 3 and S_3 jumps 12 -> 18 at p = 2.",
+    )
+
+
+# ===========================================================================
+# Module 8 Graders (SNF, Integral Lattices, Rigidity, k = 3 Hypergraphs)
+# ===========================================================================
+
+
+def check_m8_ex1(
+    bench_invs: object,
+    k3_primes: object,
+    s3_primes: object,
+) -> GradeResult:
+    """Check Module 8 Exercise 1: SNF invariants (2, 6, 12) and exact torsion primes on K_3 and S_3."""
+    if not isinstance(bench_invs, (list, tuple)) or tuple(bench_invs) != (2, 6, 12):
+        return GradeResult(
+            False,
+            f"bench_invs = {bench_invs!r}; expected (2, 6, 12).",
+            "Run snf_invariants on IntMat([[2, 4, 4], [-6, 6, 12], [10, -4, -16]]).",
+        )
+    if any(isinstance(x, bool) for x in bench_invs):
+        return GradeResult(False, "bench_invs must contain integers, not booleans.", "Call snf_invariants(mat).")
+    if not isinstance(k3_primes, (list, tuple)) or tuple(k3_primes) != (3,):
+        return GradeResult(
+            False,
+            f"k3_primes = {k3_primes!r}; expected (3,).",
+            "Run torsion_primes(ce_d2_neg2_matrix(g_k3)) — the only torsion prime of K_3 is 3!",
+        )
+    if not isinstance(s3_primes, (list, tuple)) or tuple(s3_primes) != (2,):
+        return GradeResult(
+            False,
+            f"s3_primes = {s3_primes!r}; expected (2,).",
+            "Run torsion_primes(ce_d2_neg2_matrix(g_s3)) — the only torsion prime of S_3 is 2!",
+        )
+    return GradeResult(
+        True,
+        "Exact match! SNF over Z exposes (2, 6, 12) on the benchmark matrix, prime 3 on K_3, and prime 2 on S_3 — explaining Module 7's jumps from first principles.",
+    )
+
+
+def check_m8_ex2(
+    k4_f3: object,
+    c5_neg2: object,
+    rigid_names: object,
+) -> GradeResult:
+    """Check Module 8 Exercise 2: reproduce Papers 1-3 verified table facts."""
+    if isinstance(k4_f3, bool) or k4_f3 != 20:
+        return GradeResult(
+            False,
+            f"k4_f3 = {k4_f3!r}; expected 20.",
+            "In Paper 3, K_4 jumps from 10 to 10 + 10 = 20 in characteristic 3.",
+        )
+    if isinstance(c5_neg2, bool) or c5_neg2 != 0:
+        return GradeResult(
+            False,
+            f"c5_neg2 = {c5_neg2!r}; expected 0.",
+            "C_5 is a vicinal antichain (girth 5, delta >= 2), so H^2_{-2}(n_{C_5}) = 0 over every field!",
+        )
+    if not isinstance(rigid_names, (list, tuple, set)):
+        return GradeResult(
+            False,
+            "rigid_names must be a list, tuple, or set of graph names from verified_research_table().",
+            "Filter rows where row['rigid_w0'] is True.",
+        )
+    expected_rigid = {"K_2", "P_3", "K_3", "2K_2", "C_4", "K_4"}
+    if set(rigid_names) != expected_rigid:
+        return GradeResult(
+            False,
+            f"rigid_names = {sorted(set(rigid_names))}; expected {sorted(expected_rigid)}.",
+            "In verified_research_table(), K_2, P_3, K_3, 2K_2, C_4, and K_4 are graded 2-step rigid (H^2_0 = 0), while P_4, S_3, and C_5 are not.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! You reproduced Paper 3's K_4 char-3 jump (20), C_5 antichain vanishing (0), and exact rigid set {K_2, P_3, K_3, 2K_2, C_4, K_4}.",
+    )
+
+
+def check_m8_ex3(user_h3: object) -> GradeResult:
+    """Open-ended Module 8 Exercise 3: build any 4-vertex 3-uniform hypergraph with >= 2 hyperedges."""
+    from .research import Hypergraph3
+
+    if not isinstance(user_h3, Hypergraph3):
+        return GradeResult(
+            False,
+            f"Expected a Hypergraph3 built with make_hypergraph3(4, triples); got {type(user_h3).__name__}.",
+            "Call make_hypergraph3(4, [(0, 1, 2), (0, 1, 3)]).",
+        )
+    if user_h3.n != 4:
+        return GradeResult(
+            False,
+            f"Hypergraph has {user_h3.n} vertices; expected n = 4 (vertices 0, 1, 2, 3).",
+            "Call make_hypergraph3(4, [...]).",
+        )
+    if user_h3.num_hyperedges < 2:
+        return GradeResult(
+            False,
+            f"Your hypergraph has only {user_h3.num_hyperedges} hyperedge(s); include at least 2 triangular hyperedges.",
+            "For example, make_hypergraph3(4, [(0, 1, 2), (0, 1, 3)]).",
+        )
+    return GradeResult(
+        True,
+        f"Exact match! Your 4-vertex 3-uniform hypergraph has |E_3| = {user_h3.num_hyperedges}, dim = {user_h3.dim}, center = {user_h3.center_basis()}, and obeys the 3-Lie Fundamental Identity automatically!",
+    )

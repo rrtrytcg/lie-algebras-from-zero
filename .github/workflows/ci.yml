@@ -34,11 +34,13 @@ jobs:
         run: python audit/independent_verify.py
       - name: Run Article IV.3 Auto-Grader Mutation Suite
         run: python audit/mutation_test.py
-      - name: Verify Interactive Web Engine Parity (Node.js)
-        run: node audit/verify_web_engine.mjs
-      - name: Run python-flint Exact SNF & Modular Rank Smoke Test
+      - name: Verify Interactive Web Engine Parity & Syntax (Node.js)
         run: |
-          python -c "import sys; sys.path.insert(0, 'src'); from liezero import flint_smoke_test; r = flint_smoke_test(); print(r); assert r['snf_diagonal'] == [2, 6, 12] and (r['rank_F2'], r['rank_F3'], r['rank_F5']) == (0, 1, 3)"
+          node audit/verify_web_engine.mjs
+          node --check web/app.js
+      - name: Run python-flint Exact SNF & Modular Rank Cross-Check
+        run: |
+          python -c "import sys; sys.path.insert(0, 'src'); from liezero import IntMat, flint_smoke_test, snf_invariants, make_graph, ce_d2_neg2_matrix, to_fmpz_mat; r = flint_smoke_test(); print(r); assert r['snf_diagonal'] == [2, 6, 12] and (r['rank_F2'], r['rank_F3'], r['rank_F5']) == (0, 1, 3); g_k3 = make_graph(3, [(0,1),(0,2),(1,2)]); dk3 = ce_d2_neg2_matrix(g_k3); flint_snf = to_fmpz_mat(dk3).snf(); flint_diag = tuple(int(flint_snf[i,i]) for i in range(min(dk3.shape)) if int(flint_snf[i,i]) > 0); assert flint_diag == snf_invariants(dk3), f'SNF mismatch: {flint_diag} vs {snf_invariants(dk3)}'; print('python-flint K_3 SNF cross-check PASS:', [x for x in flint_diag if x > 1])"
 
   jupyterlite-build:
     name: Build Static JupyterLite Site
@@ -59,7 +61,10 @@ jobs:
         working-directory: jupyterlite
         run: jupyter lite build --config jupyter_lite_config.json
       - name: Copy interactive student web app to site root
-        run: cp web/index.html web/styles.css web/app.js web/engine.js _output/
+        run: |
+          cp web/index.html web/styles.css web/app.js web/engine.js web/cinema.js _output/
+          cp -r web/storyboards _output/storyboards
+          if [ -d web/audio ]; then cp -r web/audio _output/audio; fi
       - name: Verify expected notebooks and engine in built bundle
         run: |
           test -f _output/index.html
@@ -80,6 +85,12 @@ jobs:
           test -f _output/files/modules/module_04_derived_lower_central_series/liezero/__init__.py
           test -f _output/files/modules/module_05_graph_lie_algebras/notebook.ipynb
           test -f _output/files/modules/module_05_graph_lie_algebras/liezero/__init__.py
+          test -f _output/files/modules/module_06_derivations/notebook.ipynb
+          test -f _output/files/modules/module_06_derivations/liezero/__init__.py
+          test -f _output/files/modules/module_07_deformations_h2/notebook.ipynb
+          test -f _output/files/modules/module_07_deformations_h2/liezero/__init__.py
+          test -f _output/files/modules/module_08_rigidity_lattices_k3/notebook.ipynb
+          test -f _output/files/modules/module_08_rigidity_lattices_k3/liezero/__init__.py
           test -f _output/files/liezero/__init__.py
           test -f _output/files/src/liezero/exact_mat.py
       - name: Configure GitHub Pages

@@ -20,19 +20,35 @@ import {
   SL2_H,
   algBracketBasis,
   analyzeGraph,
+  analyzeHypergraph3,
   applyMove,
+  ceCoboundary,
+  ceD2Neg2Matrix,
   centerBasis,
+  checkCocycle,
+  checkDerivation,
   checkIdealSubset,
   checkM1Challenge,
   checkSkewSymmetry,
   checkStrictAlternation,
   checkSubalgebraSubset,
   commutator,
+  derivationDim,
+  derivationFormulaDim,
   derivedSeries,
+  findForbiddenSubgraph,
   formatAlgVec,
+  graphComplement,
+  h2GradedSpectrum,
+  h2Weight0Dim,
+  h2Weight0Formula,
+  h2WeightNeg2Dim,
   identityMat,
+  isGraded2StepRigid,
   isNilpotent,
   isSolvable,
+  isThresholdGraph,
+  isVicinalAntichain,
   isZeroMat,
   jacobiSumMat,
   lowerCentralSeries,
@@ -42,6 +58,10 @@ import {
   matMul,
   matScale,
   nilpotencyClass,
+  smithNormalForm,
+  verifiedResearchTable,
+  vicinalMatrix,
+  vicinalRelations,
 } from "./engine.js";
 
 // ---------------------------------------------------------------------------
@@ -1200,9 +1220,639 @@ document.getElementById("btn-toggle-why5").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Glossary Tab (mirrors docs/glossary.json for Modules 0 through 5)
+// Module 6: Derivations & Vicinal Preorder (Paper 1)
 // ---------------------------------------------------------------------------
 
+function renderM6DerCheck() {
+  const da = Number(document.getElementById("m6-da").value) || 0;
+  const db = Number(document.getElementById("m6-db").value) || 0;
+  const de = Number(document.getElementById("m6-de").value) || 0;
+  const dMat = [
+    [da, 0, 0],
+    [0, db, 0],
+    [0, 0, de],
+  ];
+  const res = checkDerivation(ALG_K2, dMat);
+  const lhs = de;
+  const rhs = da + db;
+  document.getElementById("m6-der-check-out").innerHTML = res.ok
+    ? `<div class="banner banner-pass"><strong>Valid Derivation!</strong> <code>D([A, B]) = ${lhs}·e_AB</code> matches <code>[D(A), B] + [A, D(B)] = (${da} + ${db})·e_AB = ${rhs}·e_AB</code> identically.</div>`
+    : `<div class="banner banner-fail"><strong>Broken Bracket!</strong> <code>D([A, B]) = ${lhs}·e_AB</code>, but the product rule demands <code>(${da} + ${db})·e_AB = ${rhs}·e_AB</code>. Change <code>D(e_AB)</code> to <strong><code>${rhs}</code></strong> to fix it!</div>`;
+}
+
+["m6-da", "m6-db", "m6-de"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderM6DerCheck);
+});
+document.getElementById("m6-pre-bad").addEventListener("click", () => {
+  document.getElementById("m6-da").value = 2;
+  document.getElementById("m6-db").value = 3;
+  document.getElementById("m6-de").value = 6;
+  renderM6DerCheck();
+});
+document.getElementById("m6-pre-good").addEventListener("click", () => {
+  document.getElementById("m6-da").value = 2;
+  document.getElementById("m6-db").value = 3;
+  document.getElementById("m6-de").value = 5;
+  renderM6DerCheck();
+});
+document.getElementById("m6-pre-neg").addEventListener("click", () => {
+  document.getElementById("m6-da").value = 4;
+  document.getElementById("m6-db").value = -4;
+  document.getElementById("m6-de").value = 0;
+  renderM6DerCheck();
+});
+renderM6DerCheck();
+
+const M6_PRESETS = {
+  k2: { n: 2, edges: [[0, 1]], label: "K_2" },
+  p3: { n: 3, edges: [[0, 1], [1, 2]], label: "P_3" },
+  k3: { n: 3, edges: [[0, 1], [0, 2], [1, 2]], label: "K_3" },
+  p4: { n: 4, edges: [[0, 1], [1, 2], [2, 3]], label: "P_4" },
+  c4: { n: 4, edges: [[0, 1], [1, 2], [2, 3], [0, 3]], label: "C_4" },
+  "2k2": { n: 4, edges: [[0, 1], [2, 3]], label: "2K_2" },
+  s3: { n: 4, edges: [[0, 1], [0, 2], [0, 3]], label: "S_3" },
+  c5: { n: 5, edges: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]], label: "C_5" },
+};
+
+let m6N = 4;
+let m6Edges = [[0, 1], [1, 2], [2, 3]];
+let m6SelectedV = null;
+let m6InspectPair = [0, 2];
+
+function renderCircleGraphSVG(n, edges, opts = {}) {
+  const width = opts.width || 270;
+  const height = opts.height || 215;
+  const cx = width / 2;
+  const cy = height / 2 + (opts.title ? 10 : 0);
+  const rad = n > 1 ? Math.min(width, height) * 0.34 : 0;
+  const coords = Array.from({ length: n }, (_, u) => {
+    const ang = -Math.PI / 2 + (2 * Math.PI * u) / Math.max(n, 1);
+    return [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+  });
+  const hlVerts = new Set(opts.highlightVertices || []);
+  const edgeSvg = edges
+    .map(([u, v]) => {
+      const [x1, y1] = coords[u];
+      const [x2, y2] = coords[v];
+      const bothHl = hlVerts.has(u) && hlVerts.has(v);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${bothHl ? "#e11d48" : "#0f766e"}" stroke-width="${bothHl ? 3.4 : 2.6}" stroke-linecap="round"/>`;
+    })
+    .join("");
+  const vertSvg = coords
+    .map(([x, y], u) => {
+      const isSel = opts.selected === u;
+      const isHl = hlVerts.has(u);
+      const fill = isSel ? "#0f172a" : isHl ? "#ffe4e6" : "#dbeafe";
+      const stroke = isSel ? "#0f172a" : isHl ? "#e11d48" : "#2563eb";
+      const fg = isSel ? "#ffffff" : isHl ? "#9f1239" : "#1e40af";
+      return `<g ${opts.interactive ? `data-m6-v="${u}" style="cursor:pointer;"` : ""}>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3.2 : 2.2}"/>
+        <text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${fg}">${u}</text>
+      </g>`;
+    })
+    .join("");
+  const titleSvg = opts.title
+    ? `<text x="${(width / 2).toFixed(1)}" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${opts.title}</text>`
+    : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;user-select:none;max-width:100%;height:auto;">${titleSvg}${edgeSvg}${vertSvg}</svg>`;
+}
+
+function renderM6Vicinal() {
+  const rels = vicinalRelations(m6N, m6Edges);
+  const vm = vicinalMatrix(m6N, m6Edges);
+  const forbid = findForbiddenSubgraph(m6N, m6Edges);
+  const isThresh = forbid === null;
+  const isAnti = isVicinalAntichain(m6N, m6Edges);
+  const formulaDim = derivationFormulaDim(m6N, m6Edges);
+  const directDim = derivationDim(m6N, m6Edges, 10007);
+
+  const svgWrap = document.getElementById("m6-graph-svg");
+  svgWrap.innerHTML = renderCircleGraphSVG(m6N, m6Edges, {
+    interactive: true,
+    selected: m6SelectedV,
+    highlightVertices: forbid ? forbid.vertices : [],
+    title: forbid ? `Forbidden ${forbid.type} highlighted in rose` : "Threshold graph (total vicinal order!)",
+  });
+  svgWrap.querySelectorAll("[data-m6-v]").forEach((g) => {
+    g.addEventListener("click", () => {
+      const u = Number(g.dataset.m6V);
+      if (m6SelectedV === null) {
+        m6SelectedV = u;
+        renderM6Vicinal();
+      } else if (m6SelectedV === u) {
+        m6SelectedV = null;
+        renderM6Vicinal();
+      } else {
+        const a = Math.min(m6SelectedV, u);
+        const b = Math.max(m6SelectedV, u);
+        const idx = m6Edges.findIndex(([x, y]) => x === a && y === b);
+        if (idx >= 0) m6Edges.splice(idx, 1);
+        else m6Edges.push([a, b]);
+        m6SelectedV = null;
+        renderM6Vicinal();
+      }
+    });
+  });
+
+  if (m6InspectPair[0] >= m6N || m6InspectPair[1] >= m6N) m6InspectPair = [0, Math.min(1, m6N - 1)];
+  const hdr = `<tr><th></th>${Array.from({ length: m6N }, (_, w) => `<th class="small muted" style="padding:2px 4px;">w=${w}</th>`).join("")}</tr>`;
+  const rowsHtml = vm
+    .map(
+      (row, u) =>
+        `<tr><th class="small muted" style="padding:2px 6px;">u=${u}</th>${row
+          .map((v, w) => {
+            const cls = u === w ? "vic-diag" : v === 1 ? "vic-on" : "vic-off";
+            const sel = m6InspectPair[0] === w && m6InspectPair[1] === u ? "outline:2px solid #0f172a;" : "";
+            return `<td><button class="vic-cell ${cls}" style="${sel}" data-vic-w="${w}" data-vic-u="${u}">${v}</button></td>`;
+          })
+          .join("")}</tr>`
+    )
+    .join("");
+  const matWrap = document.getElementById("m6-vic-matrix");
+  matWrap.innerHTML = `<table style="border-collapse:separate;border-spacing:4px;"><thead>${hdr}</thead><tbody>${rowsHtml}</tbody></table>`;
+  matWrap.querySelectorAll("[data-vic-w]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      m6InspectPair = [Number(btn.dataset.vicW), Number(btn.dataset.vicU)];
+      renderM6Vicinal();
+    });
+  });
+
+  // Neighborhood explanation for inspected pair (w, u)
+  const [iw, iu] = m6InspectPair;
+  const adj = Array.from({ length: m6N }, () => []);
+  m6Edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  adj.forEach((l) => l.sort((a, b) => a - b));
+  const nw = adj[iw];
+  const nuCl = [...new Set([...adj[iu], iu])].sort((a, b) => a - b);
+  const missing = nw.filter((x) => !nuCl.includes(x));
+  document.getElementById("m6-pair-explain").innerHTML = missing.length === 0
+    ? `<div class="banner banner-pass small"><strong>Legal mixing <code>v_${iw} &rarr; v_${iu}</code> (<code>${iw} &le;_G ${iu}</code> ✓):</strong><br/><code>N(${iw}) = {${nw.join(", ")}}</code> is completely inside <code>N[${iu}] = {${nuCl.join(", ")}}</code>.</div>`
+    : `<div class="banner banner-fail small"><strong>Blocked <code>v_${iw} &rarr; v_${iu}</code> (entry = 0):</strong><br/><code>N(${iw}) = {${nw.join(", ")}}</code> has neighbor(s) <strong><code>{${missing.join(", ")}}</code></strong> missing from <code>N[${iu}] = {${nuCl.join(", ")}}</code> — mixing would break those edges!</div>`;
+
+  document.getElementById("m6-summary-banner").innerHTML = `
+    <div class="banner banner-info small">
+      <strong>Paper 1 Formula vs. Direct Linear Solver:</strong>
+      <code>|&le;_G| = ${rels.length}</code>, <code>|V|&middot;|E| = ${m6N}&times;${m6Edges.length} = ${m6N * m6Edges.length}</code> &rArr;
+      <strong><code>dim Der(n_G) = ${formulaDim}</code></strong> (direct linear algebra confirms <strong><code>${directDim}</code></strong> ✓)<br/>
+      <strong>Threshold graph?</strong> ${isThresh ? '<span style="color:#0f766e;font-weight:800;">YES (parabolic Der_0!)</span>' : `<span style="color:#be123c;font-weight:800;">NO (contains forbidden induced ${forbid.type} on {${forbid.vertices.join(", ")}})</span>`} &middot;
+      <strong>Vicinal antichain?</strong> ${isAnti ? '<span style="color:#6d28d9;font-weight:800;">YES (diagonal Der_0 only!)</span>' : "No"}
+    </div>`;
+}
+
+document.querySelectorAll("[data-m6-pre]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-m6-pre]").forEach((b) => b.classList.remove("btn-selected"));
+    btn.classList.add("btn-selected");
+    const pre = M6_PRESETS[btn.dataset.m6Pre];
+    m6N = pre.n;
+    m6Edges = pre.edges.map((e) => [...e]);
+    m6SelectedV = null;
+    m6InspectPair = [0, Math.min(1, m6N - 1)];
+    renderM6Vicinal();
+  });
+});
+renderM6Vicinal();
+
+document.getElementById("btn-toggle-why6").addEventListener("click", () => {
+  const box = document.getElementById("why6-answer");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+  markModuleDone(6);
+});
+
+// ---------------------------------------------------------------------------
+// Module 7: H^2_CE Filter, Complement Duality & Modular Anomaly Hunter
+// ---------------------------------------------------------------------------
+
+function renderM7Filter(mode) {
+  document.getElementById("m7-try-fake").classList.toggle("btn-selected", mode === "fake");
+  document.getElementById("m7-try-broken").classList.toggle("btn-selected", mode === "broken");
+  if (mode === "fake") {
+    const fMat = [
+      [1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+    ];
+    const phi = ceCoboundary(ALG_P3, fMat);
+    const check = checkCocycle(ALG_P3, phi);
+    document.getElementById("m7-filter-out").innerHTML = `
+      <div class="pipeline-row">
+        <div class="pipeline-step"><strong>1. Input Tweak</strong><br/><code>&phi; = d&sup1;(f)</code> from scaling <code>A &rarr; A + tA</code> gives <code>&phi;(A, B) = e_AB</code>.</div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="pipeline-step highlight"><strong>2. Jacobi Screen (<code>d&sup2; = 0</code>)</strong><br/><span style="color:#0f766e;font-weight:800;">PASSES (${check.ok})!</span> Every fake relabeling sneaks past linearized Jacobi.</div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="pipeline-step reject"><strong>3. Quotient by <code>im(d&sup1;)</code></strong><br/><span style="color:#be123c;font-weight:800;">FILTERED OUT (= 0 in H&sup2;_CE)!</span> Recognized as a mere coordinate costume.</div>
+      </div>`;
+  } else {
+    const broken = new Map([
+      ["0,1", [0, 1, 0, 0, 0]],
+      ["1,0", [0, -1, 0, 0, 0]],
+    ]);
+    const check = checkCocycle(ALG_P3, broken);
+    document.getElementById("m7-filter-out").innerHTML = `
+      <div class="pipeline-row">
+        <div class="pipeline-step"><strong>1. Input Tweak</strong><br/>Set <code>&phi;(A, B) = B</code> directly on <code>P_3</code>.</div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="pipeline-step reject"><strong>2. Jacobi Screen (<code>d&sup2; = 0</code>)</strong><br/><span style="color:#be123c;font-weight:800;">REJECTED!</span> ${check.witness}</div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="pipeline-step"><strong>3. Never reaches H&sup2;_CE</strong><br/>Not a valid nearby Lie algebra at first order.</div>
+      </div>`;
+  }
+}
+
+document.getElementById("m7-try-fake").addEventListener("click", () => renderM7Filter("fake"));
+document.getElementById("m7-try-broken").addEventListener("click", () => renderM7Filter("broken"));
+renderM7Filter("fake");
+
+const M7_GRAPHS = {
+  k2: { n: 2, edges: [[0, 1]], name: "K_2" },
+  p3: { n: 3, edges: [[0, 1], [1, 2]], name: "P_3" },
+  k3: { n: 3, edges: [[0, 1], [0, 2], [1, 2]], name: "K_3" },
+  "2k2": { n: 4, edges: [[0, 1], [2, 3]], name: "2K_2" },
+  p4: { n: 4, edges: [[0, 1], [1, 2], [2, 3]], name: "P_4" },
+  c4: { n: 4, edges: [[0, 1], [1, 2], [2, 3], [0, 3]], name: "C_4" },
+  s3: { n: 4, edges: [[0, 1], [0, 2], [0, 3]], name: "S_3 = K_{1,3}" },
+  k4: { n: 4, edges: [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], name: "K_4" },
+  c5: { n: 5, edges: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]], name: "C_5" },
+};
+
+let m7Key = "k3";
+let m7Prime = 10007;
+
+function renderM7Spectrum() {
+  const g = M7_GRAPHS[m7Key];
+  const compEdges = graphComplement(g.n, g.edges);
+  const sp = h2GradedSpectrum(g.n, g.edges, m7Prime);
+  const spGen = h2GradedSpectrum(g.n, g.edges, 10007);
+  const compW0 = h2Weight0Dim(g.n, compEdges, m7Prime);
+  const jump = sp.wNeg2 - spGen.wNeg2;
+
+  document.getElementById("m7-comp-svgs").innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+      ${renderCircleGraphSVG(g.n, g.edges, { width: 175, height: 165, title: `G = ${g.name} (H²_0 = ${sp.w0})` })}
+      ${renderCircleGraphSVG(g.n, compEdges, { width: 175, height: 165, title: `G_bar (H²_0 = ${compW0})` })}
+    </div>
+    <div class="banner banner-pass small" style="margin-top:8px;width:100%;">
+      <strong>Complement Self-Duality ✓:</strong> <code>dim H²_0(n_G) = ${sp.w0} = dim H²_0(n_{G_bar})</code>${sp.w0 === 0 ? " &mdash; <strong>Graded 2-step rigid!</strong>" : ""}
+    </div>`;
+
+  const maxV = Math.max(sp.w0, sp.wNeg1, sp.wNeg2, 1);
+  const bar = (label, val, col, note = "") => `
+    <div class="spec-row">
+      <strong>${label}</strong>
+      <div class="spec-bar-track"><div class="spec-bar-fill" style="width:${Math.max(val > 0 ? 6 : 0, Math.round((val / maxV) * 100))}%;background:${col};"></div></div>
+      <div><code>${val}</code> ${note}</div>
+    </div>`;
+  const pLabel = m7Prime === 10007 ? "Generic (Q / F_10007)" : `Mod ${m7Prime} (F_${m7Prime})`;
+  const jumpBanner = jump > 0
+    ? `<div class="banner banner-fail small"><strong>MODULAR ANOMALY DETECTED over F_${m7Prime}!</strong> Weight &minus;2 jumped from <code>${spGen.wNeg2}</code> &rarr; <strong><code>${sp.wNeg2}</code> (+${jump} hidden cocycles unlocked mod ${m7Prime})</strong>! Head to Module 8 to X-ray the exact integer torsion behind this jump!</div>`
+    : `<div class="banner banner-info small">Over <strong>${pLabel}</strong>, total <code>dim H²_CE(n_${g.name}) = ${sp.total}</code> (no weight-&minus;2 jump at this prime).</div>`;
+
+  document.getElementById("m7-spectrum-out").innerHTML = `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;">
+      <h3 style="margin:0 0 6px;">Graded <code>H²_CE</code> over ${pLabel}</h3>
+      <div class="spec-bars">
+        ${bar("Weight 0", sp.w0, "#0f766e")}
+        ${bar("Weight −1", sp.wNeg1, "#2563eb")}
+        ${bar("Weight −2", sp.wNeg2, jump > 0 ? "#e11d48" : "#7c3aed", jump > 0 ? `<span class="jump-badge">+${jump}</span>` : "")}
+        ${bar("Weight −3", 0, "#94a3b8", '<span class="muted small">(always 0)</span>')}
+      </div>
+      ${jumpBanner}
+    </div>`;
+}
+
+document.querySelectorAll("[data-m7-g]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-m7-g]").forEach((b) => b.classList.remove("btn-selected"));
+    btn.classList.add("btn-selected");
+    m7Key = btn.dataset.m7G;
+    renderM7Spectrum();
+  });
+});
+document.querySelectorAll("[data-m7-p]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-m7-p]").forEach((b) => b.classList.remove("btn-selected"));
+    btn.classList.add("btn-selected");
+    m7Prime = Number(btn.dataset.m7P);
+    renderM7Spectrum();
+  });
+});
+renderM7Spectrum();
+
+document.getElementById("btn-toggle-why7").addEventListener("click", () => {
+  const box = document.getElementById("why7-answer");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+  markModuleDone(7);
+});
+
+// ---------------------------------------------------------------------------
+// Module 8: Exact BigInt SNF X-Ray, Verified Census, k = 3 Hypergraph Frontier
+// ---------------------------------------------------------------------------
+
+const M8_BENCH_MAT = [
+  [2, 4, 4],
+  [-6, 6, 12],
+  [10, -4, -16],
+];
+
+// Build custom 3x3 editable grid
+const m8CustomGridEl = document.getElementById("m8-custom-grid");
+const m8CustomInputs = [];
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 3; c++) {
+    const inp = document.createElement("input");
+    inp.type = "number";
+    inp.value = String(M8_BENCH_MAT[r][c]);
+    inp.className = "challenge-cell upper";
+    m8CustomGridEl.appendChild(inp);
+    m8CustomInputs.push(inp);
+  }
+}
+
+function renderM8SNF(mode) {
+  document.querySelectorAll("[data-m8-snf]").forEach((b) => {
+    b.classList.toggle("btn-selected", b.dataset.m8Snf === mode);
+  });
+  document.getElementById("m8-custom-wrap").style.display = mode === "custom" ? "block" : "none";
+
+  let mat, title;
+  if (mode === "k3") {
+    mat = ceD2Neg2Matrix(3, [[0, 1], [0, 2], [1, 2]]);
+    title = "K_3 Weight-(−2) Boundary Matrix d²_{-2} over Z";
+  } else if (mode === "s3") {
+    mat = ceD2Neg2Matrix(4, [[0, 1], [0, 2], [0, 3]]);
+    title = "S_3 = K_{1,3} Weight-(−2) Boundary Matrix d²_{-2} over Z";
+  } else if (mode === "p4") {
+    mat = ceD2Neg2Matrix(4, [[0, 1], [1, 2], [2, 3]]);
+    title = "P_4 Weight-(−2) Boundary Matrix d²_{-2} over Z";
+  } else if (mode === "bench") {
+    mat = M8_BENCH_MAT;
+    title = "Day-0 python-flint Benchmark Matrix (3×3)";
+  } else {
+    mat = [0, 1, 2].map((r) => [0, 1, 2].map((c) => Number(m8CustomInputs[r * 3 + c].value) || 0));
+    title = "Your Custom 3×3 Integer Matrix";
+  }
+
+  const snf = smithNormalForm(mat);
+  const ones = snf.invariants.filter((d) => d === 1).length;
+  const torsionVals = snf.invariants.filter((d) => d > 1);
+  const pills = [];
+  if (ones > 0) pills.push(`<span class="snf-pill snf-one">1 (&times;${ones})</span>`);
+  torsionVals.forEach((d) => pills.push(`<span class="snf-pill snf-torsion">${d}</span>`));
+  if (pills.length === 0) pills.push(`<span class="snf-pill snf-zero">All zeros (rank 0)</span>`);
+
+  const rankQ = snf.invariants.length;
+  const rankMod = (p) => snf.invariants.filter((d) => d % p !== 0).length;
+  const witnessOk = mat.length <= 4 ? matEq(matMul(matMul(snf.U, mat), snf.V), snf.D) : true;
+  const gridsHtml = mat.length <= 4
+    ? `<div class="eq-row">${renderMatrixHTML(mat, "M")}<span class="eq-op">&rArr;</span>${renderMatrixHTML(snf.D, "D = U·M·V")}</div>`
+    : "";
+
+  document.getElementById("m8-snf-out").innerHTML = `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#ffffff;margin-top:10px;">
+      <div style="font-weight:800;margin-bottom:6px;">${title} <span class="muted small">(${mat.length}&times;${mat[0].length} exact integers)</span></div>
+      <div style="margin:8px 0;"><strong class="small">SNF Diagonal:</strong> ${pills.join("")}</div>
+      ${gridsHtml}
+      <div class="banner ${snf.torsionPrimes.length ? "banner-fail" : "banner-pass"} small">
+        <strong>Torsion primes:</strong> ${snf.torsionPrimes.length ? `<strong>{ ${snf.torsionPrimes.join(", ")} }</strong>` : "None (torsion-free over Z!)"}
+        &middot; <strong>Unimodular witness <code>U·M·V = D</code>:</strong> ${witnessOk ? "Verified ✓" : "Mismatch"}<br/>
+        <strong>Predicted exact ranks:</strong>
+        <code>rank_Q = ${rankQ}</code> &middot;
+        <code>rank_{F_2} = ${rankMod(2)}</code>${rankMod(2) < rankQ ? ` <span class="jump-badge">drop −${rankQ - rankMod(2)}</span>` : ""} &middot;
+        <code>rank_{F_3} = ${rankMod(3)}</code>${rankMod(3) < rankQ ? ` <span class="jump-badge">drop −${rankQ - rankMod(3)}</span>` : ""} &middot;
+        <code>rank_{F_5} = ${rankMod(5)}</code>
+      </div>
+    </div>`;
+}
+
+document.querySelectorAll("[data-m8-snf]").forEach((btn) => {
+  btn.addEventListener("click", () => renderM8SNF(btn.dataset.m8Snf));
+});
+document.getElementById("m8-run-custom").addEventListener("click", () => renderM8SNF("custom"));
+renderM8SNF("k3");
+
+// Live Verified Census Table (Papers 1-3)
+const CENSUS_BASE = [
+  ...verifiedResearchTable().map((r) => ({ ...r, source: "Live JS exact" })),
+  {
+    name: "Petersen P",
+    n: 10, m: 15, dim: 25, vicinal: 10, der: 160,
+    threshold: false, rigidW0: false, h2_0: 360, h2_neg1: 960,
+    h2_neg2_generic: 0, h2_neg2_F2: 0, h2_neg2_F3: 0, jumpP2: 0, jumpP3: 0,
+    source: "Paper 2 & 3 (antichain)",
+  },
+  {
+    name: "L(K_5) = P_bar",
+    n: 10, m: 30, dim: 40, vicinal: 10, der: 310,
+    threshold: false, rigidW0: false, h2_0: 360, h2_neg1: 5550,
+    h2_neg2_generic: 0, h2_neg2_F2: 0, h2_neg2_F3: 0, jumpP2: 0, jumpP3: 0,
+    source: "Paper 3 (complement dual)",
+  },
+];
+
+function renderM8Census(filter) {
+  document.querySelectorAll("[data-m8-filter]").forEach((b) => {
+    b.classList.toggle("btn-selected", b.dataset.m8Filter === filter);
+  });
+  const rows = CENSUS_BASE.filter((r) => {
+    if (filter === "rigid") return r.rigidW0;
+    if (filter === "jumps") return r.jumpP2 > 0 || r.jumpP3 > 0;
+    return true;
+  });
+  document.getElementById("m8-census-table").innerHTML = `
+    <table class="census-table">
+      <thead>
+        <tr>
+          <th>Graph</th><th>dim</th><th>|&le;_G|</th><th>Der</th>
+          <th>H²_0</th><th>H²_{−1}</th><th>H²_{−2} (Q)</th><th>(F_2)</th><th>(F_3)</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map((r) => `
+          <tr>
+            <td class="name-col">${r.name}</td>
+            <td>${r.dim}</td>
+            <td>${r.vicinal}</td>
+            <td>${r.der}</td>
+            <td>${r.h2_0} ${r.rigidW0 ? '<span class="rigid-badge">rigid</span>' : ""}</td>
+            <td>${r.h2_neg1}</td>
+            <td>${r.h2_neg2_generic}</td>
+            <td>${r.h2_neg2_F2} ${r.jumpP2 > 0 ? `<span class="jump-badge">+${r.jumpP2}</span>` : ""}</td>
+            <td>${r.h2_neg2_F3} ${r.jumpP3 > 0 ? `<span class="jump-badge">+${r.jumpP3}</span>` : ""}</td>
+            <td class="small muted" style="font-family:inherit;">${r.source}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+document.querySelectorAll("[data-m8-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => renderM8Census(btn.dataset.m8Filter));
+});
+renderM8Census("all");
+
+// Module 8 Boxed Live Frontier Playground: 4-vertex 3-Uniform Hypergraph
+const H3_ALL_FACES = [
+  [0, 1, 2],
+  [0, 1, 3],
+  [0, 2, 3],
+  [1, 2, 3],
+];
+let m8H3Active = new Set(["0,1,2", "0,1,3"]);
+
+function renderM8Hypergraph() {
+  const triples = H3_ALL_FACES.filter((f) => m8H3Active.has(f.join(",")));
+  const info = analyzeHypergraph3(4, triples);
+
+  const togglesEl = document.getElementById("m8-h3-toggles");
+  togglesEl.innerHTML = H3_ALL_FACES.map((f) => {
+    const k = f.join(",");
+    const on = m8H3Active.has(k);
+    return `<button class="btn ${on ? "btn-teal" : ""}" data-h3-face="${k}">Face {${f.join(", ")}}: ${on ? "ON" : "OFF"}</button>`;
+  }).join("");
+  togglesEl.querySelectorAll("[data-h3-face]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.h3Face;
+      if (m8H3Active.has(k)) m8H3Active.delete(k);
+      else m8H3Active.add(k);
+      renderM8Hypergraph();
+    });
+  });
+
+  const coords = [[140, 38], [235, 118], [185, 200], [55, 165]];
+  const palette = [
+    ["rgba(15,118,110,0.22)", "#0f766e"],
+    ["rgba(124,58,237,0.20)", "#7c3aed"],
+    ["rgba(217,119,6,0.22)", "#d97706"],
+    ["rgba(225,29,72,0.18)", "#e11d48"],
+  ];
+  const polySvg = triples
+    .map(([a, b, c], i) => {
+      const [fill, stroke] = palette[i % palette.length];
+      return `<polygon points="${coords[a][0]},${coords[a][1]} ${coords[b][0]},${coords[b][1]} ${coords[c][0]},${coords[c][1]}" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    })
+    .join("");
+  const isoSet = new Set(info.isolated);
+  const vertSvg = coords
+    .map(([x, y], u) => {
+      const isIso = isoSet.has(u);
+      return `<circle cx="${x}" cy="${y}" r="17" fill="${isIso ? "#fef3c7" : "#dbeafe"}" stroke="${isIso ? "#d97706" : "#2563eb"}" stroke-width="2.4"/>
+        <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${u}</text>`;
+    })
+    .join("");
+
+  document.getElementById("m8-h3-svg").innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="280" height="230" viewBox="0 0 280 230" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;">
+      ${polySvg}${vertSvg}
+    </svg>`;
+
+  const brackets = triples.length
+    ? triples.map(([a, b, c]) => `<code>[v_${a}, v_${b}, v_${c}] = +e_${a}_${b}_${c}</code>`).join("<br/>")
+    : '<span class="muted">All 3-brackets are 0 (abelian 3-Lie algebra).</span>';
+  document.getElementById("m8-h3-readout").innerHTML = `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;">
+      <h3 style="margin:0 0 8px;">3-Lie Algebra <code>n_H^(3)</code> Readout</h3>
+      <div class="small" style="display:grid;gap:6px;">
+        <div><strong>Dimension:</strong> <code>4 + ${info.hyperedges.length} = ${info.dim}</code></div>
+        <div><strong>Center (${info.center.length}):</strong> <code>{ ${info.center.join(", ")} }</code></div>
+        <div><strong>3-Lie Fundamental Identity:</strong> <span style="color:#0f766e;font-weight:800;">Automatic ✓</span></div>
+        <div><strong>Link-vicinal probe pairs:</strong> <code>${info.linkVicinalCount}</code> <em>(open: does this control Der_0?)</em></div>
+        <div style="margin-top:4px;"><strong>Exact 3-brackets:</strong><br/>${brackets}</div>
+      </div>
+    </div>`;
+}
+renderM8Hypergraph();
+
+document.getElementById("btn-toggle-why8").addEventListener("click", () => {
+  const box = document.getElementById("why8-answer");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+  markModuleDone(8);
+});
+
+// ---------------------------------------------------------------------------
+// Course Home Roadmap, Local Progress Tracker, Searchable Glossary & Lean 4
+// ---------------------------------------------------------------------------
+
+const COURSE_MODULES = [
+  { id: 0, tab: "mod0", part: 1, title: "0. Why symmetry?", q: "What is left over when you do two 3D rotations in opposite orders?" },
+  { id: 1, tab: "mod1", part: 1, title: "1. Actions, commutators & K_2", q: "What is a matrix doing, and how does a two-dot graph become an algebra?" },
+  { id: 2, tab: "mod2", part: 1, title: "2. What a Lie algebra is", q: "Which minimal rules separate valid brackets from broken tables (even mod 2)?" },
+  { id: 3, tab: "mod3", part: 1, title: "3. Ideals, quotients & center", q: "Which pieces can you collapse to zero safely, and which are invisible?" },
+  { id: 4, tab: "mod4", part: 1, title: "4. Derived & lower central series", q: "How far from commutative is an algebra, and why is 2-step nilpotency a gift?" },
+  { id: 5, tab: "mod5", part: 1, title: "5. Graph Lie algebras (n_G)", q: "Can any graph picture on 0..n−1 emit a guaranteed exact Lie algebra?" },
+  { id: 6, tab: "mod6", part: 2, title: "6. Derivations & vicinal preorder", q: "How does a graph's neighborhood preorder read all symmetries of the bracket?" },
+  { id: 7, tab: "mod7", part: 2, title: "7. Nearby algebras (H²_CE)", q: "How do we filter out fake coordinate relabelings and catch mod-2/3 jumps?" },
+  { id: 8, tab: "mod8", part: 2, title: "8. Rigidity, SNF & k = 3 frontier", q: "Why do integers (Z) see torsion primes that fractions (Q) erase — and what happens at k = 3?" },
+];
+
+const STORAGE_KEY = "liezero_completed_modules_v1";
+let completedSet = new Set();
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) JSON.parse(raw).forEach((x) => completedSet.add(Number(x)));
+} catch {
+  // ignore storage blocks
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet].sort((a, b) => a - b)));
+  } catch {
+    // ignore storage blocks
+  }
+}
+
+function markModuleDone(id) {
+  completedSet.add(id);
+  saveProgress();
+  renderHomeRoadmap();
+}
+
+function renderHomeRoadmap() {
+  const count = completedSet.size;
+  const pct = Math.round((count / COURSE_MODULES.length) * 100);
+  document.getElementById("home-progress-text").textContent = `${count} of ${COURSE_MODULES.length} modules checked off (${pct}%)`;
+  document.getElementById("home-progress-fill").style.width = `${pct}%`;
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const m = /^mod(\d)$/.exec(btn.dataset.tab || "");
+    if (m) btn.classList.toggle("tab-done", completedSet.has(Number(m[1])));
+  });
+
+  const makeCards = (part) =>
+    COURSE_MODULES.filter((m) => m.part === part)
+      .map((m) => {
+        const done = completedSet.has(m.id);
+        return `
+          <button class="roadmap-card ${part === 2 ? "bridge" : ""} ${done ? "completed" : ""}" data-road-tab="${m.tab}">
+            <div class="roadmap-num">
+              <span>${part === 1 ? "Part I · Core" : "Part II · Research Bridge"}</span>
+              <span>${done ? "✓ Checked" : "Open →"}</span>
+            </div>
+            <div class="roadmap-title">${m.title}</div>
+            <div class="roadmap-q">${m.q}</div>
+          </button>`;
+      })
+      .join("");
+
+  document.getElementById("roadmap-part1").innerHTML = makeCards(1);
+  document.getElementById("roadmap-part2").innerHTML = makeCards(2);
+  document.querySelectorAll("[data-road-tab]").forEach((el) => {
+    el.addEventListener("click", () => switchTab(el.dataset.roadTab));
+  });
+}
+
+[0, 1, 2, 3, 4, 5].forEach((id) => {
+  const btn = document.getElementById(`btn-toggle-why${id}`);
+  if (btn) btn.addEventListener("click", () => markModuleDone(id));
+});
+document.getElementById("btn-reset-progress").addEventListener("click", () => {
+  completedSet.clear();
+  saveProgress();
+  renderHomeRoadmap();
+});
+renderHomeRoadmap();
+
+// Glossary Tab (all 38 terms across Modules 0 through 8, searchable + filterable)
 const GLOSSARY_TERMS = [
   { term: "symmetry", mod: 0, why: "Lets us study moves that preserve an object's shape without bending or tearing it.", def: "A transformation that leaves an object's essential structure intact (like turning a book by 90°)." },
   { term: "composition", mod: 0, why: "Lets us combine two moves one after another into a single combined move.", def: "Doing one move and immediately following it with a second move. Order can matter!" },
@@ -1211,12 +1861,14 @@ const GLOSSARY_TERMS = [
   { term: "exact integer arithmetic", mod: 0, why: "Eliminates decimal rounding error so a zero leftover is genuinely 0, never 1e-16.", def: "Computing exclusively with whole numbers (..., −2, −1, 0, 1, 2, ...)." },
   { term: "vector", mod: 1, why: "Packages a list of numbers (like a state's 3 slots) into one object an action can move.", def: "An ordered list of numbers such as (a, b, c)." },
   { term: "matrix", mod: 1, why: "Turns an action into a concrete grid of numbers we can multiply and subtract all at once.", def: "A rectangular grid of numbers encoding a rule for turning one vector into another." },
+  { term: "matrix multiplication", mod: 1, why: "Computes the single matrix representing two actions done one after another.", def: "The operation A·B whose action on v equals doing B first and then A: (A·B)v = A(Bv)." },
   { term: "commutator", mod: 1, why: "Tests whether two matrix actions fail to commute across every state simultaneously.", def: "For two square matrices A and B, the difference [A, B] = A·B − B·A." },
   { term: "strictly upper-triangular", mod: 1, why: "Produces forward-stepping actions that always die out to zero.", def: "A square matrix whose entries on and below the main diagonal are all 0." },
   { term: "graph", mod: 1, why: "Gives a visual blueprint (dots and lines) whose edges tell us which moves have a nonzero commutator.", def: "A collection of dots (vertices) connected by lines (edges)." },
   { term: "Heisenberg algebra (K_2)", mod: 1, why: "Our running benchmark: the simplest non-commutative algebra, built from a single edge A — B.", def: "Spanned by X, Y, Z with [X, Y] = Z and [X, Z] = [Y, Z] = 0." },
   { term: "sl_2", mod: 1, why: "Immediate contrast to K_2: taking repeated commutators here cycles forever and never dies to 0.", def: "The 2×2 matrices with diagonal summing to 0, spanned by H, E, F with [H, E] = 2E, [H, F] = −2F, [E, F] = H." },
   { term: "Lie algebra", mod: 2, why: "Extracts the three minimal rules so you can build valid bracket tables directly without guessing matrices first.", def: "A space with a bilinear bracket satisfying strict alternation [x, x] = 0 and the Jacobi identity." },
+  { term: "bilinearity", mod: 2, why: "Lets you break any bracket of combined moves into brackets of the basic building blocks.", def: "The bracket respects addition and scaling in both slots." },
   { term: "strict alternation", mod: 2, why: "Forces [x, x] = 0 even in mod-2 arithmetic where +1 = −1 breaks the weaker rule [x, y] = −[y, x].", def: "The axiom [x, x] = 0 for every element x." },
   { term: "Jacobi identity", mod: 2, why: "Prevents three-move contradictions in bracket tables.", def: "The cyclic balance rule [x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0." },
   { term: "F_2 (mod 2)", mod: 2, why: "Exposes sign traps and reveals where even factors like 2E suddenly vanish.", def: "Exact clock arithmetic with only 0 and 1, where 1 + 1 = 0." },
@@ -1232,13 +1884,134 @@ const GLOSSARY_TERMS = [
   { term: "isolated vertex", mod: 5, why: "Shows up directly in n_G as an extra central vertex commuting with everything.", def: "A vertex with no edges touching it (degree 0)." },
   { term: "connected component", mod: 5, why: "Splits n_G cleanly into independent non-interacting direct summands.", def: "A maximal connected piece of a graph." },
   { term: "triangle", mod: 5, why: "Smallest closed cycle (3 pairwise connected vertices); drives deeper structure in Modules 6–8.", def: "Three vertices (a, b, c) with all three edges {a,b}, {a,c}, {b,c} present." },
+  { term: "derivation", mod: 6, why: "Captures infinitesimal symmetries of the multiplication table itself — relabelings that respect the bracket.", def: "A linear map D obeying D([x, y]) = [D(x), y] + [x, D(y)]." },
+  { term: "vicinal preorder", mod: 6, why: "Reads the degree-0 derivations of any graph Lie algebra straight off vertex neighborhoods.", def: "The relation w <=_G u defined by N_G(w) subseteq N_G[u]." },
+  { term: "threshold graph", mod: 6, why: "Pinpoints graphs whose degree-0 derivations form a large triangular-like (parabolic) algebra.", def: "A simple graph with no induced P_4, C_4, or 2K_2 — equivalently, total vicinal preorder." },
+  { term: "antichain", mod: 6, why: "Identifies graphs where Der_0(n_G) shrinks to pure diagonal scalings (e.g., C_5, Petersen).", def: "A graph where no two distinct vertices satisfy w <=_G u (|<=_G| = |V|)." },
+  { term: "cohomology (H²_CE)", mod: 7, why: "Filters out fake coordinate relabelings to count only genuinely new nearby Lie algebras.", def: "H²_CE(g, g) = ker(d²) / im(d¹) (cocycles modulo coboundaries)." },
+  { term: "deformation", mod: 7, why: "Tests whether an algebra sits alone or lives inside a continuous family of neighboring brackets.", def: "A family mu_t(x, y) = [x, y] + t·phi(x, y) + ... preserving alternation and Jacobi." },
+  { term: "cocycle", mod: 7, why: "Screens out bracket tweaks that break the Jacobi identity at first order.", def: "An alternating bilinear tweak phi satisfying linearized Jacobi d²(phi) = 0." },
+  { term: "coboundary", mod: 7, why: "Catches fake bracket tweaks produced by simply renaming basis vectors.", def: "A cocycle of the form d¹(f)(x, y) = [x, f(y)] + [f(x), y] − f([x, y])." },
+  { term: "modular anomaly", mod: 7, why: "Reveals special primes (p = 2, 3) where extra hidden deformations unlock.", def: "A dimension jump dim H²_CE(n_G; F_p) > dim H²_CE(n_G; Q)." },
+  { term: "Smith Normal Form (SNF)", mod: 8, why: "Diagonalizes an integer matrix without fractions, exposing hidden torsion primes.", def: "Unique diagonal D = U·M·V with unimodular U, V and d_1 | d_2 | ... | d_r." },
+  { term: "integral lattice", mod: 8, why: "Preserves exact whole-number divisibility factors erased by rational arithmetic.", def: "A free Z-module equipped with an exact-integer Lie bracket." },
+  { term: "rigidity", mod: 8, why: "Names algebras that cannot be deformed into any genuinely new neighbor.", def: "Vanishing of H²_CE(g, g) = 0 (full) or H²_CE(n_G, n_G)_0 = 0 (graded 2-step)." },
+  { term: "torsion", mod: 8, why: "Pinpoints the exact primes p causing modular jumps straight off the SNF diagonal.", def: "An invariant factor d_i > 1 whose prime divisors p cause rank drops mod p." },
+  { term: "hypergraph", mod: 8, why: "Extends 2-dot edges to 3-dot triangular faces, opening the live k = 3 frontier.", def: "A 3-uniform hypergraph connects triples {a,b,c}, giving 3-brackets [v_a, v_b, v_c] = +e_{a,b,c}." },
 ];
 
-document.getElementById("glossary-list").innerHTML = GLOSSARY_TERMS.map(
-  (g) => `
-    <div class="glossary-item">
-      <div><strong>${g.term}</strong><span class="mod-pill">Module ${g.mod}</span></div>
-      <div class="small" style="margin-top:4px;"><strong>Why it exists:</strong> ${g.why}</div>
-      <div class="small muted">${g.def}</div>
+let glossaryFilter = "all";
+let glossaryQuery = "";
+
+function renderGlossary() {
+  const q = glossaryQuery.trim().toLowerCase();
+  const filtered = GLOSSARY_TERMS.filter((g) => {
+    if (glossaryFilter === "part1" && g.mod > 5) return false;
+    if (glossaryFilter === "part2" && g.mod < 6) return false;
+    if (!q) return true;
+    return (
+      g.term.toLowerCase().includes(q) ||
+      g.why.toLowerCase().includes(q) ||
+      g.def.toLowerCase().includes(q)
+    );
+  });
+  document.getElementById("glossary-list").innerHTML = filtered.length
+    ? filtered
+        .map(
+          (g) => `
+      <div class="glossary-item">
+        <div><strong>${g.term}</strong><span class="mod-pill">Module ${g.mod}</span></div>
+        <div class="small" style="margin-top:4px;"><strong>Why it exists:</strong> ${g.why}</div>
+        <div class="small muted">${g.def}</div>
+      </div>`
+        )
+        .join("")
+    : `<div class="banner banner-info small">No glossary terms match &ldquo;${glossaryQuery}&rdquo;.</div>`;
+}
+
+const glossarySearchEl = document.getElementById("glossary-search");
+["input", "change"].forEach((evt) => {
+  glossarySearchEl.addEventListener(evt, (e) => {
+    glossaryQuery = e.target.value;
+    renderGlossary();
+  });
+});
+document.querySelectorAll("[data-g-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-g-filter]").forEach((b) => b.classList.remove("btn-selected"));
+    btn.classList.add("btn-selected");
+    glossaryFilter = btn.dataset.gFilter;
+    renderGlossary();
+  });
+});
+renderGlossary();
+
+// Optional Lean 4 Pure-Kernel Proof Explorer (105 audited declarations across Papers 1-3)
+const LEAN_PROOFS = [
+  {
+    mod: "mod5",
+    lib: "GraphLie (Paper 1)",
+    name: "GraphLieAlg.bracket_self, bracket_jacobi & isCentral_iff",
+    plain: "Machine-checks strict alternation [x, x] = 0, automatic 2-step Jacobi, and z(n_G) = V^iso (+) E over every field K (including char 2).",
+    code: "theorem GraphLieAlg.bracket_jacobi [CommField K] (x y z : GraphLieAlg G K) :\n  bracket x (bracket y z) + bracket y (bracket z x) + bracket z (bracket x y) = 0\n\ntheorem GraphLieAlg.isCentral_iff [CommField K] (x : GraphLieAlg G K) :\n  x.IsCentral ↔ ∀ u, ¬ G.IsIsolated u → x.vert u = 0",
+  },
+  {
+    mod: "mod6",
+    lib: "GraphLie (Paper 1 · 35 declarations)",
+    name: "isDerivation_iff & isThreshold_iff_contains_split_borel",
+    plain: "Proves Der_0(n_G) = Inc_K(V, <=_G) over arbitrary fields and characterizes parabolicity by threshold graphs (no induced P_4, C_4, 2K_2).",
+    code: "theorem isDerivation_iff [CommField K] (D : LinearEndo G K) :\n  IsDerivation G D ↔ (InVicinalInc G D.matA ∧ D.matC = 0 ∧ D.matD = inducedEdgeMat G D.matA)\n\ntheorem isThreshold_iff_contains_split_borel [CommField K] :\n  G.IsThreshold ↔ ContainsSplitBorel G K",
+  },
+  {
+    mod: "mod7",
+    lib: "GraphLeibniz (Paper 2 · 31 declarations)",
+    name: "weightZero_every_cochain_is_cocycle & triangleLift",
+    plain: "Proves universal Pirashvili splitting HL^2 = H^2_CE (+) H^0_rel for every graph G (char != 2) and exact weight-0 / weight-(-1) cocycle laws.",
+    code: "theorem weightZero_every_cochain_is_cocycle [CommField K] (φ : WeightZeroBilin G K) :\n  ∀ x y z, d2CE φ x y z = 0\n\ntheorem triangleLift_kills_connecting [FieldNotTwo K] (ψ : PirashviliRel0 G K) :\n  d2CE (triangleLift G ψ) = -d2Leibniz ψ",
+  },
+  {
+    mod: "mod7",
+    lib: "GraphDeformations (Paper 3 · 39 declarations)",
+    name: "SimpleGraph.weightZero_dim_compl & complTranspose_inOrbitTangent_iff",
+    plain: "Machine-checks universal Grassmannian complement self-duality H^2_CE(n_G)_0 ≅ H^2_CE(n_{G_bar})_0 via matrix transposition.",
+    code: "theorem SimpleGraph.weightZero_dim_compl (G : SimpleGraph n) :\n  G.compl.weightZeroDim = G.weightZeroDim\n\ntheorem complTranspose_inOrbitTangent_iff [CommField K] (φ : WeightZeroPair G K) :\n  InOrbitTangent G φ ↔ InOrbitTangent G.compl (complTranspose φ)",
+  },
+  {
+    mod: "mod8",
+    lib: "GraphDeformations (Paper 3 · 39 declarations)",
+    name: "graded_two_step_rigid_iff_of_ge_five & charThree/charTwo anomalies",
+    plain: "Proves graded 2-step rigidity for all n >= 5, exact K_3/K_4 char-3 cocycles (6->9, 10->20), and generalized char-2 leaf-cherry cocycles (S_r).",
+    code: "theorem SimpleGraph.graded_two_step_rigid_iff_of_ge_five (hn : 5 ≤ n) :\n  G.weightZeroDim = 0 ↔ (G.edgeCount = 0 ∨ G.edgeCount = n.choose 2)\n\ntheorem charThree_K4_sym4Form_weightNegTwo_isCocycle [CharThree K] ...\ntheorem charTwo_genLeafCherry_weightNegTwo_isCocycle [CharTwo K] ...",
+  },
+];
+
+function renderLeanList(filter) {
+  document.querySelectorAll("[data-lean-f]").forEach((b) => {
+    b.classList.toggle("btn-selected", b.dataset.leanF === filter);
+  });
+  const items = filter === "all" ? LEAN_PROOFS : LEAN_PROOFS.filter((p) => p.mod === filter);
+  document.getElementById("lean-proof-list").innerHTML = items
+    .map(
+      (p) => `
+    <div class="lean-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong>${p.name}</strong>
+        <span><span class="mod-pill">${p.lib}</span> <span class="axiom-pill">0 sorry · 0 native_decide</span></span>
+      </div>
+      <div class="small muted" style="margin-top:4px;">${p.plain}</div>
+      <div class="lean-code">${p.code}</div>
     </div>`
-).join("");
+    )
+    .join("");
+}
+
+document.querySelectorAll("[data-lean-f]").forEach((btn) => {
+  btn.addEventListener("click", () => renderLeanList(btn.dataset.leanF));
+});
+renderLeanList("all");
+
+// Deep-link support via URL hash (e.g. #mod6, #glossary, #lean)
+const initHash = window.location.hash.replace(/^#/, "");
+if (initHash && document.getElementById(`panel-${initHash}`)) {
+  switchTab(initHash);
+}

@@ -493,3 +493,386 @@ def show_k2_vs_sl2() -> VisualHTML:
 </svg>
 """
     return VisualHTML(svg.strip(), summary="Contrast diagram: K_2 dies out (X,Y -> Z -> 0) vs sl_2 cycles forever")
+
+
+# ---------------------------------------------------------------------------
+# Modules 2-5 exact-math SVG visualizers
+# ---------------------------------------------------------------------------
+
+
+def show_mod2_trap() -> VisualHTML:
+    """Module 2 visual: why [x, y] = -[y, x] is fooled over F_2 while [x, x] = 0 catches it."""
+    from .algebras import ALG_F2_TRAP, ALG_SL2, ALG_SL2_F2, check_skew_symmetry, check_strict_alternation
+
+    skew_ok = check_skew_symmetry(ALG_F2_TRAP)
+    strict_ok = check_strict_alternation(ALG_F2_TRAP)
+    html = f"""
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;font-family:system-ui,sans-serif;">
+  <div style="border:1.5px solid #fda4af;border-radius:10px;padding:12px 14px;background:#fff1f2;">
+    <div style="font-weight:800;color:#9f1239;margin-bottom:6px;">The Mod-2 Sign Trap ([x, x] = x in F_2)</div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.5;">
+      Over <b>F_2</b>, <code>1 + 1 = 0</code> so <code>+1 = -1</code>.<br/>
+      <code>check_skew_symmetry(ALG_F2_TRAP)</code> &rarr; <b style="color:#b91c1c;">{skew_ok} (FOOLED!)</b><br/>
+      <code>check_strict_alternation(ALG_F2_TRAP)</code> &rarr; <b style="color:#0f766e;">{strict_ok} (CAUGHT!)</b>
+    </div>
+  </div>
+  <div style="border:1.5px solid #99f6e4;border-radius:10px;padding:12px 14px;background:#f0fdfa;">
+    <div style="font-weight:800;color:#115e59;margin-bottom:6px;">sl_2 Collapse: Z vs. F_2</div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.5;">
+      <b>Over Z ({ALG_SL2.name}):</b> <code>[H,E]=2E, [H,F]=-2F, [E,F]=H</code><br/>
+      <b>Over F_2 ({ALG_SL2_F2.name}):</b> <code>[H,E]=0, [H,F]=0, [E,F]=H</code><br/>
+      <span style="color:#0f766e;font-weight:700;">H becomes central mod 2 — sl_2 turns Heisenberg-like!</span>
+    </div>
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary="Mod-2 sign trap (skew vs strict alternation) and sl_2 collapse over F_2")
+
+
+def show_ideal_leak() -> VisualHTML:
+    """Module 3 visual: subalgebra leak in sl_2 ({H, E}) vs valid ideal trap in P_3 ({A, e_AB})."""
+    from .algebras import ALG_P3, ALG_SL2, check_ideal_subset, check_subalgebra_subset
+
+    sl2_sub, _ = check_subalgebra_subset(ALG_SL2, ["H", "E"])
+    sl2_id, sl2_leak = check_ideal_subset(ALG_SL2, ["H", "E"])
+    p3_id, _ = check_ideal_subset(ALG_P3, ["A", "e_AB"])
+    html = f"""
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;font-family:system-ui,sans-serif;">
+  <div style="border:1.5px solid #fda4af;border-radius:10px;padding:12px 14px;background:#fff1f2;">
+    <div style="font-weight:800;color:#9f1239;margin-bottom:6px;">Subalgebra Trap: span(H, E) in sl_2</div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.5;">
+      Closed on its own (subalgebra)? <b>{sl2_sub}</b><br/>
+      Absorbs external brackets (ideal)? <b style="color:#b91c1c;">{sl2_id}</b><br/>
+      <code style="color:#9f1239;">{escape(sl2_leak or '')}</code>
+    </div>
+  </div>
+  <div style="border:1.5px solid #99f6e4;border-radius:10px;padding:12px 14px;background:#f0fdfa;">
+    <div style="font-weight:800;color:#115e59;margin-bottom:6px;">Safe to Quotient: span(A, e_AB) in P_3</div>
+    <div style="font-size:12.5px;color:#334155;line-height:1.5;">
+      Absorbs external brackets (ideal)? <b style="color:#0f766e;">{p3_id}</b><br/>
+      <code>[B, A] = -e_AB</code> lands back inside <code>{{A, e_AB}}</code>!<br/>
+      <span style="color:#0f766e;font-weight:700;">Zero leak &rarr; quotient P_3 / span(A, e_AB) is well-defined.</span>
+    </div>
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary="Subalgebra leak in sl_2 vs valid ideal in P_3")
+
+
+def show_series_rulers() -> VisualHTML:
+    """Module 4 visual: exact derived series vs lower central series ladders on K_2, B_2, sl_2."""
+    from .algebras import ALG_B2, ALG_K2, ALG_SL2, derived_series, lower_central_series
+
+    rows = []
+    for alg, tag in (
+        (ALG_K2, "Nilpotent (class 2) & Solvable"),
+        (ALG_B2, "Solvable, NOT Nilpotent (The Split!)"),
+        (ALG_SL2, "Neither (Never shrinks)"),
+    ):
+        ds = " &rarr; ".join(str(s["dim"]) for s in derived_series(alg))
+        lcs = " &rarr; ".join(str(s["dim"]) for s in lower_central_series(alg))
+        bg = "#f0fdfa" if alg is ALG_K2 else ("#fef3c7" if alg is ALG_B2 else "#fff1f2")
+        rows.append(
+            f'<tr style="background:{bg};">'
+            f'<td style="padding:7px 10px;font-weight:700;border:1px solid #cbd5e1;">{escape(alg.name)}</td>'
+            f'<td style="padding:7px 10px;font-family:ui-monospace,monospace;border:1px solid #cbd5e1;">{ds}</td>'
+            f'<td style="padding:7px 10px;font-family:ui-monospace,monospace;border:1px solid #cbd5e1;">{lcs}</td>'
+            f'<td style="padding:7px 10px;font-size:12px;border:1px solid #cbd5e1;">{tag}</td>'
+            f"</tr>"
+        )
+    html = (
+        '<table style="border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:13px;">'
+        '<thead><tr style="background:#0f172a;color:#fff;">'
+        '<th style="padding:8px 10px;text-align:left;">Algebra</th>'
+        '<th style="padding:8px 10px;text-align:left;">Derived Series (dim)</th>'
+        '<th style="padding:8px 10px;text-align:left;">Lower Central Series (dim)</th>'
+        '<th style="padding:8px 10px;text-align:left;">Verdict</th>'
+        "</tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table>"
+    )
+    return VisualHTML(html, summary="Derived vs lower central series comparison on K_2, B_2, and sl_2")
+
+
+def _circle_graph_svg(
+    n: int,
+    edges: Sequence[tuple[int, int]],
+    triangles: Sequence[tuple[int, int, int]] = (),
+    isolated: Sequence[int] = (),
+    arrows: Sequence[tuple[int, int]] = (),
+    width: int = 260,
+    height: int = 210,
+    title: str = "",
+) -> str:
+    """Render a clean exact-topology SVG of a 0-based simple graph on a circle."""
+    import math as _math
+
+    cx, cy = width / 2.0, height / 2.0 + (10.0 if title else 0.0)
+    rad = min(width, height) * 0.34 if n > 1 else 0.0
+    coords: list[tuple[float, float]] = []
+    for u in range(n):
+        ang = -_math.pi / 2.0 + (2.0 * _math.pi * u) / max(n, 1)
+        coords.append((cx + rad * _math.cos(ang), cy + rad * _math.sin(ang)))
+
+    iso_set = set(isolated)
+    parts: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-family:system-ui,sans-serif;">'
+    ]
+    if title:
+        parts.append(
+            f'<text x="{width/2:.1f}" y="19" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">{escape(title)}</text>'
+        )
+    if arrows:
+        parts.append(
+            '<defs><marker id="vic-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+            '<path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker></defs>'
+        )
+    for a, b, c in triangles:
+        pts = f"{coords[a][0]:.1f},{coords[a][1]:.1f} {coords[b][0]:.1f},{coords[b][1]:.1f} {coords[c][0]:.1f},{coords[c][1]:.1f}"
+        parts.append(f'<polygon points="{pts}" fill="rgba(15,118,110,0.13)" stroke="none"/>')
+    for u, v in edges:
+        x1, y1 = coords[u]
+        x2, y2 = coords[v]
+        parts.append(
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>'
+        )
+    for w, u in arrows:
+        if w == u:
+            continue
+        x1, y1 = coords[w]
+        x2, y2 = coords[u]
+        dx, dy = x2 - x1, y2 - y1
+        dist = max(_math.hypot(dx, dy), 1.0)
+        sx, sy = x1 + (dx / dist) * 18.0, y1 + (dy / dist) * 18.0
+        ex, ey = x2 - (dx / dist) * 20.0, y2 - (dy / dist) * 20.0
+        parts.append(
+            f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#7c3aed" '
+            f'stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#vic-arr)"/>'
+        )
+    for u in range(n):
+        x, y = coords[u]
+        fill = "#fef3c7" if u in iso_set else "#dbeafe"
+        stroke = "#d97706" if u in iso_set else "#2563eb"
+        tcol = "#92400e" if u in iso_set else "#1e40af"
+        parts.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>'
+        )
+        parts.append(
+            f'<text x="{x:.1f}" y="{y + 4.5:.1f}" text-anchor="middle" font-size="12.5" font-weight="800" fill="{tcol}">{u}</text>'
+        )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def show_graph_algebra(g, title: str = "") -> VisualHTML:
+    """Module 5 visual: render a 0-based SimpleGraph alongside its exact n_G invariants."""
+    from .graphs import graph_center_basis
+
+    svg = _circle_graph_svg(
+        g.n,
+        g.edges,
+        triangles=g.triangles(),
+        isolated=g.isolated_vertices(),
+        title=title or f"G (|V|={g.n}, |E|={g.num_edges})",
+    )
+    center = graph_center_basis(g)
+    info = f"""
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:system-ui,sans-serif;">
+  {svg}
+  <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;background:#ffffff;font-size:12.5px;min-width:240px;">
+    <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">Exact Graph Lie Algebra n_G</div>
+    <div><b>dim(n_G):</b> <code>{g.n} + {g.num_edges} = {g.n + g.num_edges}</code></div>
+    <div><b>Center ({len(center)}):</b> <code>{escape(', '.join(center) or '0')}</code></div>
+    <div><b>Components:</b> <code>{g.connected_components()}</code></div>
+    <div><b>Triangles:</b> <code>{g.triangles() or 'None'}</code></div>
+  </div>
+</div>
+"""
+    return VisualHTML(info.strip(), summary=f"Graph Lie algebra diagram for |V|={g.n}, |E|={g.num_edges}")
+
+
+# ---------------------------------------------------------------------------
+# Modules 6-8 exact-math Research Bridge SVG visualizers
+# ---------------------------------------------------------------------------
+
+
+def show_vicinal_matrix(g, title: str = "") -> VisualHTML:
+    """Module 6 visual: graph + n x n vicinal preorder Der_0 sparsity mask + exact Der dimension."""
+    from .research import derivation_formula_dim, is_threshold_graph, vicinal_matrix, vicinal_relations
+
+    rels = vicinal_relations(g)
+    vm = vicinal_matrix(g)
+    non_diag = [(w, u) for w, u in rels if w != u]
+    svg = _circle_graph_svg(
+        g.n,
+        g.edges,
+        isolated=g.isolated_vertices(),
+        arrows=non_diag if len(non_diag) <= 12 else (),
+        title=title or f"Vicinal Preorder (|<=_G| = {len(rels)})",
+    )
+    cells_html = []
+    hdr = "<tr><th></th>" + "".join(
+        f'<th style="padding:3px 6px;font-size:11px;color:#475569;">w={w}</th>' for w in range(g.n)
+    ) + "</tr>"
+    for u in range(g.n):
+        tds = [f'<th style="padding:3px 6px;font-size:11px;color:#475569;">u={u}</th>']
+        for w in range(g.n):
+            v = vm[u, w]
+            bg = "#ccfbf1" if (v == 1 and u != w) else ("#dbeafe" if v == 1 else "#f8fafc")
+            fg = "#115e59" if (v == 1 and u != w) else ("#1e40af" if v == 1 else "#94a3b8")
+            tds.append(
+                f'<td style="width:26px;height:24px;text-align:center;font-family:ui-monospace,monospace;'
+                f'font-weight:700;background:{bg};color:{fg};border:1px solid #cbd5e1;border-radius:4px;">{v}</td>'
+            )
+        cells_html.append("<tr>" + "".join(tds) + "</tr>")
+    thresh = is_threshold_graph(g)
+    der_dim = derivation_formula_dim(g)
+    html = f"""
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:system-ui,sans-serif;">
+  {svg}
+  <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;background:#ffffff;font-size:12.5px;">
+    <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">Der_0(n_G) Allowed Entries (1 iff w &le;_G u)</div>
+    <table style="border-collapse:separate;border-spacing:3px;"><thead>{hdr}</thead><tbody>{''.join(cells_html)}</tbody></table>
+    <div style="margin-top:8px;">
+      <b>dim Der(n_G):</b> <code>{len(rels)} + {g.n}&times;{g.num_edges} = {der_dim}</code> &middot;
+      <b>Threshold graph?</b> <b style="color:{'#0f766e' if thresh else '#b91c1c'};">{thresh}</b>
+    </div>
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary=f"Vicinal matrix and Der_0 diagram (|<=_G|={len(rels)}, dim Der={der_dim})")
+
+
+def show_h2_filter(g, title: str = "") -> VisualHTML:
+    """Module 7 visual: H^2_CE graded spectrum over generic Q/F_10007 vs F_2 and F_3 (anomalies highlighted)."""
+    from .research import graph_complement, h2_graded_spectrum
+
+    sp_q = h2_graded_spectrum(g, p=10007)
+    sp_2 = h2_graded_spectrum(g, p=2)
+    sp_3 = h2_graded_spectrum(g, p=3)
+    gbar = graph_complement(g)
+    sp_bar = h2_graded_spectrum(gbar, p=10007)
+
+    jump2 = sp_2["w_neg2"] - sp_q["w_neg2"]
+    jump3 = sp_3["w_neg2"] - sp_q["w_neg2"]
+    j2_badge = f'<span style="color:#be123c;font-weight:800;">+{jump2} JUMP!</span>' if jump2 > 0 else '<span style="color:#475569;">no jump</span>'
+    j3_badge = f'<span style="color:#be123c;font-weight:800;">+{jump3} JUMP!</span>' if jump3 > 0 else '<span style="color:#475569;">no jump</span>'
+
+    html = f"""
+<div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:14px 16px;background:#ffffff;font-family:system-ui,sans-serif;font-size:13px;">
+  <div style="font-weight:800;color:#0f172a;margin-bottom:8px;">{escape(title or f'H^2_CE Filter & Modular Spectrum (|V|={g.n}, |E|={g.num_edges})')}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="padding:8px 12px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;">
+      <b>Weight 0 (2-step):</b> <code>{sp_q['w0']}</code>
+      <span style="font-size:11.5px;color:#0f766e;">(Complement G_bar: {sp_bar['w0']} &checkmark;)</span>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;">
+      <b>Weight -1:</b> <code>{sp_q['w_neg1']}</code>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:#faf5ff;border:1px solid #ddd6fe;">
+      <b>Weight -2 (Q / F_10007):</b> <code>{sp_q['w_neg2']}</code>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;">
+      <b>Weight -3:</b> <code>0</code>
+    </div>
+  </div>
+  <div style="font-size:12.5px;color:#334155;">
+    <b>Modular check in Weight -2:</b>
+    over <b>F_2</b> = <code>{sp_2['w_neg2']}</code> ({j2_badge}) &middot;
+    over <b>F_3</b> = <code>{sp_3['w_neg2']}</code> ({j3_badge})
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary=f"H^2_CE graded spectrum (w0={sp_q['w0']}, w-1={sp_q['w_neg1']}, w-2={sp_q['w_neg2']})")
+
+
+def show_snf_torsion(mat: IntMat, title: str = "Smith Normal Form Torsion X-Ray") -> VisualHTML:
+    """Module 8 visual: display exact SNF invariant factors with torsion primes (>1) highlighted."""
+    from .research import snf_invariants, torsion_primes
+
+    invs = snf_invariants(mat)
+    primes = torsion_primes(mat)
+    ones = sum(1 for d in invs if d == 1)
+    torsion_vals = [d for d in invs if d > 1]
+    pills = []
+    if ones:
+        pills.append(
+            f'<span style="padding:4px 9px;border-radius:999px;background:#e2e8f0;color:#334155;font-weight:700;font-family:ui-monospace,monospace;">1 (&times;{ones})</span>'
+        )
+    for d in torsion_vals:
+        pills.append(
+            f'<span style="padding:4px 9px;border-radius:999px;background:#ffe4e6;color:#9f1239;border:1px solid #fda4af;font-weight:800;font-family:ui-monospace,monospace;">{d}</span>'
+        )
+    if not pills:
+        pills.append('<span style="color:#64748b;">All zeros</span>')
+    p_str = ", ".join(str(p) for p in primes) if primes else "None (torsion-free!)"
+    html = f"""
+<div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:14px 16px;background:#ffffff;font-family:system-ui,sans-serif;font-size:13px;">
+  <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">{escape(title)} ({mat.shape[0]}&times;{mat.shape[1]} integer matrix)</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;">
+    <span style="font-weight:700;color:#475569;">SNF diagonal:</span> {''.join(pills)}
+  </div>
+  <div style="font-size:12.5px;color:#334155;">
+    <b>Rank over Q:</b> <code>{len(invs)}</code> &middot;
+    <b>Torsion primes (rank drops mod p):</b> <b style="color:{'#be123c' if primes else '#0f766e'};">{p_str}</b>
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary=f"SNF torsion summary: rank={len(invs)}, torsion primes={primes}")
+
+
+def show_hypergraph3(h, title: str = "") -> VisualHTML:
+    """Module 8 frontier visual: render a 3-uniform hypergraph with shaded triangular hyperedges."""
+    import math as _math
+
+    from .research import hypergraph3_summary
+
+    info = hypergraph3_summary(h)
+    width, height = 270, 220
+    cx, cy, rad = width / 2.0, height / 2.0 + 10.0, 72.0
+    coords = [
+        (
+            cx + rad * _math.cos(-_math.pi / 2.0 + 2.0 * _math.pi * u / max(h.n, 1)),
+            cy + rad * _math.sin(-_math.pi / 2.0 + 2.0 * _math.pi * u / max(h.n, 1)),
+        )
+        for u in range(h.n)
+    ]
+    palette = [
+        ("rgba(15,118,110,0.22)", "#0f766e"),
+        ("rgba(124,58,237,0.20)", "#7c3aed"),
+        ("rgba(217,119,6,0.20)", "#d97706"),
+        ("rgba(225,29,72,0.18)", "#e11d48"),
+    ]
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-family:system-ui,sans-serif;">',
+        f'<text x="{width/2:.1f}" y="19" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">'
+        f'{escape(title or f"3-Uniform Hypergraph (|V|={h.n}, |E_3|={h.num_hyperedges})")}</text>',
+    ]
+    for idx, (a, b, c) in enumerate(h.hyperedges):
+        fill, stroke = palette[idx % len(palette)]
+        pts = f"{coords[a][0]:.1f},{coords[a][1]:.1f} {coords[b][0]:.1f},{coords[b][1]:.1f} {coords[c][0]:.1f},{coords[c][1]:.1f}"
+        parts.append(f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="2" stroke-linejoin="round"/>')
+    iso_set = set(h.isolated_vertices())
+    for u in range(h.n):
+        x, y = coords[u]
+        fill = "#fef3c7" if u in iso_set else "#dbeafe"
+        stroke = "#d97706" if u in iso_set else "#2563eb"
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>')
+        parts.append(f'<text x="{x:.1f}" y="{y + 4.5:.1f}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">{u}</text>')
+    parts.append("</svg>")
+    svg = "\n".join(parts)
+    html = f"""
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:system-ui,sans-serif;">
+  {svg}
+  <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;background:#ffffff;font-size:12.5px;min-width:240px;">
+    <div style="font-weight:800;color:#6d28d9;margin-bottom:6px;">3-Lie Algebra n_H^(3) (k = 3 Frontier)</div>
+    <div><b>dim:</b> <code>{h.n} + {h.num_hyperedges} = {info['dim']}</code></div>
+    <div><b>Center:</b> <code>{escape(', '.join(info['center_basis']) or '0')}</code></div>
+    <div><b>2-Step Fundamental Identity:</b> <b style="color:#0f766e;">Automatic &checkmark;</b></div>
+    <div><b>Link-vicinal pairs probe:</b> <code>{info['link_vicinal_count']}</code></div>
+  </div>
+</div>
+"""
+    return VisualHTML(html.strip(), summary=f"3-uniform hypergraph diagram (|V|={h.n}, |E_3|={h.num_hyperedges})")

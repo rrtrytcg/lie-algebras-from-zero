@@ -23,18 +23,34 @@ import {
   SL2_F,
   SL2_H,
   analyzeGraph,
+  analyzeHypergraph3,
   applyMove,
+  ceCoboundary,
+  ceD2Neg2Matrix,
   centerBasis,
+  checkCocycle,
+  checkDerivation,
   checkIdealSubset,
   checkM1Challenge,
   checkSkewSymmetry,
   checkStrictAlternation,
   checkSubalgebraSubset,
   commutator,
+  derivationDim,
+  derivationFormulaDim,
   derivedSeries,
+  graphComplement,
+  h2GradedSpectrum,
+  h2Weight0Dim,
+  h2Weight0Formula,
+  h2WeightNeg1Formula,
+  h2WeightNeg2Dim,
   identityMat,
+  isGraded2StepRigid,
   isNilpotent,
   isSolvable,
+  isThresholdGraph,
+  isVicinalAntichain,
   isZeroMat,
   jacobiSumMat,
   lowerCentralSeries,
@@ -43,6 +59,10 @@ import {
   matMul,
   matScale,
   nilpotencyClass,
+  smithNormalForm,
+  verifiedResearchTable,
+  vicinalMatrix,
+  vicinalRelations,
 } from "../web/engine.js";
 
 // Module 0: 90-degree rotations
@@ -122,4 +142,63 @@ assert.deepEqual(gIso.center, ["v_2", "e_0_1"]);
 const g2K2 = analyzeGraph(4, [[0, 1], [2, 3]]);
 assert.deepEqual(g2K2.components, [[0, 1], [2, 3]]);
 
-console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (Modules 0-5 100% match with liezero)");
+// Module 6: Derivations, vicinal preorder, threshold & antichain
+assert.equal(checkDerivation(ALG_K2, [[2, 0, 0], [0, 3, 0], [0, 0, 5]]).ok, true);
+assert.equal(checkDerivation(ALG_K2, [[2, 0, 0], [0, 3, 0], [0, 0, 6]]).ok, false);
+const p4Edges = [[0, 1], [1, 2], [2, 3]];
+const k3Edges = [[0, 1], [0, 2], [1, 2]];
+const c4Edges = [[0, 1], [1, 2], [2, 3], [0, 3]];
+const s3Edges = [[0, 1], [0, 2], [0, 3]];
+const c5Edges = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]];
+assert.equal(vicinalRelations(4, p4Edges).length, 8);
+assert.equal(derivationFormulaDim(4, p4Edges), 20);
+assert.equal(derivationDim(4, p4Edges, 10007), 20);
+assert.equal(derivationDim(4, p4Edges, 2), 20);
+assert.equal(derivationDim(3, k3Edges, 10007), 18);
+assert.equal(vicinalMatrix(3, k3Edges).flat().every((v) => v === 1), true);
+assert.equal(isThresholdGraph(4, p4Edges), false);
+assert.equal(isThresholdGraph(4, c4Edges), false);
+assert.equal(isThresholdGraph(4, s3Edges), true);
+assert.equal(isVicinalAntichain(5, c5Edges), true);
+
+// Module 7: Coboundaries, cocycles, complement duality & modular anomalies
+const fRelabel = [
+  [1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+];
+assert.equal(checkCocycle(ALG_P3, ceCoboundary(ALG_P3, fRelabel)).ok, true);
+assert.equal(checkCocycle(ALG_P3, new Map([["0,1", [0, 1, 0, 0, 0]], ["1,0", [0, -1, 0, 0, 0]]])).ok, false);
+assert.equal(h2Weight0Dim(4, p4Edges, 10007), 1);
+assert.equal(h2Weight0Dim(4, graphComplement(4, p4Edges), 10007), 1);
+assert.equal(h2Weight0Formula(4, c4Edges), 0);
+assert.equal(h2Weight0Dim(4, graphComplement(4, c4Edges), 10007), 0);
+assert.equal(h2WeightNeg1Formula(4, p4Edges), 36);
+assert.equal(h2WeightNeg2Dim(3, k3Edges, 10007), 6);
+assert.equal(h2WeightNeg2Dim(3, k3Edges, 3), 9);
+assert.equal(h2WeightNeg2Dim(4, s3Edges, 10007), 12);
+assert.equal(h2WeightNeg2Dim(4, s3Edges, 2), 18);
+assert.equal(h2GradedSpectrum(5, c5Edges, 10007).wNeg2, 0);
+
+// Module 8: Exact BigInt Smith Normal Form (U M V = D), census & k = 3 hypergraphs
+const benchMat = [[2, 4, 4], [-6, 6, 12], [10, -4, -16]];
+const snfBench = smithNormalForm(benchMat);
+assert.deepEqual(snfBench.invariants, [2, 6, 12]);
+assert.deepEqual(snfBench.torsionPrimes, [2, 3]);
+assert.equal(matEq(matMul(matMul(snfBench.U, benchMat), snfBench.V), snfBench.D), true);
+assert.deepEqual(smithNormalForm(ceD2Neg2Matrix(3, k3Edges)).torsionPrimes, [3]);
+assert.deepEqual(smithNormalForm(ceD2Neg2Matrix(4, s3Edges)).torsionPrimes, [2]);
+assert.deepEqual(smithNormalForm(ceD2Neg2Matrix(4, p4Edges)).torsionPrimes, [2]);
+assert.equal(isGraded2StepRigid(4, c4Edges), true);
+assert.equal(isGraded2StepRigid(4, p4Edges), false);
+const table = verifiedResearchTable();
+assert.equal(table.length, 9);
+assert.equal(table.find((r) => r.name === "K_4").h2_neg2_F3, 20);
+const h3 = analyzeHypergraph3(4, [[0, 1, 2], [0, 1, 3]]);
+assert.equal(h3.dim, 6);
+assert.deepEqual(h3.center, ["e_0_1_2", "e_0_1_3"]);
+assert.equal(h3.linkVicinalCount, 12);
+
+console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (Modules 0-8 100% match with liezero)");

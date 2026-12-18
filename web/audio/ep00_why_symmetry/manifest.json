@@ -1,0 +1,232 @@
+{
+  "episode_id": "ep00_why_symmetry",
+  "title": "Lie Algebras from Zero \u2014 Episode 0: Why Symmetry? (90\u00b0 Book Flips to Brackets)",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "total_duration_sec": 189.07,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. The Question: Does Order Matter?",
+      "caption": "Lie Algebras from Zero \u2014 Does order matter?",
+      "narration": "Welcome to Lie Algebras from Zero. No linear algebra, no scary symbols, and zero decimals. Let's begin slowly, with a single quiet question: does order matter?",
+      "wav_file": "web/audio/ep00_why_symmetry/b01_hook.wav",
+      "start_sec": 0.0,
+      "audio_sec": 14.26,
+      "post_pause_sec": 0.9,
+      "total_sec": 15.16,
+      "actions": [
+        {
+          "type": "tab",
+          "value": "mod0"
+        },
+        {
+          "type": "scroll",
+          "target": "#panel-mod0 .hero",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "b02_predict",
+      "chapter": "1. Predict First",
+      "caption": "Pause and guess: will swapping two 90\u00b0 book turns end in the same position?",
+      "narration": "With ordinary numbers, three plus five equals five plus three. Swapping the order never changes the answer. Now picture a flat book resting on a table, with two ninety-degree turns: Turn X and Turn Y. Take a moment and guess: if you swap the order of those two turns, will the book end up in the exact same position, or somewhere different?",
+      "wav_file": "web/audio/ep00_why_symmetry/b02_predict.wav",
+      "start_sec": 15.16,
+      "audio_sec": 28.47,
+      "post_pause_sec": 1.6,
+      "total_sec": 30.07,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m0-pred-same",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-pred-same",
+          "at_frac": 0.62
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-pred-diff",
+          "at_frac": 0.82
+        }
+      ]
+    },
+    {
+      "id": "b03_order1",
+      "chapter": "2. Live 3D Book Experiment",
+      "caption": "Order 1 (Turn X, then Turn Y) \u2192 red arrow points straight down (0, 0, \u22121)",
+      "narration": "Let's test your guess live, using exact whole numbers. Keep your eye on the red arrow starting at one, zero, zero, pointing right. First, we run Turn X, then Turn Y. Watch where the red arrow lands: pointing straight down, at zero, zero, minus one.",
+      "wav_file": "web/audio/ep00_why_symmetry/b03_order1.wav",
+      "start_sec": 45.23,
+      "audio_sec": 20.44,
+      "post_pause_sec": 0.9,
+      "total_sec": 21.34,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m0-live-book",
+          "block": "center"
+        },
+        {
+          "type": "click",
+          "target": "#btn-reset-book",
+          "at_frac": 0.02
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-preset-xy",
+          "at_frac": 0.44
+        },
+        {
+          "type": "click",
+          "target": "#btn-preset-xy",
+          "at_frac": 0.58
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-live-book",
+          "at_frac": 0.78
+        }
+      ]
+    },
+    {
+      "id": "b04_order2",
+      "chapter": "2. Live 3D Book Experiment",
+      "caption": "Order 2 (Turn Y, then Turn X) \u2192 red arrow points away (0, 1, 0)!",
+      "narration": "Now let's reverse the exact same two turns: Turn Y first, then Turn X. Notice how the book lands in a completely different orientation, with the red arrow now pointing away from you at zero, one, zero.",
+      "wav_file": "web/audio/ep00_why_symmetry/b04_order2.wav",
+      "start_sec": 66.57,
+      "audio_sec": 17.34,
+      "post_pause_sec": 0.9,
+      "total_sec": 18.24,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#btn-preset-yx",
+          "at_frac": 0.24
+        },
+        {
+          "type": "click",
+          "target": "#btn-preset-yx",
+          "at_frac": 0.42
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-live-book",
+          "at_frac": 0.68
+        }
+      ]
+    },
+    {
+      "id": "b05_side_by_side",
+      "chapter": "3. What Broke?",
+      "caption": "What broke: 3D rotations fail to commute \u2014 order changes the outcome.",
+      "narration": "Putting both paths side by side makes the contrast unmistakable. Three-dimensional turns fail to commute. Simply listing which moves happened is no longer enough. We need a tool that captures the exact leftover difference between the two orders.",
+      "wav_file": "web/audio/ep00_why_symmetry/b05_side_by_side.wav",
+      "start_sec": 84.81,
+      "audio_sec": 20.0,
+      "post_pause_sec": 1.0,
+      "total_sec": 21.0,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m0-side-by-side",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-side-by-side",
+          "at_frac": 0.15
+        }
+      ]
+    },
+    {
+      "id": "b06_bracket_wheel",
+      "chapter": "4. The Bracket [A, B]",
+      "caption": "[L_x, L_y] = L_x\u00b7L_y \u2212 L_y\u00b7L_x = +L_z (exact integers in {\u22121, 0, 1})",
+      "narration": "That tool is the bracket: A times B, minus B times A. Instead of giant ninety-degree flips, consider tiny rotational nudges L x, L y, and L z, built purely from minus one, zero, and one. Remarkably, the leftover between L x and L y is not messy junk: it is cleanly L z, a third rotational nudge.",
+      "wav_file": "web/audio/ep00_why_symmetry/b06_bracket_wheel.wav",
+      "start_sec": 105.81,
+      "audio_sec": 32.24,
+      "post_pause_sec": 0.9,
+      "total_sec": 33.14,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m0-wheel-wrap",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-wheel-wrap",
+          "at_frac": 0.62
+        }
+      ]
+    },
+    {
+      "id": "b07_swap_order",
+      "chapter": "4. The Bracket [A, B]",
+      "caption": "Reversing order flips the sign: [L_y, L_x] = \u2212L_z, and [L_x, L_x] = 0.",
+      "narration": "And what if we reverse the order to L y comma L x? Watch the wheel and the grid flip: the exact same leftover appears, only negated to minus L z. And bracketing any nudge with itself leaves exact zero.",
+      "wav_file": "web/audio/ep00_why_symmetry/b07_swap_order.wav",
+      "start_sec": 138.95,
+      "audio_sec": 20.62,
+      "post_pause_sec": 0.9,
+      "total_sec": 21.52,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#btn-swap-ab",
+          "at_frac": 0.18
+        },
+        {
+          "type": "click",
+          "target": "#btn-swap-ab",
+          "at_frac": 0.34
+        },
+        {
+          "type": "spotlight",
+          "target": "#m0-bracket-grids",
+          "at_frac": 0.62
+        }
+      ]
+    },
+    {
+      "id": "b08_why_takeaway",
+      "chapter": "5. The Takeaway & What Comes Next",
+      "caption": "Takeaway: The bracket [A, B] turns order-failure into exact algebra. Next: Episode 1 (K_2).",
+      "narration": "That is the entire heart of Module Zero. Without the bracket, order-sensitive moves clash unpredictably. Turn the bracket on, and the leftover difference becomes a clean algebraic object built from exact whole numbers. In Episode One, we turn our first two-dot graph into three-by-three matrices. Try flipping the book yourself at the interactive link below.",
+      "wav_file": "web/audio/ep00_why_symmetry/b08_why_takeaway.wav",
+      "start_sec": 160.47,
+      "audio_sec": 27.4,
+      "post_pause_sec": 1.2,
+      "total_sec": 28.6,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#btn-toggle-why0",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-toggle-why0",
+          "at_frac": 0.28
+        },
+        {
+          "type": "click",
+          "target": "#btn-toggle-why0",
+          "at_frac": 0.42
+        },
+        {
+          "type": "spotlight",
+          "target": "#why0-answer",
+          "at_frac": 0.56
+        }
+      ]
+    }
+  ]
+}

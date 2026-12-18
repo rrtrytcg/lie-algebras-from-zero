@@ -1,0 +1,20 @@
+protocol: MESHUGAH-1.1 + PED
+target: "module_07_deformations_h2 / v1.0.0-rc.1"
+artifacts_available: ["text", "python", "notebook", "web", "lean-reference"]
+browser_runtime: "Interactive JS engine (web/engine.js) + jupyterlite-core>=0.8.0,<0.9.0 + jupyterlite-pyodide-kernel 0.8.8"
+ci_audit_runtime: "Windows / Ubuntu CI, Python 3.12+, Node.js 24, zero random seeds (exhaustive)"
+headline_claims_verified: "2 / 3 (M7-C01, M7-C02 verified exhaustively; M7-MOT pending human beginner test)"
+ledger_coverage: "6 verified / 8 total, including displayed identities and answer keys"
+verified_clean_breakdown: "6 exhaustive, 0 sampled, 0 prose-audited"
+auditor_judgment_calls: "4 items: LaTeX<->Code convention mappings (C-12, C-13)"
+mutation_testing: "11 killed / 0 equivalent / 0 insensitive"
+could_not_verify_count: "1 item (M7-CIT1 Erdmann-Wildon exact section numbers)"
+terms_before_definition: 0
+code_symbols_before_intro: 0
+learner_tests: "0 learners tested yet (awaiting >=1 no-background tester under Section 9 two-part Motivation 'Why' rubric)"
+findings:
+  P0: 0
+  P1_headline_escalated: 0
+  P1_standard: 0
+  P2: 0
+verdict: "INCOMPLETE AUDIT (NO P0 FOUND)"

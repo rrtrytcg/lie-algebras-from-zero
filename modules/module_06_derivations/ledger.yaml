@@ -1,0 +1,99 @@
+module: module_06_derivations
+title: "Module 6: Derivations (symmetries of the bracket)"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M6-C01
+    statement: "On K_2, scaling (A, B, e_AB) -> (2A, 3B, 5*e_AB) satisfies D([x, y]) = [D(x), y] + [x, D(y)], whereas (2A, 3B, 6*e_AB) breaks the product rule on [A, B]."
+    location: "lesson.md#sec-1; notebook.ipynb#m6-ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Direct matrix commutator verification on 3x3 strictly upper-triangular K_2 matrices"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: valid scaling preserves [X, Y] = Z at first order; broken scaling fails with residual e_AB"
+    status: computationally verified
+
+  - id: M6-C02
+    statement: "For every simple graph G, dim Der(n_G) = |<=_G| + |V|*|E| over both F_10007 and F_2 (Paper 1 theorem)."
+    location: "lesson.md#sec-2; notebook.ipynb#m6-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive verification over all 64/64 labeled graphs on n=4 comparing independent direct derivation nullspace vs |<=_G| + n*m over F_10007 and F_2"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: 64/64 graphs on n=4 match dim Der(n_G) = |<=_G| + n*m over F_10007 and F_2"
+    status: computationally verified
+
+  - id: M6-C03
+    statement: "A simple graph G is a threshold graph (no induced P_4, C_4, 2K_2) iff its vicinal preorder <=_G is total (every pair of vertices comparable); C_5 is a vicinal antichain (|<=| = 5)."
+    location: "lesson.md#sec-2; notebook.ipynb#m6-ex2,m6-ex3"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive check over all 64/64 labeled graphs on n=4 comparing induced-subgraph check vs total-preorder check, plus direct C_5 check"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: threshold iff total vicinal preorder holds on all 64/64 graphs on n=4; C_5 antichain verified"
+    status: computationally verified
+
+  - id: M6-EX1
+    statement: "Exercise 1 grader check_m6_ex1(True, False)."
+    location: "notebook.ipynb#m6-ex1; src/liezero/graders.py:check_m6_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (swapped booleans, both True, non-bool)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M6-EX2
+    statement: "Exercise 2 grader check_m6_ex2(8, 20, 9, 18)."
+    location: "notebook.ipynb#m6-ex2; src/liezero/graders.py:check_m6_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (wrong vicinal counts, forgetting n*m, bool trap)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M6-EX3
+    statement: "Exercise 3 open-ended grader check_m6_ex3(user_graph) accepts P_4, C_4, and 2K_2 on 4 vertices and rejects threshold graphs."
+    location: "notebook.ipynb#m6-ex3; src/liezero/graders.py:check_m6_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite testing equivalent obstructions (P_4, C_4, 2K_2) and hostile mutants (K_4, S_3, K_3+K_1, wrong n)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: equivalent obstructions accepted; all hostile mutants killed"
+    status: computationally verified
+
+  - id: M6-MOT
+    statement: "Headline Motivation 'Why': Arbitrary basis mixings break the bracket table; derivations capture infinitesimal bracket symmetries, and the vicinal preorder reads Der_0(n_G) straight off graph neighborhoods."
+    location: "lesson.md#sec-1,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M6-CIT1
+    statement: "Reference anchor: Erdmann-Wildon derivations chapter (exact section numbers pending primary PDF check) and Paper 1 (GraphLie Lean 4.36.0, 35 audited declarations verified in workspace)."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required for Erdmann-Wildon (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: Erdmann-Wildon exact section numbers not yet inspected; Paper 1 verified directly in workspace"
+    status: drafted

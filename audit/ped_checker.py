@@ -75,7 +75,10 @@ def extract_ast_identifiers(code: str) -> set[str]:
 
 
 def run_notebook_cells(nb_path: Path) -> list[str]:
-    """Execute all code cells in a fresh namespace and check for runtime/grader failures."""
+    """Execute all code cells in a fresh namespace and check for runtime or [FAIL] grader failures."""
+    import contextlib
+    import io
+
     errors: list[str] = []
     cells = extract_notebook_cells(nb_path)
     ns: dict[str, Any] = {}
@@ -83,10 +86,16 @@ def run_notebook_cells(nb_path: Path) -> list[str]:
         if cell.get("cell_type") != "code":
             continue
         source = "".join(cell.get("source", []))
+        buf = io.StringIO()
         try:
-            exec(compile(source, f"{nb_path.name}:cell_{idx}", "exec"), ns)  # noqa: S102
+            with contextlib.redirect_stdout(buf):
+                exec(compile(source, f"{nb_path.name}:cell_{idx}", "exec"), ns)  # noqa: S102
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{nb_path.name} cell {idx} raised {type(exc).__name__}: {exc}")
+            continue
+        out_text = buf.getvalue()
+        if "[FAIL]" in out_text:
+            errors.append(f"{nb_path.name} cell {idx} printed grader [FAIL]: {out_text.strip()}")
     return errors
 
 

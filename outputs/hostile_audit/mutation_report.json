@@ -1,10 +1,10 @@
 {
   "protocol": "MESHUGAH-1.1 Art. IV.3",
   "overall": {
-    "baseline_pass": 18,
+    "baseline_pass": 27,
     "baseline_fail": 0,
-    "killed": 73,
-    "equivalent": 6,
+    "killed": 107,
+    "equivalent": 10,
     "insensitive": 0,
     "equivalent_unexpectedly_killed": 0
   },
@@ -53,6 +53,30 @@
       "baseline_pass": 3,
       "baseline_fail": 0,
       "killed": 11,
+      "equivalent": 2,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "6": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 11,
+      "equivalent": 2,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "7": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 11,
+      "equivalent": 0,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "8": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 12,
       "equivalent": 2,
       "insensitive": 0,
       "equivalent_unexpectedly_killed": 0
@@ -1027,6 +1051,476 @@
       "expected": "killed",
       "outcome": "killed",
       "grader_message": "Expected a SimpleGraph built with make_graph(4, edges); got list.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex1",
+      "mutant_id": "M6-EX1-BASE",
+      "description": "Valid baseline (True, False)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Derivations obey the additive product rule D([A, B]) = (2 + 3)*e_AB = 5*e_AB, not 2*3 = 6.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex1",
+      "mutant_id": "M6-EX1-M1",
+      "description": "Claimed broken scaling is valid",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "broken_ok should be False.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex1",
+      "mutant_id": "M6-EX1-M2",
+      "description": "Swapped booleans",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "valid_ok should be True.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex1",
+      "mutant_id": "M6-EX1-M3",
+      "description": "Non-boolean int input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both valid_ok and broken_ok must be booleans (True or False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex2",
+      "mutant_id": "M6-EX2-BASE",
+      "description": "Valid baseline (8, 20, 9, 18)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! P_4 gives 8 + 12 = 20 and K_3 gives 9 + 9 = 18 \u2014 vicinal neighborhoods predict dim Der(n_G) exactly.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex2",
+      "mutant_id": "M6-EX2-M1",
+      "description": "Forgot +n*m on P_4 (8, 8)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For P_4 got (|<=|, dim Der) = (8, 8); expected (8, 20).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex2",
+      "mutant_id": "M6-EX2-M2",
+      "description": "Wrong K_3 vicinal count (3)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For K_3 got (|<=|, dim Der) = (3, 18); expected (9, 18).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex2",
+      "mutant_id": "M6-EX2-M3",
+      "description": "Boolean masquerading as int",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "p4_vic_count must be an exact integer (got bool).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-BASE",
+      "description": "Valid baseline C_4",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Your 4-vertex graph (|E|=4, |<=_G|=8) is a forbidden non-threshold obstruction (P_4, C_4, or 2K_2)!",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-EQ1",
+      "description": "Equivalent obstruction P_4",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex graph (|E|=3, |<=_G|=8) is a forbidden non-threshold obstruction (P_4, C_4, or 2K_2)!",
+      "rationale": "P_4 is one of the three forbidden 4-vertex non-threshold graphs."
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-EQ2",
+      "description": "Equivalent obstruction 2K_2",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex graph (|E|=2, |<=_G|=8) is a forbidden non-threshold obstruction (P_4, C_4, or 2K_2)!",
+      "rationale": "2K_2 is one of the three forbidden 4-vertex non-threshold graphs."
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-M1",
+      "description": "Threshold graph K_4",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph is a threshold graph (its vicinal preorder is total!).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-M2",
+      "description": "Threshold star S_3",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph is a threshold graph (its vicinal preorder is total!).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-M3",
+      "description": "Threshold K_3 + K_1",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your graph is a threshold graph (its vicinal preorder is total!).",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-M4",
+      "description": "Wrong vertex count n=5 (C_5)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Graph has 5 vertices; expected n = 4.",
+      "rationale": ""
+    },
+    {
+      "module_id": 6,
+      "grader": "check_m6_ex3",
+      "mutant_id": "M6-EX3-M5",
+      "description": "Non-SimpleGraph input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Expected a SimpleGraph built with make_graph(4, edges); got str.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex1",
+      "mutant_id": "M7-EX1-BASE",
+      "description": "Valid baseline (True, False)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Fake coordinate relabelings d^1(f) always sneak past d^2 = 0 (which is why H^2_CE divides them out), while Jacobi-breaking tweaks are caught.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex1",
+      "mutant_id": "M7-EX1-M1",
+      "description": "Claimed broken tweak is cocycle",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "broken_is_cocycle should be False.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex1",
+      "mutant_id": "M7-EX1-M2",
+      "description": "Claimed coboundary fails d^2=0",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "coboundary_is_cocycle should be True.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex1",
+      "mutant_id": "M7-EX1-M3",
+      "description": "Non-boolean input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both arguments must be booleans (True or False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex2",
+      "mutant_id": "M7-EX2-BASE",
+      "description": "Valid baseline (1, 1, 0, 0)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Complement duality matches P_4 (1 = 1) and pairs the sporadic rigid graphs C_4 and 2K_2 (0 = 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex2",
+      "mutant_id": "M7-EX2-M1",
+      "description": "Broken complement duality (1, 2)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For P_4 and its complement got (1, 2); expected (1, 1).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex2",
+      "mutant_id": "M7-EX2-M2",
+      "description": "Claimed C_4 not rigid (1)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For C_4 and 2K_2 got (1, 0); expected (0, 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex2",
+      "mutant_id": "M7-EX2-M3",
+      "description": "Claimed 2K_2 not rigid (1)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For C_4 and 2K_2 got (0, 1); expected (0, 0).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex2",
+      "mutant_id": "M7-EX2-M4",
+      "description": "Boolean True as int 1",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "All four dimensions must be exact integers.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex3",
+      "mutant_id": "M7-EX3-BASE",
+      "description": "Valid baseline (6, 9, 12, 18)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! You caught both flagship modular anomalies: K_3 jumps 6 -> 9 at p = 3 and S_3 jumps 12 -> 18 at p = 2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex3",
+      "mutant_id": "M7-EX3-M1",
+      "description": "Missed K_3 char-3 jump (6, 6)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For K_3 weight -2 got (generic, F_3) = (6, 6); expected (6, 9).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex3",
+      "mutant_id": "M7-EX3-M2",
+      "description": "Missed S_3 char-2 jump (12, 12)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For S_3 = K_{1,3} weight -2 got (generic, F_2) = (12, 12); expected (12, 18).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex3",
+      "mutant_id": "M7-EX3-M3",
+      "description": "Swapped K_3 values (9, 6)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "For K_3 weight -2 got (generic, F_3) = (9, 6); expected (6, 9).",
+      "rationale": ""
+    },
+    {
+      "module_id": 7,
+      "grader": "check_m7_ex3",
+      "mutant_id": "M7-EX3-M4",
+      "description": "Non-int input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "All four cohomology dimensions must be exact integers.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex1",
+      "mutant_id": "M8-EX1-BASE",
+      "description": "Valid baseline ((2,6,12), (3,), (2,))",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! SNF over Z exposes (2, 6, 12) on the benchmark matrix, prime 3 on K_3, and prime 2 on S_3 \u2014 explaining Module 7's jumps from first principles.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex1",
+      "mutant_id": "M8-EX1-M1",
+      "description": "Wrong benchmark diagonal (2, 6, 6)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "bench_invs = (2, 6, 6); expected (2, 6, 12).",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex1",
+      "mutant_id": "M8-EX1-M2",
+      "description": "Swapped K_3 and S_3 primes",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "k3_primes = (2,); expected (3,).",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex1",
+      "mutant_id": "M8-EX1-M3",
+      "description": "Empty torsion primes on K_3",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "k3_primes = (); expected (3,).",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex1",
+      "mutant_id": "M8-EX1-M4",
+      "description": "Extra prime 5 on S_3",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "s3_primes = (2, 5); expected (2,).",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex2",
+      "mutant_id": "M8-EX2-BASE",
+      "description": "Valid baseline (20, 0, rigid_set)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! You reproduced Paper 3's K_4 char-3 jump (20), C_5 antichain vanishing (0), and exact rigid set {K_2, P_3, K_3, 2K_2, C_4, K_4}.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex2",
+      "mutant_id": "M8-EX2-M1",
+      "description": "Used generic K_4=10 instead of char-3 20",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "k4_f3 = 10; expected 20.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex2",
+      "mutant_id": "M8-EX2-M2",
+      "description": "Nonzero C_5 weight -2",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "c5_neg2 = 5; expected 0.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex2",
+      "mutant_id": "M8-EX2-M3",
+      "description": "Included non-rigid P_4 in rigid list",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "rigid_names = ['2K_2', 'C_4', 'K_2', 'K_3', 'K_4', 'P_3', 'P_4']; expected ['2K_2', 'C_4', 'K_2', 'K_3', 'K_4', 'P_3'].",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex2",
+      "mutant_id": "M8-EX2-M4",
+      "description": "Omitted C_4 from rigid list",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "rigid_names = ['2K_2', 'K_2', 'K_3', 'K_4', 'P_3']; expected ['2K_2', 'C_4', 'K_2', 'K_3', 'K_4', 'P_3'].",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-BASE",
+      "description": "Valid baseline 2-face Hypergraph3",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Your 4-vertex 3-uniform hypergraph has |E_3| = 2, dim = 6, center = ('e_0_1_2', 'e_0_1_3'), and obeys the 3-Lie Fundamental Identity automatically!",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-EQ1",
+      "description": "Equivalent 3-face Hypergraph3",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex 3-uniform hypergraph has |E_3| = 3, dim = 7, center = ('e_0_1_2', 'e_0_1_3', 'e_0_2_3'), and obeys the 3-Lie Fundamental Identity automatically!",
+      "rationale": "Any 4-vertex 3-uniform hypergraph with >= 2 hyperedges satisfies the open-ended specification."
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-EQ2",
+      "description": "Equivalent complete 4-face Hypergraph3",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! Your 4-vertex 3-uniform hypergraph has |E_3| = 4, dim = 8, center = ('e_0_1_2', 'e_0_1_3', 'e_0_2_3', 'e_1_2_3'), and obeys the 3-Lie Fundamental Identity automatically!",
+      "rationale": "The complete 3-uniform hypergraph on 4 vertices has 4 >= 2 hyperedges."
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-M1",
+      "description": "Only 1 hyperedge (< 2)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your hypergraph has only 1 hyperedge(s); include at least 2 triangular hyperedges.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-M2",
+      "description": "Empty hypergraph (0 hyperedges)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Your hypergraph has only 0 hyperedge(s); include at least 2 triangular hyperedges.",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-M3",
+      "description": "Wrong n = 3",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Hypergraph has 3 vertices; expected n = 4 (vertices 0, 1, 2, 3).",
+      "rationale": ""
+    },
+    {
+      "module_id": 8,
+      "grader": "check_m8_ex3",
+      "mutant_id": "M8-EX3-M4",
+      "description": "SimpleGraph instead of Hypergraph3",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Expected a Hypergraph3 built with make_hypergraph3(4, triples); got SimpleGraph.",
       "rationale": ""
     }
   ],

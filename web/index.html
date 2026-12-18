@@ -9,34 +9,102 @@
   <body>
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
-          Lie Algebras from Zero
-          <span class="brand-badge">Zero-Prereq Interactive</span>
+        <div class="topbar-row1">
+          <div class="brand">
+            Lie Algebras from Zero
+            <span style="font-size:0.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal-bg);color:var(--teal);border:1px solid #99f6e4;">Zero-Prereq Interactive</span>
+          </div>
+          <div class="topbar-utils">
+            <button class="btn btn-teal" data-watch-storyboard="./storyboards/ep00_why_symmetry.json" style="padding:5px 11px;font-size:0.8rem;">&#9654; Watch Ep. 0</button>
+            <button class="tab-btn" data-tab="glossary">Glossary</button>
+            <button class="tab-btn tab-bridge" data-tab="lean">Lean 4 (Optional)</button>
+            <a
+              class="lab-link"
+              href="./lab/index.html?path=START_HERE.ipynb"
+              target="_blank"
+              rel="noopener"
+              title="Optional Python + python-flint JupyterLite notebooks"
+            >
+              Python Lab &#8599;
+            </a>
+          </div>
         </div>
         <nav class="nav-tabs" aria-label="Course modules">
-          <button class="tab-btn active" data-tab="mod0">0: Symmetry</button>
+          <button class="tab-btn active" data-tab="home">Home</button>
+          <button class="tab-btn" data-tab="mod0">0: Symmetry</button>
           <button class="tab-btn" data-tab="mod1">1: Actions &amp; K_2</button>
           <button class="tab-btn" data-tab="mod2">2: Lie Algebra</button>
-          <button class="tab-btn" data-tab="mod3">3: Ideals &amp; Center</button>
-          <button class="tab-btn" data-tab="mod4">4: Series Rulers</button>
-          <button class="tab-btn" data-tab="mod5">5: Graph Builder</button>
-          <button class="tab-btn" data-tab="glossary">Glossary</button>
+          <button class="tab-btn" data-tab="mod3">3: Ideals</button>
+          <button class="tab-btn" data-tab="mod4">4: Series</button>
+          <button class="tab-btn" data-tab="mod5">5: Graphs</button>
+          <button class="tab-btn tab-bridge" data-tab="mod6">6: Derivations</button>
+          <button class="tab-btn tab-bridge" data-tab="mod7">7: H&sup2;_CE</button>
+          <button class="tab-btn tab-bridge" data-tab="mod8">8: SNF &amp; k=3</button>
         </nav>
-        <a
-          class="lab-link"
-          href="./lab/index.html?path=START_HERE.ipynb"
-          target="_blank"
-          rel="noopener"
-          title="Optional Python + python-flint JupyterLite notebooks"
-        >
-          Python Lab &#8599;
-        </a>
       </div>
     </header>
 
     <main class="container">
+      <!-- ==================== HOME / COURSE ROADMAP ==================== -->
+      <section id="panel-home" class="panel active">
+        <div class="hero">
+          <div class="eyebrow">Open-Source Interactive Course &middot; Zero Prerequisites &middot; Exact Integer Math</div>
+          <h1>Lie Algebras from Zero</h1>
+          <p class="lead">
+            Learn Lie algebras from scratch by <strong>predicting, flipping, drawing, and computing</strong> — with zero prior linear algebra, zero installs, and zero decimal rounding error. Start by flipping a 3D book in Module 0, turn graph pictures into exact Lie algebras in Module 5, and cross straight into active 2026 research in Modules 6–8.
+          </p>
+          <div class="btn-row" style="margin-top:16px;">
+            <button class="btn btn-teal" data-goto="mod0">Start at Module 0 (Complete Beginner) &rarr;</button>
+            <button class="btn btn-primary" data-goto="mod6">Jump to Part II: Research Bridge (6–8)</button>
+            <button class="btn" data-goto="glossary">Browse Plain-English Glossary</button>
+            <a class="btn" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">Open Optional Python Lab &#8599;</a>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>Your Course Progress</strong>
+              <span class="small muted" id="home-progress-text" style="margin-left:8px;">0 of 9 modules checked off</span>
+            </div>
+            <button class="btn small" id="btn-reset-progress" style="padding:4px 10px;font-size:0.8rem;">Reset progress</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="card card-accent-teal">
+          <h2>Part I: Zero-Prerequisites Core (Modules 0–5)</h2>
+          <p class="small muted">Every linear algebra idea arrives only at the exact moment a symmetry puzzle demands it. Click any module to jump in:</p>
+          <div class="roadmap-grid" id="roadmap-part1"></div>
+        </div>
+
+        <div class="card card-accent-purple">
+          <h2>Part II: Research Bridge (Modules 6–8)</h2>
+          <p class="small muted">Driven by the <em>Motivation &ldquo;Why&rdquo; Contract</em> — the engine runs exact integer linear algebra live in your browser while you focus on what each invariant detects:</p>
+          <div class="roadmap-grid" id="roadmap-part2"></div>
+        </div>
+
+        <div class="card">
+          <h2>How This Course Works</h2>
+          <div class="split-grid">
+            <div class="small">
+              <p><strong>1. Problem before definition:</strong> Every tool enters as the fix for a concrete failure you feel first.</p>
+              <p><strong>2. One running example from Day 1:</strong> Graph Lie algebras (starting with the single edge <code>K_2</code> in Module 1) connect Day 1 directly to open research.</p>
+              <p><strong>3. Exact integer arithmetic only:</strong> Zero floats — a zero leftover is genuinely <code>0</code>, and exact modular arithmetic exposes <code>p = 2, 3</code> jumps cleanly.</p>
+            </div>
+            <div class="small">
+              <p><strong>4. Guided reading, not reproduction:</strong> Pair Modules 0–7 with <em>Erdmann &amp; Wildon, Introduction to Lie Algebras</em> (plus optional Hall for Module 0 geometry).</p>
+              <p><strong>5. Lean 4 as checker, never as hurdle:</strong> You never need to know Lean; curious readers can inspect all 105 verified theorems in the optional <button class="btn" data-goto="lean" style="padding:2px 8px;font-size:0.8rem;">Lean 4 Explorer</button>.</p>
+              <p><strong>6. Audited under MESHUGAH-1.1 + PED:</strong> Every module ships with an exact claim ledger, independent checks, mutation-tested graders, and honest status certificates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== MODULE 0 ==================== -->
-      <section id="panel-mod0" class="panel active">
+      <section id="panel-mod0" class="panel">
         <div class="hero">
           <div class="eyebrow">Module 0 &middot; No prerequisites</div>
           <h1>Why symmetry?</h1>
@@ -568,8 +636,9 @@
           </ol>
           <div class="btn-row">
             <button class="btn" id="btn-toggle-why5">Show plain-English check</button>
-            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
-              Open Python Lab (Modules 0–5 Notebooks) &#8599;
+            <button class="btn btn-teal" data-goto="mod6">Continue to Module 6 (Research Bridge!) &rarr;</button>
+            <a class="btn" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
+              Open Python Lab &#8599;
             </a>
           </div>
           <div id="why5-answer" class="why-box" style="display:none;">
@@ -579,14 +648,291 @@
         </div>
       </section>
 
+      <!-- ==================== MODULE 6 ==================== -->
+      <section id="panel-mod6" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 6 &middot; Part II: Research Bridge (Paper 1)</div>
+          <h1>Derivations (symmetries of the bracket)</h1>
+          <p class="lead">
+            <strong>Big question:</strong> What does it mean to relabel an algebra without breaking its multiplication table?<br />
+            <strong>One idea to land:</strong> <strong>Derivations</strong> obey the product rule <code>D([x, y]) = [D(x), y] + [x, D(y)]</code>, and on any graph Lie algebra <code>n_G</code> the <strong>vicinal preorder</strong> (<code>N(w) &sube; N[u]</code>) reads them straight off vertex neighborhoods.
+          </p>
+        </div>
+
+        <!-- Step 1: Derivation Product-Rule Tester -->
+        <div class="card card-accent-rose">
+          <h2>1. The Failure: Random Scalings Break the Bracket Table</h2>
+          <p>
+            On <code>K_2</code> (<code>[A, B] = e_AB</code>), try choosing whole-number scalings for <code>D(A)</code>, <code>D(B)</code>, and <code>D(e_AB)</code>. Watch why the edge scaling must equal the <strong>sum</strong> <code>d_A + d_B</code> (not the product <code>d_A &times; d_B</code>)!
+          </p>
+          <div class="btn-row" style="align-items:center;">
+            <span class="small"><strong>D(A) =</strong></span>
+            <input class="num-input" id="m6-da" type="number" value="2" />
+            <span class="small"><strong>A, &nbsp; D(B) =</strong></span>
+            <input class="num-input" id="m6-db" type="number" value="3" />
+            <span class="small"><strong>B, &nbsp; D(e_AB) =</strong></span>
+            <input class="num-input" id="m6-de" type="number" value="6" />
+            <span class="small"><strong>e_AB</strong></span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-x" id="m6-pre-bad">Try Broken Scaling (2, 3, 6)</button>
+            <button class="btn btn-teal" id="m6-pre-good">Fix It! (2, 3, 5)</button>
+            <button class="btn" id="m6-pre-neg">Try Opposite (4, &minus;4, 0)</button>
+          </div>
+          <div id="m6-der-check-out"></div>
+        </div>
+
+        <!-- Step 2: Interactive Vicinal Preorder & Der_0 Explorer -->
+        <div class="card card-accent-teal">
+          <h2>2. Vicinal Preorder Dictionary: Read <code>Der_0(n_G)</code> Straight Off the Graph</h2>
+          <p class="small muted">
+            Vertex <code>w</code> can legally mix into vertex <code>u</code> (written <code>w &le;_G u</code>) if and only if every neighbor of <code>w</code> is either <code>u</code> itself or a neighbor of <code>u</code>: <strong><code>N_G(w) &sube; N_G[u]</code></strong>. Pick a graph or click edges to toggle, then <strong>click any cell in the matrix</strong> to inspect why that vertex mixing succeeds or fails!
+          </p>
+          <div class="btn-row" id="m6-presets">
+            <button class="btn" data-m6-pre="k2">K_2</button>
+            <button class="btn" data-m6-pre="p3">P_3 (Threshold)</button>
+            <button class="btn" data-m6-pre="k3">K_3 (All 9 pairs!)</button>
+            <button class="btn btn-selected" data-m6-pre="p4">P_4 (Non-threshold!)</button>
+            <button class="btn" data-m6-pre="c4">C_4 (Non-threshold)</button>
+            <button class="btn" data-m6-pre="2k2">2K_2 (Non-threshold)</button>
+            <button class="btn" data-m6-pre="s3">S_3 = K_{1,3} (Threshold)</button>
+            <button class="btn" data-m6-pre="c5">C_5 (Antichain!)</button>
+          </div>
+          <div class="split-grid" style="margin-top:12px;">
+            <div class="book-stage">
+              <div id="m6-graph-svg"></div>
+              <div class="small muted">Click two vertices to toggle an edge live!</div>
+            </div>
+            <div>
+              <div class="small"><strong>Allowed <code>Der_0(n_G)</code> entries (click any cell to inspect):</strong></div>
+              <div id="m6-vic-matrix" style="margin-top:8px;"></div>
+              <div id="m6-pair-explain" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          <div id="m6-summary-banner" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-purple">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went missing when we tried arbitrary linear mixings of a Lie algebra's basis?</strong></li>
+            <li><strong>What jobs do derivations and the vicinal preorder do when we turn them on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why6">Show plain-English check</button>
+            <button class="btn btn-teal" data-goto="mod7">Continue to Module 7 (H&sup2;_CE) &rarr;</button>
+          </div>
+          <div id="why6-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Arbitrary coordinate mixings shatter the multiplication table (like scaling edges by 6 instead of 2 + 3 = 5, or mixing a vertex into one that is missing its neighbors).</p>
+            <p style="margin:0;"><strong>(b) Job of derivations &amp; vicinal preorder:</strong> Derivations isolate the exact infinitesimal symmetries that preserve the bracket, and the vicinal preorder <code>N(w) &sube; N[u]</code> lets us read <code>Der_0(n_G)</code>, threshold parabolicity, and exact dimension <code>|&le;_G| + n&middot;m</code> straight off the graph.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 7 ==================== -->
+      <section id="panel-mod7" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 7 &middot; Part II: Research Bridge (Papers 2 &amp; 3)</div>
+          <h1>Nearby algebras and obstructions (H&sup2;_CE)</h1>
+          <p class="lead">
+            <strong>Big question:</strong> How do we tell a genuinely new nearby algebra from a mere change of coordinates?<br />
+            <strong>One idea to land:</strong> <strong>Cohomology <code>H&sup2;_CE = ker(d&sup2;) / im(d&sup1;)</code></strong> filters out Jacobi-breaking tweaks and fake coordinate relabelings — and uncovers surprising <strong>modular anomalies</strong> at <code>p = 2</code> and <code>p = 3</code>!
+          </p>
+        </div>
+
+        <!-- Step 1: Fake Costume vs Broken Tweak Filter Lab -->
+        <div class="card card-accent-rose">
+          <h2>1. The Filter Pipeline: Fake Costumes (Coboundaries) vs. Broken Tweaks</h2>
+          <p>
+            Test two tweaks on <code>P_3 (A &mdash; B &mdash; C)</code>! Click either experiment below to trace how the two-stage <code>H&sup2;_CE</code> filter processes it:
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-selected" id="m7-try-fake">Experiment A: Fake Coordinate Relabeling d&sup1;(f)</button>
+            <button class="btn btn-x" id="m7-try-broken">Experiment B: Broken Tweak &phi;(A, B) = B</button>
+          </div>
+          <div id="m7-filter-out"></div>
+        </div>
+
+        <!-- Step 2: Graded H^2_CE, Complement Duality & Modular Anomaly Hunter -->
+        <div class="card card-accent-teal">
+          <h2>2. Complement Duality &amp; Live Modular Anomaly Hunter</h2>
+          <p class="small muted">
+            Pick a graph <code>G</code> and switch the scalar field between <strong>Generic (Q / F_10007)</strong>, <strong>Mod 2 (F_2)</strong>, <strong>Mod 3 (F_3)</strong>, and <strong>Mod 5 (F_5)</strong>. Notice two miracles: (1) Weight 0 is <em>identical</em> for <code>G</code> and its complement <code>G_bar</code>; (2) Weight <code>&minus;2</code> suddenly jumps on <strong><code>K_3</code> and <code>K_4</code> at mod 3</strong>, and on <strong><code>S_3</code> and <code>P_4</code> at mod 2</strong>!
+          </p>
+          <div class="btn-row" id="m7-graph-btns">
+            <button class="btn" data-m7-g="k2">K_2</button>
+            <button class="btn" data-m7-g="p3">P_3</button>
+            <button class="btn btn-selected" data-m7-g="k3">K_3 (Mod-3 Jump!)</button>
+            <button class="btn" data-m7-g="2k2">2K_2 (Rigid w0)</button>
+            <button class="btn" data-m7-g="p4">P_4 (Mod-2 Jump)</button>
+            <button class="btn" data-m7-g="c4">C_4 (Rigid w0)</button>
+            <button class="btn" data-m7-g="s3">S_3 (Mod-2 Jump!)</button>
+            <button class="btn" data-m7-g="k4">K_4 (Mod-3 +10!)</button>
+            <button class="btn" data-m7-g="c5">C_5 (Antichain: w-2 = 0)</button>
+          </div>
+          <div class="btn-row" id="m7-prime-btns">
+            <span class="small" style="align-self:center;"><strong>Scalar field:</strong></span>
+            <button class="btn btn-selected" data-m7-p="10007">Generic (Q / F_10007)</button>
+            <button class="btn btn-x" data-m7-p="2">Mod 2 (F_2)</button>
+            <button class="btn btn-y" data-m7-p="3">Mod 3 (F_3)</button>
+            <button class="btn btn-z" data-m7-p="5">Mod 5 (F_5)</button>
+          </div>
+
+          <div class="split-grid" style="margin-top:12px;">
+            <div class="book-stage" id="m7-comp-svgs"></div>
+            <div id="m7-spectrum-out"></div>
+          </div>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-purple">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went wrong when we tried counting nearby algebras by looking at raw tweaks to the bracket table?</strong></li>
+            <li><strong>What job does <code>H&sup2;_CE</code> (cocycles modulo coboundaries) do when we turn it on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why7">Show plain-English check</button>
+            <button class="btn btn-teal" data-goto="mod8">Continue to Module 8 (Capstone &amp; Frontier!) &rarr;</button>
+          </div>
+          <div id="why7-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Raw tweaks mix together broken rules that violate Jacobi and fake coordinate relabelings that only disguise the exact same algebra in new clothes.</p>
+            <p style="margin:0;"><strong>(b) Job of H&sup2;_CE:</strong> Keeping only cocycles (<code>ker d&sup2;</code>) and dividing out coboundaries (<code>im d&sup1;</code>) throws away fake costumes to count only genuinely new nearby algebras — and reveals special primes (<code>p = 2, 3</code>) where extra neighbors unlock.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 8 ==================== -->
+      <section id="panel-mod8" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 8 &middot; Course Capstone &amp; Live Frontier</div>
+          <h1>Rigidity, integral lattices, and the k = 3 frontier</h1>
+          <p class="lead">
+            <strong>Big question:</strong> Which algebras cannot be deformed, why do whole numbers (Z) see more than fractions (Q), and what is still unknown?<br />
+            <strong>One idea to land:</strong> <strong>Smith Normal Form (SNF)</strong> over Z exposes the exact <strong>torsion primes</strong> behind Module 7's jumps without ever dividing by fractions — and carries us directly to the open <code>k = 3</code> hypergraph frontier.
+          </p>
+        </div>
+
+        <!-- Step 1: Exact BigInt Smith Normal Form Torsion X-Ray -->
+        <div class="card card-accent-teal">
+          <h2>1. Whole-Number X-Ray: Exact Smith Normal Form (<code>U&middot;M&middot;V = D</code>)</h2>
+          <p class="small muted">
+            Running exact integer SNF (zero fractions, zero floats!) on the Chevalley&ndash;Eilenberg boundary matrix <code>d&sup2;_{-2}</code> reveals the hidden primes <code>3</code> and <code>2</code> right on the diagonal! Click a real research matrix or edit your own 3&times;3 integer grid below:
+          </p>
+          <div class="btn-row" id="m8-snf-presets">
+            <button class="btn btn-selected" data-m8-snf="k3">K_3 Boundary d&sup2;_{-2} (30&times;36 &rarr; [3, 3, 3]!)</button>
+            <button class="btn" data-m8-snf="s3">S_3 Boundary d&sup2;_{-2} (57&times;57 &rarr; six 2s!)</button>
+            <button class="btn" data-m8-snf="p4">P_4 Boundary d&sup2;_{-2} (65&times;57 &rarr; [2]!)</button>
+            <button class="btn" data-m8-snf="bench">FLINT Benchmark 3&times;3 (&rarr; 2, 6, 12)</button>
+            <button class="btn" data-m8-snf="custom">Edit Custom 3&times;3 Grid</button>
+          </div>
+          <div id="m8-custom-wrap" style="display:none;margin:12px 0;">
+            <div class="challenge-grid" id="m8-custom-grid"></div>
+            <button class="btn btn-teal" id="m8-run-custom" style="margin-left:12px;vertical-align:top;">Compute Exact SNF</button>
+          </div>
+          <div id="m8-snf-out"></div>
+        </div>
+
+        <!-- Step 2: Verified Papers 1-3 Benchmark Census Table -->
+        <div class="card card-accent-purple">
+          <h2>2. Live Verified Census Table (Papers 1–3)</h2>
+          <p class="small muted">
+            Every small-graph row below is computed live in your browser via exact integer arithmetic (zero lookup hacks!), alongside Paper 2 &amp; 3's verified 25-dim Petersen graph <code>P</code> and its complement <code>L(K_5)</code>:
+          </p>
+          <div class="btn-row" id="m8-census-filters">
+            <button class="btn btn-selected" data-m8-filter="all">All Benchmark Graphs</button>
+            <button class="btn" data-m8-filter="rigid">Graded 2-Step Rigid Only (H&sup2;_0 = 0)</button>
+            <button class="btn" data-m8-filter="jumps">Has Modular Jump (p = 2 or 3)</button>
+          </div>
+          <div class="census-table-wrap" id="m8-census-table"></div>
+        </div>
+
+        <!-- Step 3: Boxed Live Frontier Playground (k = 3 Hypergraphs) -->
+        <div class="card card-accent-rose">
+          <h2>3. Boxed Live Frontier: 3-Uniform Hypergraphs (<code>k = 3</code>)</h2>
+          <div class="frontier-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong style="color:var(--purple);font-size:1rem;">Live Open Research Playground</strong>
+              <span class="mod-pill" style="background:var(--purple-soft);color:#5b21b6;">Explicitly Outside the Answer-Key Gate</span>
+            </div>
+            <p class="small" style="margin-top:0;">
+              Instead of 2-dot edges <code>[v_a, v_b] = e_{a,b}</code>, toggle <strong>3-dot triangular faces</strong> <code>{a, b, c}</code> below to define a 2-step nilpotent <strong>3-Lie algebra</strong> <code>[v_a, v_b, v_c] = +e_{a,b,c}</code>. The 3-Lie Fundamental Identity holds automatically — yet the exact derivation dictionary, cohomology formulas, and torsion primes at <code>k = 3</code> are still open research!
+            </p>
+            <div class="btn-row" id="m8-h3-toggles"></div>
+            <div class="split-grid" style="margin-top:10px;">
+              <div class="book-stage" id="m8-h3-svg"></div>
+              <div id="m8-h3-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Motivation "Why" Check (Course Capstone) -->
+        <div class="card card-accent-teal">
+          <h2>4. Motivation &ldquo;Why&rdquo; Check (Course Capstone!)</h2>
+          <p>Close the tools and answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went invisible when we worked only with fractions (Q) instead of exact integers (Z)?</strong></li>
+            <li><strong>What jobs do integral lattices, Smith Normal Form (SNF), and rigidity play — and what opens up at the <code>k = 3</code> frontier?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why8">Show plain-English check</button>
+            <button class="btn btn-primary" data-goto="lean">Explore Optional Lean 4 Proofs &rarr;</button>
+            <a class="btn" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">Open Full Python Lab (Modules 0–8) &#8599;</a>
+          </div>
+          <div id="why8-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Fractions let you divide by 2 and 3, erasing whole-number divisibility factors so modular anomalies look like unexplainable accidents.</p>
+            <p style="margin:0;"><strong>(b) Job of SNF, integral lattices &amp; k = 3:</strong> Keeping exact integer lattices and running Smith Normal Form prints the exact torsion primes (like 3 on K_3 and 2 on S_3) directly on the diagonal, pins down rigid vs deformable algebras, and generalizes naturally from 2-dot edges to 3-dot hypergraph faces at the open k = 3 frontier.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== GLOSSARY ==================== -->
       <section id="panel-glossary" class="panel">
         <div class="hero">
-          <div class="eyebrow">Plain-English Reference</div>
+          <div class="eyebrow">Plain-English Reference (Modules 0–8)</div>
           <h1>Glossary (Why each idea exists)</h1>
-          <p class="lead">Every term is paired with the job it does before its formal definition.</p>
+          <p class="lead">Every term across Part I and Part II is paired with the job it does before its formal definition.</p>
         </div>
-        <div class="card" id="glossary-list"></div>
+        <div class="card">
+          <input class="search-input" id="glossary-search" type="search" placeholder="Search any term (e.g., commutator, ideal, vicinal, torsion, hypergraph)..." />
+          <div class="btn-row" id="glossary-filter-btns">
+            <button class="btn btn-selected" data-g-filter="all">All (Modules 0–8)</button>
+            <button class="btn" data-g-filter="part1">Part I: Core (0–5)</button>
+            <button class="btn" data-g-filter="part2">Part II: Research Bridge (6–8)</button>
+          </div>
+          <div id="glossary-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== OPTIONAL LEAN 4 PROOF EXPLORER ==================== -->
+      <section id="panel-lean" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Optional Advanced Track &middot; Zero-Dependency Lean 4.36.0</div>
+          <h1>Lean 4 Pure-Kernel Proof Explorer</h1>
+          <p class="lead">
+            <strong>Design Principle 6:</strong> Lean is a checker, never a hurdle. You never need to know Lean to complete this course — but every Research Bridge theorem you explored in Modules 5–8 is machine-checked in zero-<code>sorry</code> Lean 4 under the strict 3-axiom allowlist (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; zero <code>native_decide</code>).
+          </p>
+        </div>
+        <div class="card card-accent-teal">
+          <h2>105 Audited Declarations Across Papers 1–3</h2>
+          <p class="small muted">Filter by course module to see the exact Lean 4 declarations backing the math you computed in your browser:</p>
+          <div class="btn-row" id="lean-filter-btns">
+            <button class="btn btn-selected" data-lean-f="all">All Highlighted Proofs</button>
+            <button class="btn" data-lean-f="mod5">Module 5 (n_G &amp; Center)</button>
+            <button class="btn" data-lean-f="mod6">Module 6 (GraphLie: 35)</button>
+            <button class="btn" data-lean-f="mod7">Module 7 (GraphLeibniz: 31)</button>
+            <button class="btn" data-lean-f="mod8">Module 8 (GraphDeformations: 39)</button>
+          </div>
+          <div id="lean-proof-list"></div>
+          <div class="banner banner-info small">
+            <strong>Reproduce locally in under 45 seconds (zero Mathlib download):</strong> See the companion research repository
+            <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras" target="_blank" rel="noopener"><code>dani-mainkar-graph-lie-algebras</code></a>
+            and its full side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md" target="_blank" rel="noopener"><code>definition_audit.md</code></a>.
+          </div>
+        </div>
       </section>
 
       <footer class="footer-note">
@@ -600,5 +946,6 @@
     </main>
 
     <script type="module" src="./app.js"></script>
+    <script type="module" src="./cinema.js"></script>
   </body>
 </html>

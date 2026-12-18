@@ -73,6 +73,42 @@
       "motivation_structure_errors": [],
       "notebook_execution_errors": [],
       "passed": true
+    },
+    {
+      "module_id": 6,
+      "slug": "module_06_derivations",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
+    },
+    {
+      "module_id": 7,
+      "slug": "module_07_deformations_h2",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
+    },
+    {
+      "module_id": 8,
+      "slug": "module_08_rigidity_lattices_k3",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
     }
   ],
   "passed": true

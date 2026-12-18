@@ -83,4 +83,4 @@ Answer both questions in your own plain words:
 ## 5. Guided Reading & What This Unlocked
 
 - **Textbook & research anchor:** S. G. Dani and M. G. Mainkar, *Anosov automorphisms on compact nilmanifolds associated with graphs* (Trans. AMS, 2005; exact section/theorem numbers logged under `Could Not Verify` until inspected from primary text); companion Paper 1 (`arXiv:2612.26226`, Def. 2.1 & Prop. 2.2).
-- **What this unlocked:** You have completed **Part I (Zero-Prerequisites Core, Modules 0–5)**! You now have an infinite playground of exact-integer Lie algebras built straight from graphs — and in **Part II (Modules 6–8, the Research Bridge)**, we ask how the graph controls symmetries of the bracket, nearby deformations, and open frontiers.
+- **What this unlocked:** You have completed **Part I (Zero-Prerequisites Core, Modules 0–5)**! You now have an infinite playground of exact-integer Lie algebras built straight from graphs — and in **Part II (Modules 6–8, the Research Bridge)**, we ask how the graph controls symmetries of the bracket, nearby bracket tweaks, and open frontiers.

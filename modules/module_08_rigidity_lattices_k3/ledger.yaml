@@ -1,0 +1,99 @@
+module: module_08_rigidity_lattices_k3
+title: "Module 8: Rigidity, integral lattices, and the k = 3 frontier"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M8-C01
+    statement: "Exact Smith Normal Form yields U M V = D with |det U| = |det V| = 1 and d_1 | d_2 | ... | d_r; on [[2,4,4],[-6,6,12],[10,-4,-16]] D = diag(2, 6, 12), on d^2_{-2}(K_3) torsion factors are [3, 3, 3], and on d^2_{-2}(S_3) torsion factors are [2, 2, 2, 2, 2, 2]."
+    location: "lesson.md#sec-2; notebook.ipynb#m8-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Independent unimodularity (|det U|=|det V|=1), U M V = D identity, divisibility check, and prime rank-drop theorem rank_{F_p}(M) = #{i : p not| d_i} across p=2,3,5,7,10007"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: U M V = D, |det U|=|det V|=1, and exact prime rank-drop matches on benchmark, K_3, P_4, and S_3"
+    status: computationally verified
+
+  - id: M8-C02
+    statement: "Verified Papers 1-3 benchmark census: graded 2-step rigid set on benchmark is {K_2, P_3, K_3, 2K_2, C_4, K_4}; K_4 jumps 10 -> 20 at p=3; C_5 has H^2_{-2} = 0 over every field."
+    location: "lesson.md#sec-2,sec-3; notebook.ipynb#m8-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive cross-check of all 64/64 labeled graphs on n=4 for exact graded 2-step rigidity list + independent Paper 3 K_4 char-3 and C_5 verification"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exact rigid classification and benchmark census verified independently"
+    status: computationally verified
+
+  - id: M8-C03
+    statement: "For every 3-uniform hypergraph H on {0, ..., n-1}, n_H^(3) has dim = |V| + |E_3|, center V^iso (+) E_3, and satisfies the 2-step 3-Lie Fundamental Identity automatically."
+    location: "lesson.md#sec-2; notebook.ipynb#m8-ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Exhaustive check over all 2^4 = 16 3-uniform hypergraphs on n=4 vertices"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: all 16/16 3-uniform hypergraphs on n=4 verified"
+    status: computationally verified
+
+  - id: M8-EX1
+    statement: "Exercise 1 grader check_m8_ex1((2, 6, 12), (3,), (2,))."
+    location: "notebook.ipynb#m8-ex1; src/liezero/graders.py:check_m8_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (wrong SNF diagonal, swapped K_3/S_3 primes, empty torsion, bool trap)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M8-EX2
+    statement: "Exercise 2 grader check_m8_ex2(20, 0, ['K_2', 'P_3', 'K_3', '2K_2', 'C_4', 'K_4'])."
+    location: "notebook.ipynb#m8-ex2; src/liezero/graders.py:check_m8_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (generic K_4=10 instead of 20, nonzero C_5, adding non-rigid P_4, omitting C_4)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M8-EX3
+    statement: "Exercise 3 open-ended grader check_m8_ex3(user_h3) accepts any 4-vertex Hypergraph3 with >= 2 hyperedges and rejects < 2 hyperedges or wrong n."
+    location: "notebook.ipynb#m8-ex3; src/liezero/graders.py:check_m8_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite testing equivalent hypergraphs (3 faces, 4 faces) and hostile mutants (1 face, 0 faces, n=3, SimpleGraph)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: equivalent hypergraphs accepted; all hostile mutants killed"
+    status: computationally verified
+
+  - id: M8-MOT
+    statement: "Headline Motivation 'Why': Working only over Q erases divisibility by 2 and 3; integral lattices and SNF expose torsion primes on the diagonal, classify rigidity, and open the k = 3 hypergraph frontier."
+    location: "lesson.md#sec-1,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M8-CIT1
+    statement: "Reference anchor: Papers 1-3 (105 zero-sorry Lean 4.36.0 declarations verified in workspace) and Erdmann-Wildon / Humphreys exact section numbers pending primary PDF check."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required for Erdmann-Wildon / Humphreys (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: Erdmann-Wildon / Humphreys exact section numbers not yet inspected; Papers 1-3 verified directly in workspace"
+    status: drafted

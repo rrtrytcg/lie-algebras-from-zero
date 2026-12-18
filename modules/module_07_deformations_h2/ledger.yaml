@@ -1,0 +1,99 @@
+module: module_07_deformations_h2
+title: "Module 7: Nearby algebras and obstructions (H^2_CE)"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M7-C01
+    statement: "For every basis endomorphism f of ALG_P3, the coboundary d^1(f) satisfies d^2(d^1(f)) = 0 identically; whereas phi(A, B) = B fails linearized Jacobi on (A, B, C) with d^2 = -e_BC."
+    location: "lesson.md#sec-1; notebook.ipynb#m7-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive verification of d^2(d^1(E_{ij})) = 0 across all 25 elementary basis endomorphisms of P_3 + direct 3-term Jacobi residual on broken tweak"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: all 25/25 elementary coboundaries on P_3 satisfy d^2 = 0; broken tweak rejected on (A, B, C)"
+    status: computationally verified
+
+  - id: M7-C02
+    statement: "For every simple graph G, dim H^2_CE(n_G, n_G)_0 = m*mbar - n^2 + |<=_G| = dim H^2_CE(n_{G_bar}, n_{G_bar})_0 (complement duality); on n=4, P_4 gives 1 and C_4, 2K_2 both give 0."
+    location: "lesson.md#sec-2; notebook.ipynb#m7-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive check over all 64/64 labeled graphs on n=4 verifying exact orbit-tangent rank vs formula vs complement over F_10007 and F_2"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: 64/64 graphs on n=4 satisfy weight-0 formula and complement self-duality over F_10007 and F_2"
+    status: computationally verified
+
+  - id: M7-C03
+    statement: "In weight -2, K_3 jumps from 6 (F_10007) to 9 (F_3) and S_3 = K_{1,3} jumps from 12 (F_10007) to 18 (F_2); weight -1 matches m*(n*m - C(n,3) + i_3) + |<=^cup|."
+    location: "lesson.md#sec-2; notebook.ipynb#m7-ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Independent dense rank check over F_10007, F_2, F_3, F_5 on K_3, S_3, P_4, C_4, 2K_2, K_4"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exact weight-(-1) and weight-(-2) modular jumps verified independently"
+    status: computationally verified
+
+  - id: M7-EX1
+    statement: "Exercise 1 grader check_m7_ex1(True, False)."
+    location: "notebook.ipynb#m7-ex1; src/liezero/graders.py:check_m7_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (swapped booleans, both True, non-bool)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M7-EX2
+    statement: "Exercise 2 grader check_m7_ex2(1, 1, 0, 0)."
+    location: "notebook.ipynb#m7-ex2; src/liezero/graders.py:check_m7_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (breaking complement equality, nonzero C_4/2K_2, bool trap)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M7-EX3
+    statement: "Exercise 3 grader check_m7_ex3(6, 9, 12, 18)."
+    location: "notebook.ipynb#m7-ex3; src/liezero/graders.py:check_m7_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (missing char-3 jump on K_3, missing char-2 jump on S_3, swapped values)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M7-MOT
+    statement: "Headline Motivation 'Why': Raw bracket tweaks mix Jacobi-breaking rules with fake coordinate relabelings; H^2_CE = ker(d^2)/im(d^1) filters both out to count only genuinely new nearby algebras."
+    location: "lesson.md#sec-1,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M7-CIT1
+    statement: "Reference anchor: Erdmann-Wildon cohomology preliminaries (exact section numbers pending primary PDF check) and Papers 2-3 (GraphLeibniz [31] & GraphDeformations [39] verified in workspace)."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required for Erdmann-Wildon (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: Erdmann-Wildon exact section numbers not yet inspected; Papers 2-3 verified directly in workspace"
+    status: drafted

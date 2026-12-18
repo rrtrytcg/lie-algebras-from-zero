@@ -10,3 +10,7 @@ jupyterlite/lite_content/
 .jupyterlite.doit.db
 .DS_Store
 ._*
+.env
+video/output/
+video/.tmp_frames/
+web/audio/**/*.wav

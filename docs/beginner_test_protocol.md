@@ -88,6 +88,33 @@ Ask the tester to close the notebook and answer in their own words (no formulas 
   - *Verbatim learner response:* `...`
 - **Module 5 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
 
+### Module 6: Derivations (symmetries of the bracket)
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that arbitrary linear transformations / coordinate mixings smash the multiplication table of an algebra (breaking `[x, y]` into wrong outputs), so we need a test for which infinitesimal moves preserve the bracket.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that derivations capture the exact infinitesimal symmetries that respect the bracket table, and for a graph Lie algebra `n_G`, the vicinal preorder (`N(w) subseteq N[u]`) lets us read the vertex symmetries straight off the graph's neighborhoods.
+  - *Verbatim learner response:* `...`
+- **Module 6 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
+### Module 7: Nearby algebras and obstructions ($H^2_{\mathrm{CE}}$)
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that when you tweak a multiplication table, most valid-looking tweaks are just fake coordinate relabelings (costumes of the exact same algebra), while other tweaks break the Jacobi identity.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that `H^2_CE` (cocycles modulo coboundaries) filters out both Jacobi-breaking tweaks and fake coordinate relabelings to count only genuinely new nearby algebras — and exposes special primes (`p = 2, 3`) where extra nearby algebras suddenly appear.
+  - *Verbatim learner response:* `...`
+- **Module 7 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
+### Module 8: Rigidity, integral lattices, and the $k = 3$ frontier
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that working only over fractions (`Q`) erases whole-number divisibility factors (`2`, `3`), hiding why modular jumps happen at `p = 2` and `p = 3` — and that 2-dot graphs only capture pairwise brackets.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that exact integral lattices and Smith Normal Form (SNF) expose torsion primes directly on the diagonal without fractions, identify which algebras are rigid, and generalize naturally from 2-dot edges to 3-dot hyperedges at the open `k = 3` frontier.
+  - *Verbatim learner response:* `...`
+- **Module 8 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
 ---
 
 ## 4. Recording Results Back Into `certificate.yaml`

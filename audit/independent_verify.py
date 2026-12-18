@@ -58,8 +58,30 @@ from liezero import (  # noqa: E402
     is_nilpotent,
     is_solvable,
     lower_central_series,
+    ce_coboundary,
+    ce_d2_neg2_matrix,
+    check_cocycle,
+    check_derivation,
+    derivation_dim,
+    derivation_formula_dim,
+    graph_complement,
+    h2_weight0_dim,
+    h2_weight0_formula,
+    h2_weight_neg1_dim,
+    h2_weight_neg1_formula,
+    h2_weight_neg2_dim,
+    hypergraph3_summary,
+    is_graded_2step_rigid,
+    is_threshold_graph,
+    is_vicinal_antichain,
     make_graph,
+    make_hypergraph3,
     nilpotency_class,
+    smith_normal_form,
+    snf_invariants,
+    torsion_primes,
+    verified_research_table,
+    vicinal_relations,
     zero_mat,
 )
 
@@ -502,6 +524,218 @@ def check_m5_all_64_n4_graphs() -> dict[str, object]:
     }
 
 
+def _indep_dense_rank_mod(mat_rows: list[list[int]], p: int) -> int:
+    """Independent dense Gaussian elimination over F_p (zero reuse of liezero sparse solver)."""
+    rows = [[v % p for v in r] for r in mat_rows]
+    nrows = len(rows)
+    ncols = len(rows[0]) if nrows else 0
+    rank = 0
+    for col in range(ncols):
+        pivot = None
+        for r in range(rank, nrows):
+            if rows[r][col] != 0:
+                pivot = r
+                break
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        inv = 1 if p == 2 else pow(rows[rank][col], p - 2, p)
+        rows[rank] = [(v * inv) % p for v in rows[rank]]
+        for r in range(nrows):
+            if r != rank and rows[r][col] != 0:
+                fac = rows[r][col]
+                rows[r] = [(rows[r][c] - fac * rows[rank][c]) % p for c in range(ncols)]
+        rank += 1
+    return rank
+
+
+def _indep_exact_det_int(mat_rows: list[list[int]]) -> int:
+    """Independent exact fraction-free Bareiss integer determinant (zero floats)."""
+    n = len(mat_rows)
+    a = [list(r) for r in mat_rows]
+    sign = 1
+    prev_piv = 1
+    for k in range(n - 1):
+        if a[k][k] == 0:
+            swap = next((r for r in range(k + 1, n) if a[r][k] != 0), None)
+            if swap is None:
+                return 0
+            a[k], a[swap] = a[swap], a[k]
+            sign = -sign
+        piv = a[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                a[i][j] = (a[i][j] * piv - a[i][k] * a[k][j]) // prev_piv
+        prev_piv = piv
+    return sign * a[n - 1][n - 1]
+
+
+def check_m6_derivations_and_threshold() -> dict[str, object]:
+    """Independent matrix scaling check + exhaustive 64/64 n=4 derivation & threshold audit."""
+    k2_good_ok = (commutator(2 * K2_X, K2_Y) + commutator(K2_X, 3 * K2_Y)) == (5 * K2_Z)
+    k2_bad_ok = (commutator(2 * K2_X, K2_Y) + commutator(K2_X, 3 * K2_Y)) != (6 * K2_Z)
+    d_good = IntMat([[2, 0, 0], [0, 3, 0], [0, 0, 5]])
+    d_bad = IntMat([[2, 0, 0], [0, 3, 0], [0, 0, 6]])
+    api_der_ok = check_derivation(ALG_K2, d_good)[0] is True and check_derivation(ALG_K2, d_bad)[0] is False
+
+    all_pairs = [(u, v) for u in range(4) for v in range(u + 1, 4)]
+    failures: list[str] = []
+    for mask in range(1 << 6):
+        edges = [all_pairs[i] for i in range(6) if (mask >> i) & 1]
+        g = make_graph(4, edges)
+        adj = [set() for _ in range(4)]
+        for u, v in edges:
+            adj[u].add(v)
+            adj[v].add(u)
+        rels = {(w, u) for w in range(4) for u in range(4) if adj[w].issubset(adj[u] | {u})}
+        indep_total = all((u, v) in rels or (v, u) in rels for u in range(4) for v in range(4))
+        expected_der = len(rels) + 4 * len(edges)
+        if derivation_dim(g, 10007) != expected_der or derivation_dim(g, 2) != expected_der:
+            failures.append(f"mask {mask}: Der dim mismatch")
+        if derivation_formula_dim(g) != expected_der:
+            failures.append(f"mask {mask}: formula mismatch")
+        if is_threshold_graph(g) != indep_total:
+            failures.append(f"mask {mask}: threshold vs total preorder mismatch")
+
+    g_c5 = make_graph(5, [(i, (i + 1) % 5) for i in range(5)])
+    c5_ok = is_vicinal_antichain(g_c5) and len(vicinal_relations(g_c5)) == 5 and derivation_dim(g_c5, 10007) == 30
+    return {
+        "claim_id": "M6-C01,M6-C02,M6-C03",
+        "method": "Direct 3x3 K_2 scaling + exhaustive 64/64 n=4 derivation (F_10007 & F_2) & total-preorder threshold check + C_5 antichain",
+        "coverage": "exhaustive",
+        "k2_scaling_ok": k2_good_ok and k2_bad_ok and api_der_ok,
+        "graphs_checked": 64,
+        "c5_antichain_ok": c5_ok,
+        "failures": failures,
+        "passed": k2_good_ok and k2_bad_ok and api_der_ok and c5_ok and len(failures) == 0,
+    }
+
+
+def check_m7_cohomology_and_anomalies() -> dict[str, object]:
+    """Independent exhaustive d^2 o d^1 = 0 on P_3, 64/64 n=4 duality, and dense modular anomaly rank checks."""
+    cob_ok = True
+    for r in range(5):
+        for c in range(5):
+            e_mat = IntMat([[1 if (i == r and j == c) else 0 for j in range(5)] for i in range(5)])
+            if not check_cocycle(ALG_P3, ce_coboundary(ALG_P3, e_mat))[0]:
+                cob_ok = False
+    broken_phi = {(0, 1): (0, 1, 0, 0, 0), (1, 0): (0, -1, 0, 0, 0)}
+    broken_ok = check_cocycle(ALG_P3, broken_phi)[0] is False
+
+    all_pairs = [(u, v) for u in range(4) for v in range(u + 1, 4)]
+    failures: list[str] = []
+    for mask in range(1 << 6):
+        edges = [all_pairs[i] for i in range(6) if (mask >> i) & 1]
+        g = make_graph(4, edges)
+        gbar = graph_complement(g)
+        h0_q = h2_weight0_dim(g, 10007)
+        h0_2 = h2_weight0_dim(g, 2)
+        h0_f = h2_weight0_formula(g)
+        h0_bar = h2_weight0_dim(gbar, 10007)
+        if not (h0_q == h0_2 == h0_f == h0_bar):
+            failures.append(f"mask {mask}: weight-0 duality mismatch")
+        if h2_weight_neg1_dim(g, 10007) != h2_weight_neg1_formula(g):
+            failures.append(f"mask {mask}: weight-(-1) mismatch")
+
+    g_k3 = make_graph(3, [(0, 1), (0, 2), (1, 2)])
+    g_p4 = make_graph(4, [(0, 1), (1, 2), (2, 3)])
+    g_s3 = make_graph(4, [(0, 1), (0, 2), (0, 3)])
+    g_k4 = make_graph(4, [(i, j) for i in range(4) for j in range(i + 1, 4)])
+
+    def dense_h2_neg2(g_obj, p):
+        m = ce_d2_neg2_matrix(g_obj)
+        return m.shape[1] - _indep_dense_rank_mod(m.to_lists(), p)
+
+    jumps_ok = (
+        dense_h2_neg2(g_k3, 10007) == 6
+        and dense_h2_neg2(g_k3, 3) == 9
+        and dense_h2_neg2(g_k3, 2) == 6
+        and dense_h2_neg2(g_p4, 10007) == 5
+        and dense_h2_neg2(g_p4, 2) == 6
+        and dense_h2_neg2(g_s3, 10007) == 12
+        and dense_h2_neg2(g_s3, 2) == 18
+        and dense_h2_neg2(g_s3, 3) == 12
+        and h2_weight_neg2_dim(g_k4, 10007) == 10
+        and h2_weight_neg2_dim(g_k4, 3) == 20
+    )
+    return {
+        "claim_id": "M7-C01,M7-C02,M7-C03",
+        "method": "Exhaustive 25-basis coboundary check on P_3 + 64/64 n=4 complement duality & weight-(-1) + independent dense mod-p ranks",
+        "coverage": "exhaustive",
+        "coboundaries_25_ok": cob_ok and broken_ok,
+        "graphs_checked": 64,
+        "modular_jumps_ok": jumps_ok,
+        "failures": failures,
+        "passed": cob_ok and broken_ok and jumps_ok and len(failures) == 0,
+    }
+
+
+def check_m8_snf_rigidity_and_hypergraphs() -> dict[str, object]:
+    """Independent Bareiss unimodularity |det U|=|det V|=1, prime rank-drop theorem, rigidity, & 16/16 n=4 hypergraphs."""
+    bench = IntMat([[2, 4, 4], [-6, 6, 12], [10, -4, -16]])
+    g_k3 = make_graph(3, [(0, 1), (0, 2), (1, 2)])
+    g_s3 = make_graph(4, [(0, 1), (0, 2), (0, 3)])
+    g_p4 = make_graph(4, [(0, 1), (1, 2), (2, 3)])
+
+    snf_ok = True
+    for name, mat, expected_primes in (
+        ("bench", bench, (2, 3)),
+        ("K_3", ce_d2_neg2_matrix(g_k3), (3,)),
+        ("P_4", ce_d2_neg2_matrix(g_p4), (2,)),
+        ("S_3", ce_d2_neg2_matrix(g_s3), (2,)),
+    ):
+        D, U, V = smith_normal_form(mat)
+        if (U @ mat @ V) != D:
+            snf_ok = False
+        invs = snf_invariants(mat)
+        for i in range(len(invs) - 1):
+            if invs[i + 1] % invs[i] != 0:
+                snf_ok = False
+        if abs(_indep_exact_det_int(U.to_lists())) != 1 or abs(_indep_exact_det_int(V.to_lists())) != 1:
+            snf_ok = False
+        if torsion_primes(mat) != expected_primes:
+            snf_ok = False
+        for p in (2, 3, 5, 7, 10007):
+            pred_rank = sum(1 for d in invs if d % p != 0)
+            if _indep_dense_rank_mod(mat.to_lists(), p) != pred_rank:
+                snf_ok = False
+
+    table = verified_research_table()
+    rigid_set = {r["name"] for r in table if r["rigid_w0"]}
+    table_ok = (
+        len(table) == 9
+        and rigid_set == {"K_2", "P_3", "K_3", "2K_2", "C_4", "K_4"}
+        and is_graded_2step_rigid(make_graph(4, [(0, 1), (1, 2), (2, 3), (0, 3)])) is True
+        and is_graded_2step_rigid(g_p4) is False
+    )
+
+    all_triples = [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]
+    h3_checked = 0
+    h3_ok = True
+    for mask in range(1 << 4):
+        faces = [all_triples[i] for i in range(4) if (mask >> i) & 1]
+        h = make_hypergraph3(4, faces)
+        s = hypergraph3_summary(h)
+        h3_checked += 1
+        touched = {v for f in faces for v in f}
+        indep_center = {f"v_{u}" for u in range(4) if u not in touched} | {
+            f"e_{a}_{b}_{c}" for a, b, c in faces
+        }
+        if s["dim"] != 4 + len(faces) or set(s["center_basis"]) != indep_center:
+            h3_ok = False
+
+    return {
+        "claim_id": "M8-C01,M8-C02,M8-C03",
+        "method": "Independent Bareiss |det U|=|det V|=1, U M V = D, dense prime rank-drop theorem on bench/K_3/P_4/S_3 + all 16/16 n=4 3-uniform hypergraphs",
+        "coverage": "exhaustive",
+        "snf_unimodular_and_rank_drop_ok": snf_ok,
+        "benchmark_table_ok": table_ok,
+        "hypergraphs_checked": h3_checked,
+        "hypergraphs_ok": h3_ok,
+        "passed": snf_ok and table_ok and h3_ok and h3_checked == 16,
+    }
+
+
 def main() -> int:
     checks = [
         check_m0_c01_face_permutations(),
@@ -514,6 +748,9 @@ def main() -> int:
         check_m3_centers_and_ideals(),
         check_m4_series_and_two_step(),
         check_m5_all_64_n4_graphs(),
+        check_m6_derivations_and_threshold(),
+        check_m7_cohomology_and_anomalies(),
+        check_m8_snf_rigidity_and_hypergraphs(),
     ]
     overall = all(c["passed"] for c in checks)
     report = {

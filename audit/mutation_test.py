@@ -50,8 +50,18 @@ from liezero import (  # noqa: E402
     check_m5_ex1,
     check_m5_ex2,
     check_m5_ex3,
+    check_m6_ex1,
+    check_m6_ex2,
+    check_m6_ex3,
+    check_m7_ex1,
+    check_m7_ex2,
+    check_m7_ex3,
+    check_m8_ex1,
+    check_m8_ex2,
+    check_m8_ex3,
     identity_mat,
     make_graph,
+    make_hypergraph3,
     zero_mat,
 )
 
@@ -261,6 +271,97 @@ def run_suite() -> dict[str, object]:
     record(5, "check_m5_ex3", "M5-EX3-M4", "K_3 on 3 vertices (wrong n=3)", "killed", lambda: check_m5_ex3(make_graph(3, [(0, 1), (0, 2), (1, 2)])))
     record(5, "check_m5_ex3", "M5-EX3-M5", "Raw list instead of SimpleGraph", "killed", lambda: check_m5_ex3([(0, 1), (0, 2), (1, 2)]))
 
+    # --- Module 6 ---
+    record(6, "check_m6_ex1", "M6-EX1-BASE", "Valid baseline (True, False)", "baseline", lambda: check_m6_ex1(True, False))
+    record(6, "check_m6_ex1", "M6-EX1-M1", "Claimed broken scaling is valid", "killed", lambda: check_m6_ex1(True, True))
+    record(6, "check_m6_ex1", "M6-EX1-M2", "Swapped booleans", "killed", lambda: check_m6_ex1(False, True))
+    record(6, "check_m6_ex1", "M6-EX1-M3", "Non-boolean int input", "killed", lambda: check_m6_ex1(1, 0))
+
+    record(6, "check_m6_ex2", "M6-EX2-BASE", "Valid baseline (8, 20, 9, 18)", "baseline", lambda: check_m6_ex2(8, 20, 9, 18))
+    record(6, "check_m6_ex2", "M6-EX2-M1", "Forgot +n*m on P_4 (8, 8)", "killed", lambda: check_m6_ex2(8, 8, 9, 18))
+    record(6, "check_m6_ex2", "M6-EX2-M2", "Wrong K_3 vicinal count (3)", "killed", lambda: check_m6_ex2(8, 20, 3, 18))
+    record(6, "check_m6_ex2", "M6-EX2-M3", "Boolean masquerading as int", "killed", lambda: check_m6_ex2(True, 20, 9, 18))
+
+    record(6, "check_m6_ex3", "M6-EX3-BASE", "Valid baseline C_4", "baseline", lambda: check_m6_ex3(make_graph(4, [(0, 1), (1, 2), (2, 3), (0, 3)])))
+    record(
+        6,
+        "check_m6_ex3",
+        "M6-EX3-EQ1",
+        "Equivalent obstruction P_4",
+        "equivalent",
+        lambda: check_m6_ex3(make_graph(4, [(0, 1), (1, 2), (2, 3)])),
+        rationale="P_4 is one of the three forbidden 4-vertex non-threshold graphs.",
+    )
+    record(
+        6,
+        "check_m6_ex3",
+        "M6-EX3-EQ2",
+        "Equivalent obstruction 2K_2",
+        "equivalent",
+        lambda: check_m6_ex3(make_graph(4, [(0, 1), (2, 3)])),
+        rationale="2K_2 is one of the three forbidden 4-vertex non-threshold graphs.",
+    )
+    record(6, "check_m6_ex3", "M6-EX3-M1", "Threshold graph K_4", "killed", lambda: check_m6_ex3(make_graph(4, [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)])))
+    record(6, "check_m6_ex3", "M6-EX3-M2", "Threshold star S_3", "killed", lambda: check_m6_ex3(make_graph(4, [(0, 1), (0, 2), (0, 3)])))
+    record(6, "check_m6_ex3", "M6-EX3-M3", "Threshold K_3 + K_1", "killed", lambda: check_m6_ex3(make_graph(4, [(0, 1), (0, 2), (1, 2)])))
+    record(6, "check_m6_ex3", "M6-EX3-M4", "Wrong vertex count n=5 (C_5)", "killed", lambda: check_m6_ex3(make_graph(5, [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)])))
+    record(6, "check_m6_ex3", "M6-EX3-M5", "Non-SimpleGraph input", "killed", lambda: check_m6_ex3("C_4"))
+
+    # --- Module 7 ---
+    record(7, "check_m7_ex1", "M7-EX1-BASE", "Valid baseline (True, False)", "baseline", lambda: check_m7_ex1(True, False))
+    record(7, "check_m7_ex1", "M7-EX1-M1", "Claimed broken tweak is cocycle", "killed", lambda: check_m7_ex1(True, True))
+    record(7, "check_m7_ex1", "M7-EX1-M2", "Claimed coboundary fails d^2=0", "killed", lambda: check_m7_ex1(False, False))
+    record(7, "check_m7_ex1", "M7-EX1-M3", "Non-boolean input", "killed", lambda: check_m7_ex1(1, 0))
+
+    record(7, "check_m7_ex2", "M7-EX2-BASE", "Valid baseline (1, 1, 0, 0)", "baseline", lambda: check_m7_ex2(1, 1, 0, 0))
+    record(7, "check_m7_ex2", "M7-EX2-M1", "Broken complement duality (1, 2)", "killed", lambda: check_m7_ex2(1, 2, 0, 0))
+    record(7, "check_m7_ex2", "M7-EX2-M2", "Claimed C_4 not rigid (1)", "killed", lambda: check_m7_ex2(1, 1, 1, 0))
+    record(7, "check_m7_ex2", "M7-EX2-M3", "Claimed 2K_2 not rigid (1)", "killed", lambda: check_m7_ex2(1, 1, 0, 1))
+    record(7, "check_m7_ex2", "M7-EX2-M4", "Boolean True as int 1", "killed", lambda: check_m7_ex2(True, 1, 0, 0))
+
+    record(7, "check_m7_ex3", "M7-EX3-BASE", "Valid baseline (6, 9, 12, 18)", "baseline", lambda: check_m7_ex3(6, 9, 12, 18))
+    record(7, "check_m7_ex3", "M7-EX3-M1", "Missed K_3 char-3 jump (6, 6)", "killed", lambda: check_m7_ex3(6, 6, 12, 18))
+    record(7, "check_m7_ex3", "M7-EX3-M2", "Missed S_3 char-2 jump (12, 12)", "killed", lambda: check_m7_ex3(6, 9, 12, 12))
+    record(7, "check_m7_ex3", "M7-EX3-M3", "Swapped K_3 values (9, 6)", "killed", lambda: check_m7_ex3(9, 6, 12, 18))
+    record(7, "check_m7_ex3", "M7-EX3-M4", "Non-int input", "killed", lambda: check_m7_ex3("6", 9, 12, 18))
+
+    # --- Module 8 ---
+    record(8, "check_m8_ex1", "M8-EX1-BASE", "Valid baseline ((2,6,12), (3,), (2,))", "baseline", lambda: check_m8_ex1((2, 6, 12), (3,), (2,)))
+    record(8, "check_m8_ex1", "M8-EX1-M1", "Wrong benchmark diagonal (2, 6, 6)", "killed", lambda: check_m8_ex1((2, 6, 6), (3,), (2,)))
+    record(8, "check_m8_ex1", "M8-EX1-M2", "Swapped K_3 and S_3 primes", "killed", lambda: check_m8_ex1((2, 6, 12), (2,), (3,)))
+    record(8, "check_m8_ex1", "M8-EX1-M3", "Empty torsion primes on K_3", "killed", lambda: check_m8_ex1((2, 6, 12), (), (2,)))
+    record(8, "check_m8_ex1", "M8-EX1-M4", "Extra prime 5 on S_3", "killed", lambda: check_m8_ex1((2, 6, 12), (3,), (2, 5)))
+
+    record(8, "check_m8_ex2", "M8-EX2-BASE", "Valid baseline (20, 0, rigid_set)", "baseline", lambda: check_m8_ex2(20, 0, ["K_2", "P_3", "K_3", "2K_2", "C_4", "K_4"]))
+    record(8, "check_m8_ex2", "M8-EX2-M1", "Used generic K_4=10 instead of char-3 20", "killed", lambda: check_m8_ex2(10, 0, ["K_2", "P_3", "K_3", "2K_2", "C_4", "K_4"]))
+    record(8, "check_m8_ex2", "M8-EX2-M2", "Nonzero C_5 weight -2", "killed", lambda: check_m8_ex2(20, 5, ["K_2", "P_3", "K_3", "2K_2", "C_4", "K_4"]))
+    record(8, "check_m8_ex2", "M8-EX2-M3", "Included non-rigid P_4 in rigid list", "killed", lambda: check_m8_ex2(20, 0, ["K_2", "P_3", "K_3", "2K_2", "C_4", "K_4", "P_4"]))
+    record(8, "check_m8_ex2", "M8-EX2-M4", "Omitted C_4 from rigid list", "killed", lambda: check_m8_ex2(20, 0, ["K_2", "P_3", "K_3", "2K_2", "K_4"]))
+
+    record(8, "check_m8_ex3", "M8-EX3-BASE", "Valid baseline 2-face Hypergraph3", "baseline", lambda: check_m8_ex3(make_hypergraph3(4, [(0, 1, 2), (0, 1, 3)])))
+    record(
+        8,
+        "check_m8_ex3",
+        "M8-EX3-EQ1",
+        "Equivalent 3-face Hypergraph3",
+        "equivalent",
+        lambda: check_m8_ex3(make_hypergraph3(4, [(0, 1, 2), (0, 1, 3), (0, 2, 3)])),
+        rationale="Any 4-vertex 3-uniform hypergraph with >= 2 hyperedges satisfies the open-ended specification.",
+    )
+    record(
+        8,
+        "check_m8_ex3",
+        "M8-EX3-EQ2",
+        "Equivalent complete 4-face Hypergraph3",
+        "equivalent",
+        lambda: check_m8_ex3(make_hypergraph3(4, [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)])),
+        rationale="The complete 3-uniform hypergraph on 4 vertices has 4 >= 2 hyperedges.",
+    )
+    record(8, "check_m8_ex3", "M8-EX3-M1", "Only 1 hyperedge (< 2)", "killed", lambda: check_m8_ex3(make_hypergraph3(4, [(0, 1, 2)])))
+    record(8, "check_m8_ex3", "M8-EX3-M2", "Empty hypergraph (0 hyperedges)", "killed", lambda: check_m8_ex3(make_hypergraph3(4, [])))
+    record(8, "check_m8_ex3", "M8-EX3-M3", "Wrong n = 3", "killed", lambda: check_m8_ex3(make_hypergraph3(3, [(0, 1, 2)])))
+    record(8, "check_m8_ex3", "M8-EX3-M4", "SimpleGraph instead of Hypergraph3", "killed", lambda: check_m8_ex3(make_graph(4, [(0, 1), (1, 2)])))
+
     def summarize(mod_filter: int | None = None) -> dict[str, int]:
         subset = [c for c in cases if mod_filter is None or c["module_id"] == mod_filter]
         return {
@@ -291,6 +392,9 @@ def run_suite() -> dict[str, object]:
             "3": summarize(3),
             "4": summarize(4),
             "5": summarize(5),
+            "6": summarize(6),
+            "7": summarize(7),
+            "8": summarize(8),
         },
         "cases": cases,
         "passed": passed,

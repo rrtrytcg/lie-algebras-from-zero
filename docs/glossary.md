@@ -148,8 +148,68 @@ Every mathematical term introduced in *Lie Algebras from Zero* is listed below a
 
 ---
 
-## Upcoming Modules (Modules 6–8, reserved anchors)
+## Module 6: Derivations (symmetries of the bracket)
 
-- **Module 6:** <a id="derivation"></a>derivation, <a id="vicinal-preorder"></a>vicinal preorder
-- **Module 7:** <a id="cohomology"></a>cohomology
-- **Module 8:** <a id="smith-normal-form"></a>Smith Normal Form
+### <a id="derivation"></a>derivation
+- **Why it exists:** Captures infinitesimal symmetries of the multiplication table itself — relabelings that respect the bracket without breaking it.
+- **Definition:** A linear map $D : \mathfrak{g} \to \mathfrak{g}$ satisfying the product rule $D([x, y]) = [D(x), y] + [x, D(y)]$ for all $x, y \in \mathfrak{g}$.
+
+### <a id="vicinal-preorder"></a>vicinal preorder
+- **Why it exists:** Lets us read the degree-0 derivations of any graph Lie algebra straight off vertex neighborhoods without solving a single equation.
+- **Definition:** The relation $w \preceq_G u$ on vertices of $G$ defined by $N_G(w) \subseteq N_G[u]$ (every neighbor of $w$ is either $u$ itself or a neighbor of $u$).
+
+### <a id="threshold-graph"></a>threshold graph
+- **Why it exists:** Pinpoints the exact graphs whose degree-0 derivations form a large triangular-like (parabolic) symmetry algebra.
+- **Definition:** A simple graph containing no induced copy of $P_4$, $C_4$, or $2K_2$ — equivalently, a graph whose vicinal preorder is total (every pair of vertices is comparable).
+
+### <a id="antichain"></a>antichain
+- **Why it exists:** Identifies graphs whose vertex symmetry algebra $\operatorname{Der}_0(\mathfrak{n}_G)$ shrinks to the bare minimum (only diagonal scalings, with zero off-diagonal mixing).
+- **Definition:** A graph where no two distinct vertices satisfy $w \preceq_G u$ (so $|\preceq_G| = |V|$); for example, $C_5$ or the Petersen graph.
+
+---
+
+## Module 7: Nearby algebras and obstructions ($H^2_{\mathrm{CE}}$)
+
+### <a id="cohomology"></a>cohomology ($H^2_{\mathrm{CE}}$)
+- **Why it exists:** Acts as a filter that throws away fake coordinate relabelings and counts only genuinely new nearby Lie algebras.
+- **Definition:** Written $H^2_{\mathrm{CE}}(\mathfrak{g}, \mathfrak{g}) = \ker(d^2) / \operatorname{im}(d^1)$, the quotient of cocycles (valid first-order bracket tweaks) modulo coboundaries (trivial basis changes).
+
+### <a id="deformation"></a>deformation
+- **Why it exists:** Tests whether an algebra sits alone as an isolated island or lives inside a continuous family of neighboring bracket rules.
+- **Definition:** A family of valid Lie brackets $\mu_t(x, y) = [x, y] + t\varphi(x, y) + \dots$ obtained by perturbing the original bracket while preserving strict alternation and Jacobi.
+
+### <a id="cocycle"></a>cocycle
+- **Why it exists:** Screens out bracket tweaks that immediately break the Jacobi identity at first order.
+- **Definition:** An alternating bilinear tweak $\varphi \in \operatorname{Hom}(\Lambda^2 \mathfrak{g}, \mathfrak{g})$ satisfying the linearized Jacobi equation $d^2(\varphi) = 0$.
+
+### <a id="coboundary"></a>coboundary
+- **Why it exists:** Catches "fake" bracket tweaks that look different on paper only because someone renamed the basis vectors.
+- **Definition:** A cocycle of the form $\varphi = d^1(f)$, where $(d^1 f)(x, y) = [x, f(y)] + [f(x), y] - f([x, y])$, produced by an infinitesimal basis change $f$.
+
+### <a id="modular-anomaly"></a>modular anomaly
+- **Why it exists:** Reveals special small primes ($p = 2$ or $p = 3$) where extra hidden deformations suddenly unlock that do not exist over $\mathbb{Z}$ or $\mathbb{Q}$.
+- **Definition:** A jump $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G; \mathbb{F}_p) > \dim H^2_{\mathrm{CE}}(\mathfrak{n}_G; \mathbb{Q})$ caused when an integer obstruction becomes divisible by $p$ and vanishes mod $p$.
+
+---
+
+## Module 8: Rigidity, integral lattices, and the $k = 3$ frontier
+
+### <a id="smith-normal-form"></a>Smith Normal Form (SNF)
+- **Why it exists:** Diagonalizes an integer matrix without ever dividing by fractions, revealing hidden torsion primes that rational arithmetic erases.
+- **Definition:** The unique diagonal form $D = U M V$ of an integer matrix $M$ with unimodular integer matrices $U, V$ ($|\det U| = |\det V| = 1$) and positive diagonal entries $d_1 \mid d_2 \mid \cdots \mid d_r$.
+
+### <a id="integral-lattice"></a>integral lattice
+- **Why it exists:** Preserves exact whole-number divisibility information (like $2x = 0$ or $3x = 0$) that vanishes the moment you allow fractions.
+- **Definition:** A free $\mathbb{Z}$-module (grid of integer linear combinations) equipped with an exact-integer Lie bracket, such as $\mathfrak{n}_G$ over $\mathbb{Z}$.
+
+### <a id="rigidity"></a>rigidity
+- **Why it exists:** Names algebras that cannot be deformed into any genuinely new neighbor (every valid tweak is just a fake relabeling).
+- **Definition:** Vanishing of the deformation cohomology: $H^2_{\mathrm{CE}}(\mathfrak{g}, \mathfrak{g}) = 0$ (full rigidity) or $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = 0$ (graded 2-step rigidity).
+
+### <a id="torsion"></a>torsion
+- **Why it exists:** Pinpoints the exact primes $p$ where modular anomalies appear, directly from the integer diagonal entries of Smith Normal Form.
+- **Definition:** An element or invariant factor $d_i > 1$ in a $\mathbb{Z}$-module where a nonzero integer multiple collapses to zero; primes $p \mid d_i$ cause rank drops mod $p$.
+
+### <a id="hypergraph"></a>hypergraph
+- **Why it exists:** Extends graph Lie algebras from 2-dot edges to 3-dot triangular faces, opening the live $k = 3$ research frontier.
+- **Definition:** A generalization of a graph where each hyperedge connects $k$ vertices at once; in a $3$-uniform hypergraph, every hyperedge is a 3-element set $\{a, b, c\}$ defining a 3-bracket $[v_a, v_b, v_c] = +e_{a,b,c}$.

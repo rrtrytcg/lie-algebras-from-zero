@@ -1,0 +1,113 @@
+{
+  "episode_id": "ep00_why_symmetry",
+  "title": "Lie Algebras from Zero — Episode 0: Why Symmetry? (90° Book Flips to Brackets)",
+  "module_tab": "mod0",
+  "voice": "Sulafat",
+  "default_style": "calm, gentle, unhurried, reflective math narrator with a soft warm tone and relaxed pacing",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. The Question: Does Order Matter?",
+      "style": "calm, soft, unhurried opening, warm and reflective",
+      "narration": "Welcome to Lie Algebras from Zero. No linear algebra, no scary symbols, and zero decimals. Let's begin slowly, with a single quiet question: does order matter?",
+      "caption": "Lie Algebras from Zero — Does order matter?",
+      "actions": [
+        { "type": "tab", "value": "mod0" },
+        { "type": "scroll", "target": "#panel-mod0 .hero", "block": "start" }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b02_predict",
+      "chapter": "1. Predict First",
+      "style": "gentle, unhurried, inviting the viewer to pause and think",
+      "narration": "With ordinary numbers, three plus five equals five plus three. Swapping the order never changes the answer. Now picture a flat book resting on a table, with two ninety-degree turns: Turn X and Turn Y. Take a moment and guess: if you swap the order of those two turns, will the book end up in the exact same position, or somewhere different?",
+      "caption": "Pause and guess: will swapping two 90° book turns end in the same position?",
+      "actions": [
+        { "type": "scroll", "target": "#m0-pred-same", "block": "center" },
+        { "type": "spotlight", "target": "#m0-pred-same", "at_frac": 0.62 },
+        { "type": "spotlight", "target": "#m0-pred-diff", "at_frac": 0.82 }
+      ],
+      "post_pause": 1.6
+    },
+    {
+      "id": "b03_order1",
+      "chapter": "2. Live 3D Book Experiment",
+      "style": "calm, steady, clear demonstration",
+      "narration": "Let's test your guess live, using exact whole numbers. Keep your eye on the red arrow starting at one, zero, zero, pointing right. First, we run Turn X, then Turn Y. Watch where the red arrow lands: pointing straight down, at zero, zero, minus one.",
+      "caption": "Order 1 (Turn X, then Turn Y) → red arrow points straight down (0, 0, −1)",
+      "actions": [
+        { "type": "scroll", "target": "#m0-live-book", "block": "center" },
+        { "type": "click", "target": "#btn-reset-book", "at_frac": 0.02 },
+        { "type": "spotlight", "target": "#btn-preset-xy", "at_frac": 0.44 },
+        { "type": "click", "target": "#btn-preset-xy", "at_frac": 0.58 },
+        { "type": "spotlight", "target": "#m0-live-book", "at_frac": 0.78 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b04_order2",
+      "chapter": "2. Live 3D Book Experiment",
+      "style": "calm, gently intrigued reveal",
+      "narration": "Now let's reverse the exact same two turns: Turn Y first, then Turn X. Notice how the book lands in a completely different orientation, with the red arrow now pointing away from you at zero, one, zero.",
+      "caption": "Order 2 (Turn Y, then Turn X) → red arrow points away (0, 1, 0)!",
+      "actions": [
+        { "type": "spotlight", "target": "#btn-preset-yx", "at_frac": 0.24 },
+        { "type": "click", "target": "#btn-preset-yx", "at_frac": 0.42 },
+        { "type": "spotlight", "target": "#m0-live-book", "at_frac": 0.68 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b05_side_by_side",
+      "chapter": "3. What Broke?",
+      "style": "reflective, calm clarity",
+      "narration": "Putting both paths side by side makes the contrast unmistakable. Three-dimensional turns fail to commute. Simply listing which moves happened is no longer enough. We need a tool that captures the exact leftover difference between the two orders.",
+      "caption": "What broke: 3D rotations fail to commute — order changes the outcome.",
+      "actions": [
+        { "type": "scroll", "target": "#m0-side-by-side", "block": "center" },
+        { "type": "spotlight", "target": "#m0-side-by-side", "at_frac": 0.15 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b06_bracket_wheel",
+      "chapter": "4. The Bracket [A, B]",
+      "style": "calm, lucid, quietly fascinated",
+      "narration": "That tool is the bracket: A times B, minus B times A. Instead of giant ninety-degree flips, consider tiny rotational nudges L x, L y, and L z, built purely from minus one, zero, and one. Remarkably, the leftover between L x and L y is not messy junk: it is cleanly L z, a third rotational nudge.",
+      "caption": "[L_x, L_y] = L_x·L_y − L_y·L_x = +L_z (exact integers in {−1, 0, 1})",
+      "actions": [
+        { "type": "scroll", "target": "#m0-wheel-wrap", "block": "center" },
+        { "type": "spotlight", "target": "#m0-wheel-wrap", "at_frac": 0.62 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b07_swap_order",
+      "chapter": "4. The Bracket [A, B]",
+      "style": "calm, measured explanation",
+      "narration": "And what if we reverse the order to L y comma L x? Watch the wheel and the grid flip: the exact same leftover appears, only negated to minus L z. And bracketing any nudge with itself leaves exact zero.",
+      "caption": "Reversing order flips the sign: [L_y, L_x] = −L_z, and [L_x, L_x] = 0.",
+      "actions": [
+        { "type": "spotlight", "target": "#btn-swap-ab", "at_frac": 0.18 },
+        { "type": "click", "target": "#btn-swap-ab", "at_frac": 0.34 },
+        { "type": "spotlight", "target": "#m0-bracket-grids", "at_frac": 0.62 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b08_why_takeaway",
+      "chapter": "5. The Takeaway & What Comes Next",
+      "style": "warm, calm, unhurried closing",
+      "narration": "That is the entire heart of Module Zero. Without the bracket, order-sensitive moves clash unpredictably. Turn the bracket on, and the leftover difference becomes a clean algebraic object built from exact whole numbers. In Episode One, we turn our first two-dot graph into three-by-three matrices. Try flipping the book yourself at the interactive link below.",
+      "caption": "Takeaway: The bracket [A, B] turns order-failure into exact algebra. Next: Episode 1 (K_2).",
+      "actions": [
+        { "type": "scroll", "target": "#btn-toggle-why0", "block": "center" },
+        { "type": "spotlight", "target": "#btn-toggle-why0", "at_frac": 0.28 },
+        { "type": "click", "target": "#btn-toggle-why0", "at_frac": 0.42 },
+        { "type": "spotlight", "target": "#why0-answer", "at_frac": 0.56 }
+      ],
+      "post_pause": 1.2
+    }
+  ]
+}

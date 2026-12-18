@@ -66,6 +66,7 @@
         "check_strict_alternation",
         "check_jacobi",
         "is_lie_algebra",
+        "show_mod2_trap",
         "check_m2_ex1",
         "check_m2_ex2",
         "check_m2_ex3"
@@ -82,6 +83,7 @@
         "center_basis",
         "check_subalgebra_subset",
         "check_ideal_subset",
+        "show_ideal_leak",
         "check_m3_ex1",
         "check_m3_ex2",
         "check_m3_ex3"
@@ -101,6 +103,7 @@
         "is_solvable",
         "is_nilpotent",
         "nilpotency_class",
+        "show_series_rulers",
         "check_m4_ex1",
         "check_m4_ex2"
       ]
@@ -116,6 +119,7 @@
         "make_graph",
         "from_graph",
         "graph_center_basis",
+        "show_graph_algebra",
         "check_m5_ex1",
         "check_m5_ex2",
         "check_m5_ex3"
@@ -126,24 +130,65 @@
       "slug": "module_06_derivations",
       "title": "Module 6: Derivations (symmetries of the bracket)",
       "prerequisites": [5],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "vicinal_relations",
+        "vicinal_matrix",
+        "is_vicinal_antichain",
+        "is_threshold_graph",
+        "check_derivation",
+        "derivation_dim",
+        "derivation_formula_dim",
+        "show_vicinal_matrix",
+        "check_m6_ex1",
+        "check_m6_ex2",
+        "check_m6_ex3"
+      ]
     },
     {
       "id": 7,
       "slug": "module_07_deformations_h2",
       "title": "Module 7: Nearby algebras and obstructions (H^2_CE)",
       "prerequisites": [6],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "graph_complement",
+        "ce_coboundary",
+        "check_cocycle",
+        "h2_weight0_formula",
+        "h2_weight0_dim",
+        "h2_weight_neg1_formula",
+        "h2_weight_neg1_dim",
+        "h2_weight_neg2_dim",
+        "h2_graded_spectrum",
+        "show_h2_filter",
+        "check_m7_ex1",
+        "check_m7_ex2",
+        "check_m7_ex3"
+      ]
     },
     {
       "id": 8,
       "slug": "module_08_rigidity_lattices_k3",
       "title": "Module 8: Rigidity, integral lattices, and the k = 3 frontier",
       "prerequisites": [7],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "is_graded_2step_rigid",
+        "ce_d2_neg2_matrix",
+        "smith_normal_form",
+        "snf_invariants",
+        "torsion_primes",
+        "verified_research_table",
+        "Hypergraph3",
+        "make_hypergraph3",
+        "hypergraph3_summary",
+        "show_snf_torsion",
+        "show_hypergraph3",
+        "check_m8_ex1",
+        "check_m8_ex2",
+        "check_m8_ex3"
+      ]
     }
   ]
 }

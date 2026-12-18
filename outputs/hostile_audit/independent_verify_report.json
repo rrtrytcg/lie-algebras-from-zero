@@ -96,6 +96,36 @@
       "failures": [],
       "k3_2k2_ok": true,
       "passed": true
+    },
+    {
+      "claim_id": "M6-C01,M6-C02,M6-C03",
+      "method": "Direct 3x3 K_2 scaling + exhaustive 64/64 n=4 derivation (F_10007 & F_2) & total-preorder threshold check + C_5 antichain",
+      "coverage": "exhaustive",
+      "k2_scaling_ok": true,
+      "graphs_checked": 64,
+      "c5_antichain_ok": true,
+      "failures": [],
+      "passed": true
+    },
+    {
+      "claim_id": "M7-C01,M7-C02,M7-C03",
+      "method": "Exhaustive 25-basis coboundary check on P_3 + 64/64 n=4 complement duality & weight-(-1) + independent dense mod-p ranks",
+      "coverage": "exhaustive",
+      "coboundaries_25_ok": true,
+      "graphs_checked": 64,
+      "modular_jumps_ok": true,
+      "failures": [],
+      "passed": true
+    },
+    {
+      "claim_id": "M8-C01,M8-C02,M8-C03",
+      "method": "Independent Bareiss |det U|=|det V|=1, U M V = D, dense prime rank-drop theorem on bench/K_3/P_4/S_3 + all 16/16 n=4 3-uniform hypergraphs",
+      "coverage": "exhaustive",
+      "snf_unimodular_and_rank_drop_ok": true,
+      "benchmark_table_ok": true,
+      "hypergraphs_checked": 16,
+      "hypergraphs_ok": true,
+      "passed": true
     }
   ],
   "passed": true
