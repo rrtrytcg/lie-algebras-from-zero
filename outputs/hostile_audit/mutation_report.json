@@ -1,10 +1,10 @@
 {
   "protocol": "MESHUGAH-1.1 Art. IV.3",
   "overall": {
-    "baseline_pass": 7,
+    "baseline_pass": 13,
     "baseline_fail": 0,
-    "killed": 29,
-    "equivalent": 2,
+    "killed": 52,
+    "equivalent": 4,
     "insensitive": 0,
     "equivalent_unexpectedly_killed": 0
   },
@@ -21,6 +21,22 @@
       "baseline_pass": 4,
       "baseline_fail": 0,
       "killed": 17,
+      "equivalent": 2,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "2": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 11,
+      "equivalent": 0,
+      "insensitive": 0,
+      "equivalent_unexpectedly_killed": 0
+    },
+    "3": {
+      "baseline_pass": 3,
+      "baseline_fail": 0,
+      "killed": 12,
       "equivalent": 2,
       "insensitive": 0,
       "equivalent_unexpectedly_killed": 0
@@ -405,6 +421,316 @@
       "expected": "killed",
       "outcome": "killed",
       "grader_message": "Matrix has shape (2, 2); expected (3, 3).",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex1",
+      "mutant_id": "M2-EX1-BASE",
+      "description": "Valid baseline (True, False)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Over F_2, skew-symmetry is fooled (True), while strict alternation [x, x] = 0 catches the fake bracket (False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex1",
+      "mutant_id": "M2-EX1-M1",
+      "description": "Swapped booleans (False, True)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "The two booleans are reversed.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex1",
+      "mutant_id": "M2-EX1-M2",
+      "description": "Both True",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "strict_alt_ok should be False on ALG_F2_TRAP.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex1",
+      "mutant_id": "M2-EX1-M3",
+      "description": "Both False",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "skew_ok should be True on ALG_F2_TRAP.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex1",
+      "mutant_id": "M2-EX1-M4",
+      "description": "Non-boolean ints (1, 0)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both arguments must be booleans (True or False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex2",
+      "mutant_id": "M2-EX2-BASE",
+      "description": "Valid baseline (zero 3x3, zero 2x2)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Both K_2 and sl_2 satisfy the Jacobi identity with exact zero leftovers.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex2",
+      "mutant_id": "M2-EX2-M1",
+      "description": "Nonzero K_2 Jacobi sum",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "jac_k2 is not the 3x3 zero matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex2",
+      "mutant_id": "M2-EX2-M2",
+      "description": "Nonzero sl_2 Jacobi sum",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "jac_sl2 is not the 2x2 zero matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex2",
+      "mutant_id": "M2-EX2-M3",
+      "description": "Swapped shapes",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "jac_k2 must be a 3x3 IntMat.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex3",
+      "mutant_id": "M2-EX3-BASE",
+      "description": "Valid baseline (0, 0, H mod 2)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! Over F_2, [H, E] = 0 and [H, F] = 0 while [E, F] = H \u2014 so sl_2(F_2) collapses into a Heisenberg-like table!",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex3",
+      "mutant_id": "M2-EX3-M1",
+      "description": "Unreduced 2*E",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Over F_2, both [H, E] = 2E and [H, F] = -2F reduce to the 2x2 zero matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex3",
+      "mutant_id": "M2-EX3-M2",
+      "description": "Unreduced -2*F",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Over F_2, both [H, E] = 2E and [H, F] = -2F reduce to the 2x2 zero matrix.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex3",
+      "mutant_id": "M2-EX3-M3",
+      "description": "Unreduced SL2_H with -1 entry",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[E, F] mod 2 does not match H mod 2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 2,
+      "grader": "check_m2_ex3",
+      "mutant_id": "M2-EX3-M4",
+      "description": "Zero [E, F]",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "[E, F] mod 2 does not match H mod 2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex1",
+      "mutant_id": "M3-EX1-BASE",
+      "description": "Valid baseline",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! z(K_2) = {e_AB}, z(P_3) = {e_AB, e_BC}, and z(sl_2) = {} (trivial center {0}).",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex1",
+      "mutant_id": "M3-EX1-M1",
+      "description": "Added vertex A to K_2 center",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_k2 = ['A', 'e_AB'] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex1",
+      "mutant_id": "M3-EX1-M2",
+      "description": "Omitted e_BC from P_3 center",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_p3 = ['e_AB'] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex1",
+      "mutant_id": "M3-EX1-M3",
+      "description": "Claimed H is central in sl_2 over Z",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "center_sl2 = ['H'] is incorrect.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-BASE",
+      "description": "Valid baseline (A, e_AB)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! span(['A', 'e_AB']) is a valid proper nonzero ideal of P_3 (safe to collapse to 0 in a quotient).",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-EQ1",
+      "description": "Equivalent ideal ({e_AB, e_BC})",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! span(['e_AB', 'e_BC']) is a valid proper nonzero ideal of P_3 (safe to collapse to 0 in a quotient).",
+      "rationale": "The center span(e_AB, e_BC) is a valid proper nonzero ideal of P_3."
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-EQ2",
+      "description": "Equivalent ideal ({C, e_BC})",
+      "expected": "equivalent",
+      "outcome": "equivalent",
+      "grader_message": "Exact match! span(['C', 'e_BC']) is a valid proper nonzero ideal of P_3 (safe to collapse to 0 in a quotient).",
+      "rationale": "By symmetry of P_3 (swapping A and C), span(C, e_BC) is also a valid proper nonzero ideal."
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-M1",
+      "description": "Empty set (trivial)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "The empty set ({0}) is a trivial ideal; build a NONEMPTY proper ideal.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-M2",
+      "description": "Whole P_3 (improper)",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Selecting all 5 basis elements gives the whole algebra; build a PROPER ideal (fewer than 5 elements).",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-M3",
+      "description": "Leaking vertex {A}",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Not an ideal \u2014 bracket leaked outside your subset: [B, A] = -e_AB escapes outside ['A'].",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-M4",
+      "description": "Leaking middle vertex {B, e_AB}",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Not an ideal \u2014 bracket leaked outside your subset: [C, B] = -e_BC escapes outside ['B', 'e_AB'].",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex2",
+      "mutant_id": "M3-EX2-M5",
+      "description": "Unknown basis name",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Unknown basis name(s) for P_3: ['Z'].",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex3",
+      "mutant_id": "M3-EX3-BASE",
+      "description": "Valid baseline (True, False)",
+      "expected": "baseline",
+      "outcome": "baseline_pass",
+      "grader_message": "Exact match! span(H, E) is closed on its own (subalgebra = True), but [F, H] = 2F escapes outside it (ideal = False).",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex3",
+      "mutant_id": "M3-EX3-M1",
+      "description": "Claimed ideal = True",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "is_ideal is incorrect for span(H, E) in sl_2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex3",
+      "mutant_id": "M3-EX3-M2",
+      "description": "Claimed subalgebra = False",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "is_subalg is incorrect for span(H, E) in sl_2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex3",
+      "mutant_id": "M3-EX3-M3",
+      "description": "Swapped booleans",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "is_subalg is incorrect for span(H, E) in sl_2.",
+      "rationale": ""
+    },
+    {
+      "module_id": 3,
+      "grader": "check_m3_ex3",
+      "mutant_id": "M3-EX3-M4",
+      "description": "Non-boolean input",
+      "expected": "killed",
+      "outcome": "killed",
+      "grader_message": "Both arguments must be booleans (True or False).",
       "rationale": ""
     }
   ],

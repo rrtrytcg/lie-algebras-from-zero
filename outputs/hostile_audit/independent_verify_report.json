@@ -53,6 +53,31 @@
       "domain_size": 343,
       "commuting_count": 7,
       "passed": true
+    },
+    {
+      "claim_id": "M2-C01,M2-C02,M2-C03",
+      "method": "Exhaustive 4-pair F_2 trap + 4x27 raw-matrix Jacobi triples + mod-2 sl_2 check",
+      "coverage": "exhaustive",
+      "trap_ok": true,
+      "jacobi_ok": true,
+      "mod2_sl2_ok": true,
+      "passed": true
+    },
+    {
+      "claim_id": "M3-C01,M3-C02,M3-C03",
+      "method": "Exhaustive 32-subset P_3 incidence check + 8-subset sl_2 ideal scan + center audit",
+      "coverage": "exhaustive",
+      "p3_subset_agreement": "32/32",
+      "p3_ideal_count": 13,
+      "sl2_basis_ideals": [
+        [],
+        [
+          "H",
+          "E",
+          "F"
+        ]
+      ],
+      "passed": true
     }
   ],
   "passed": true

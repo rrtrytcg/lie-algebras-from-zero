@@ -39,6 +39,12 @@ from liezero import (  # noqa: E402
     check_m1_ex2,
     check_m1_ex3,
     check_m1_ex4,
+    check_m2_ex1,
+    check_m2_ex2,
+    check_m2_ex3,
+    check_m3_ex1,
+    check_m3_ex2,
+    check_m3_ex3,
     identity_mat,
     zero_mat,
 )
@@ -143,6 +149,61 @@ def run_suite() -> dict[str, object]:
     record(1, "check_m1_ex4", "M1-EX4-M6", "Lower-triangular entry (1 at (2,0))", "killed", lambda: check_m1_ex4(IntMat([[0, 0, 1], [0, 0, 0], [1, 0, 0]])))
     record(1, "check_m1_ex4", "M1-EX4-M7", "Wrong size 2x2 upper-triangular", "killed", lambda: check_m1_ex4(SL2_E))
 
+    # --- Module 2 ---
+    record(2, "check_m2_ex1", "M2-EX1-BASE", "Valid baseline (True, False)", "baseline", lambda: check_m2_ex1(True, False))
+    record(2, "check_m2_ex1", "M2-EX1-M1", "Swapped booleans (False, True)", "killed", lambda: check_m2_ex1(False, True))
+    record(2, "check_m2_ex1", "M2-EX1-M2", "Both True", "killed", lambda: check_m2_ex1(True, True))
+    record(2, "check_m2_ex1", "M2-EX1-M3", "Both False", "killed", lambda: check_m2_ex1(False, False))
+    record(2, "check_m2_ex1", "M2-EX1-M4", "Non-boolean ints (1, 0)", "killed", lambda: check_m2_ex1(1, 0))
+
+    record(2, "check_m2_ex2", "M2-EX2-BASE", "Valid baseline (zero 3x3, zero 2x2)", "baseline", lambda: check_m2_ex2(z3, z2))
+    record(2, "check_m2_ex2", "M2-EX2-M1", "Nonzero K_2 Jacobi sum", "killed", lambda: check_m2_ex2(K2_Z, z2))
+    record(2, "check_m2_ex2", "M2-EX2-M2", "Nonzero sl_2 Jacobi sum", "killed", lambda: check_m2_ex2(z3, SL2_H))
+    record(2, "check_m2_ex2", "M2-EX2-M3", "Swapped shapes", "killed", lambda: check_m2_ex2(z2, z3))
+
+    record(2, "check_m2_ex3", "M2-EX3-BASE", "Valid baseline (0, 0, H mod 2)", "baseline", lambda: check_m2_ex3(z2, z2, SL2_H.mod(2)))
+    record(2, "check_m2_ex3", "M2-EX3-M1", "Unreduced 2*E", "killed", lambda: check_m2_ex3(2 * SL2_E, z2, SL2_H.mod(2)))
+    record(2, "check_m2_ex3", "M2-EX3-M2", "Unreduced -2*F", "killed", lambda: check_m2_ex3(z2, (-2) * SL2_F, SL2_H.mod(2)))
+    record(2, "check_m2_ex3", "M2-EX3-M3", "Unreduced SL2_H with -1 entry", "killed", lambda: check_m2_ex3(z2, z2, SL2_H))
+    record(2, "check_m2_ex3", "M2-EX3-M4", "Zero [E, F]", "killed", lambda: check_m2_ex3(z2, z2, z2))
+
+    # --- Module 3 ---
+    record(3, "check_m3_ex1", "M3-EX1-BASE", "Valid baseline", "baseline", lambda: check_m3_ex1(("e_AB",), ("e_AB", "e_BC"), ()))
+    record(3, "check_m3_ex1", "M3-EX1-M1", "Added vertex A to K_2 center", "killed", lambda: check_m3_ex1(("A", "e_AB"), ("e_AB", "e_BC"), ()))
+    record(3, "check_m3_ex1", "M3-EX1-M2", "Omitted e_BC from P_3 center", "killed", lambda: check_m3_ex1(("e_AB",), ("e_AB",), ()))
+    record(3, "check_m3_ex1", "M3-EX1-M3", "Claimed H is central in sl_2 over Z", "killed", lambda: check_m3_ex1(("e_AB",), ("e_AB", "e_BC"), ("H",)))
+
+    record(3, "check_m3_ex2", "M3-EX2-BASE", "Valid baseline (A, e_AB)", "baseline", lambda: check_m3_ex2(["A", "e_AB"]))
+    record(
+        3,
+        "check_m3_ex2",
+        "M3-EX2-EQ1",
+        "Equivalent ideal ({e_AB, e_BC})",
+        "equivalent",
+        lambda: check_m3_ex2(["e_AB", "e_BC"]),
+        rationale="The center span(e_AB, e_BC) is a valid proper nonzero ideal of P_3.",
+    )
+    record(
+        3,
+        "check_m3_ex2",
+        "M3-EX2-EQ2",
+        "Equivalent ideal ({C, e_BC})",
+        "equivalent",
+        lambda: check_m3_ex2(["C", "e_BC"]),
+        rationale="By symmetry of P_3 (swapping A and C), span(C, e_BC) is also a valid proper nonzero ideal.",
+    )
+    record(3, "check_m3_ex2", "M3-EX2-M1", "Empty set (trivial)", "killed", lambda: check_m3_ex2([]))
+    record(3, "check_m3_ex2", "M3-EX2-M2", "Whole P_3 (improper)", "killed", lambda: check_m3_ex2(["A", "B", "C", "e_AB", "e_BC"]))
+    record(3, "check_m3_ex2", "M3-EX2-M3", "Leaking vertex {A}", "killed", lambda: check_m3_ex2(["A"]))
+    record(3, "check_m3_ex2", "M3-EX2-M4", "Leaking middle vertex {B, e_AB}", "killed", lambda: check_m3_ex2(["B", "e_AB"]))
+    record(3, "check_m3_ex2", "M3-EX2-M5", "Unknown basis name", "killed", lambda: check_m3_ex2(["Z"]))
+
+    record(3, "check_m3_ex3", "M3-EX3-BASE", "Valid baseline (True, False)", "baseline", lambda: check_m3_ex3(True, False))
+    record(3, "check_m3_ex3", "M3-EX3-M1", "Claimed ideal = True", "killed", lambda: check_m3_ex3(True, True))
+    record(3, "check_m3_ex3", "M3-EX3-M2", "Claimed subalgebra = False", "killed", lambda: check_m3_ex3(False, False))
+    record(3, "check_m3_ex3", "M3-EX3-M3", "Swapped booleans", "killed", lambda: check_m3_ex3(False, True))
+    record(3, "check_m3_ex3", "M3-EX3-M4", "Non-boolean input", "killed", lambda: check_m3_ex3("yes", "no"))
+
     def summarize(mod_filter: int | None = None) -> dict[str, int]:
         subset = [c for c in cases if mod_filter is None or c["module_id"] == mod_filter]
         return {
@@ -169,6 +230,8 @@ def run_suite() -> dict[str, object]:
         "by_module": {
             "0": summarize(0),
             "1": summarize(1),
+            "2": summarize(2),
+            "3": summarize(3),
         },
         "cases": cases,
         "passed": passed,

@@ -54,16 +54,38 @@
       "slug": "module_02_what_a_lie_algebra_is",
       "title": "Module 2: What a Lie algebra is",
       "prerequisites": [1],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "ALG_K2",
+        "ALG_K2_F2",
+        "ALG_SL2",
+        "ALG_SL2_F2",
+        "ALG_F2_TRAP",
+        "jacobi_sum_mat",
+        "check_skew_symmetry",
+        "check_strict_alternation",
+        "check_jacobi",
+        "is_lie_algebra",
+        "check_m2_ex1",
+        "check_m2_ex2",
+        "check_m2_ex3"
+      ]
     },
     {
       "id": 3,
       "slug": "module_03_subalgebras_ideals_center",
       "title": "Module 3: Subalgebras, ideals, quotients, and the center",
       "prerequisites": [2],
-      "status": "planned",
-      "code_symbols_introduced": []
+      "status": "prototype",
+      "code_symbols_introduced": [
+        "ALG_P3",
+        "center_basis",
+        "check_subalgebra_subset",
+        "check_ideal_subset",
+        "check_m3_ex1",
+        "check_m3_ex2",
+        "check_m3_ex3"
+      ]
     },
     {
       "id": 4,

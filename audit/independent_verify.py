@@ -25,6 +25,10 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from liezero import (  # noqa: E402
+    ALG_F2_TRAP,
+    ALG_K2,
+    ALG_P3,
+    ALG_SL2,
     IntMat,
     K2_X,
     K2_Y,
@@ -39,6 +43,11 @@ from liezero import (  # noqa: E402
     SL2_F,
     SL2_H,
     apply_move,
+    center_basis,
+    check_ideal_subset,
+    check_skew_symmetry,
+    check_strict_alternation,
+    check_subalgebra_subset,
     commutator,
     zero_mat,
 )
@@ -268,6 +277,128 @@ def check_m1_c04_exhaustive_centralizer() -> dict[str, object]:
     }
 
 
+def check_m2_f2_trap_and_jacobi() -> dict[str, object]:
+    """Independent brute-force verification of M2-C01, M2-C02, M2-C03 over Z and F_2."""
+    # M2-C01: Exhaustively check all 4 pairs in F_2 x F_2 for [a, b] = (a*b) mod 2
+    all_skew_f2 = all(((a * b + b * a) % 2) == 0 for a in (0, 1) for b in (0, 1))
+    fails_strict_f2 = any(((a * a) % 2) != 0 for a in (0, 1))
+    trap_ok = (
+        all_skew_f2
+        and fails_strict_f2
+        and check_skew_symmetry(ALG_F2_TRAP) is True
+        and check_strict_alternation(ALG_F2_TRAP) is False
+    )
+
+    # M2-C02 & M2-C03: Raw matrix commutator triple loop over all 27 triples (Z and mod 2)
+    def mul(a: list[list[int]], b: list[list[int]], mod: int | None) -> list[list[int]]:
+        n = len(a)
+        out = [[sum(a[r][k] * b[k][c] for k in range(n)) for c in range(n)] for r in range(n)]
+        return [[v % mod for v in row] for row in out] if mod else out
+
+    def sub(a: list[list[int]], b: list[list[int]], mod: int | None) -> list[list[int]]:
+        n = len(a)
+        out = [[a[r][c] - b[r][c] for c in range(n)] for r in range(n)]
+        return [[v % mod for v in row] for row in out] if mod else out
+
+    def add3(a, b, c, mod):
+        n = len(a)
+        out = [[a[r][k] + b[r][k] + c[r][k] for k in range(n)] for r in range(n)]
+        return [[v % mod for v in row] for row in out] if mod else out
+
+    def comm(a, b, mod):
+        return sub(mul(a, b, mod), mul(b, a, mod), mod)
+
+    k2_raw = [K2_X.to_lists(), K2_Y.to_lists(), K2_Z.to_lists()]
+    sl2_raw = [SL2_H.to_lists(), SL2_E.to_lists(), SL2_F.to_lists()]
+
+    jacobi_ok = True
+    for mats in (k2_raw, sl2_raw):
+        n = len(mats[0])
+        z = [[0] * n for _ in range(n)]
+        for mod in (None, 2):
+            for a in mats:
+                if comm(a, a, mod) != z:
+                    jacobi_ok = False
+                for b in mats:
+                    for c in mats:
+                        s = add3(comm(a, comm(b, c, mod), mod), comm(b, comm(c, a, mod), mod), comm(c, comm(a, b, mod), mod), mod)
+                        if s != z:
+                            jacobi_ok = False
+
+    he2 = comm(sl2_raw[0], sl2_raw[1], 2)
+    hf2 = comm(sl2_raw[0], sl2_raw[2], 2)
+    ef2 = comm(sl2_raw[1], sl2_raw[2], 2)
+    mod2_sl2_ok = (
+        he2 == [[0, 0], [0, 0]]
+        and hf2 == [[0, 0], [0, 0]]
+        and ef2 == [[1, 0], [0, 1]]
+        and ef2 == SL2_H.mod(2).to_lists()
+    )
+
+    return {
+        "claim_id": "M2-C01,M2-C02,M2-C03",
+        "method": "Exhaustive 4-pair F_2 trap + 4x27 raw-matrix Jacobi triples + mod-2 sl_2 check",
+        "coverage": "exhaustive",
+        "trap_ok": trap_ok,
+        "jacobi_ok": jacobi_ok,
+        "mod2_sl2_ok": mod2_sl2_ok,
+        "passed": trap_ok and jacobi_ok and mod2_sl2_ok,
+    }
+
+
+def check_m3_centers_and_ideals() -> dict[str, object]:
+    """Independent incidence-graph & exhaustive power-set verification of M3-C01..C03."""
+    # Independent incidence closure rule for P_3: A-B-C
+    p3_basis = ("A", "B", "C", "e_AB", "e_BC")
+    p3_incident = {"A": {"e_AB"}, "B": {"e_AB", "e_BC"}, "C": {"e_BC"}, "e_AB": set(), "e_BC": set()}
+
+    p3_matches = 0
+    p3_ideal_count = 0
+    for mask in range(1 << len(p3_basis)):
+        subset = [p3_basis[i] for i in range(len(p3_basis)) if (mask >> i) & 1]
+        s_set = set(subset)
+        indep_ideal = all(p3_incident[u].issubset(s_set) for u in s_set)
+        alg_ideal, _ = check_ideal_subset(ALG_P3, subset)
+        if indep_ideal == alg_ideal:
+            p3_matches += 1
+        if indep_ideal:
+            p3_ideal_count += 1
+
+    # Exhaustive check of all 2^3 = 8 basis subsets of sl_2 over Z
+    sl2_basis = ("H", "E", "F")
+    sl2_ideals = []
+    for mask in range(1 << 3):
+        subset = [sl2_basis[i] for i in range(3) if (mask >> i) & 1]
+        ok, _ = check_ideal_subset(ALG_SL2, subset)
+        if ok:
+            sl2_ideals.append(tuple(subset))
+
+    he_sub, _ = check_subalgebra_subset(ALG_SL2, ["H", "E"])
+    he_id, _ = check_ideal_subset(ALG_SL2, ["H", "E"])
+    centers_ok = (
+        center_basis(ALG_K2) == ("e_AB",)
+        and center_basis(ALG_P3) == ("e_AB", "e_BC")
+        and center_basis(ALG_SL2) == ()
+    )
+    passed = (
+        centers_ok
+        and p3_matches == 32
+        and p3_ideal_count == 13
+        and sl2_ideals == [(), ("H", "E", "F")]
+        and he_sub is True
+        and he_id is False
+    )
+    return {
+        "claim_id": "M3-C01,M3-C02,M3-C03",
+        "method": "Exhaustive 32-subset P_3 incidence check + 8-subset sl_2 ideal scan + center audit",
+        "coverage": "exhaustive",
+        "p3_subset_agreement": f"{p3_matches}/32",
+        "p3_ideal_count": p3_ideal_count,
+        "sl2_basis_ideals": [list(x) for x in sl2_ideals],
+        "passed": passed,
+    }
+
+
 def main() -> int:
     checks = [
         check_m0_c01_face_permutations(),
@@ -276,6 +407,8 @@ def main() -> int:
         check_m1_c01_c02_shift_operators(),
         check_m1_c03_sl2_differential_operators(),
         check_m1_c04_exhaustive_centralizer(),
+        check_m2_f2_trap_and_jacobi(),
+        check_m3_centers_and_ideals(),
     ]
     overall = all(c["passed"] for c in checks)
     report = {

@@ -52,6 +52,24 @@ Ask the tester to close the notebook and answer in their own words (no formulas 
   - *Verbatim learner response:* `...`
 - **Module 1 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
 
+### Module 2: What a Lie algebra is
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that arbitrary bracket tables can contradict themselves (and that `[x, y] = -[y, x]` fails to stop `[x, x] != 0` in mod-2 arithmetic).
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that bilinearity, strict alternation `[x, x] = 0`, and the Jacobi balance rule are the exact minimal consistency filter separating valid symmetry brackets from broken tables.
+  - *Verbatim learner response:* `...`
+- **Module 2 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
+### Module 3: Subalgebras, ideals, quotients, and the center
+- **(a) What broke or went missing without this tool?**
+  - *Pass criterion:* Recognizes that trying to collapse an ordinary subalgebra (like `{H, E}` in `sl_2`) to zero breaks the multiplication table when outside elements bracket into it and leak back out.
+  - *Verbatim learner response:* `...`
+- **(b) What job does this tool do when we turn it on?**
+  - *Pass criterion:* Explains that ideals absorb outside brackets so collapsing them produces a clean smaller quotient algebra, and the center isolates the invisible elements that commute with everything.
+  - *Verbatim learner response:* `...`
+- **Module 3 Verdict:** `[ ] PASS  [ ] FAIL (rebuild required)`
+
 ---
 
 ## 4. Recording Results Back Into `certificate.yaml`

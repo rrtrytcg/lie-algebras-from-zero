@@ -3,6 +3,11 @@
 
 import assert from "node:assert/strict";
 import {
+  ALG_F2_TRAP,
+  ALG_K2,
+  ALG_P3,
+  ALG_SL2,
+  ALG_SL2_F2,
   K2_X,
   K2_Y,
   K2_Z,
@@ -16,11 +21,18 @@ import {
   SL2_F,
   SL2_H,
   applyMove,
+  centerBasis,
+  checkIdealSubset,
   checkM1Challenge,
+  checkSkewSymmetry,
+  checkStrictAlternation,
+  checkSubalgebraSubset,
   commutator,
   identityMat,
   isZeroMat,
+  jacobiSumMat,
   matEq,
+  matMod,
   matMul,
   matScale,
 } from "../web/engine.js";
@@ -57,4 +69,24 @@ assert.equal(checkM1Challenge(identityMat(3)).passed, false);
 assert.equal(checkM1Challenge(K2_X).passed, false);
 assert.equal(checkM1Challenge(K2_Y).passed, false);
 
-console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (100% match with liezero)");
+// Module 2: F_2 trap, Jacobi, sl_2 mod 2
+assert.equal(checkSkewSymmetry(ALG_F2_TRAP), true);
+assert.equal(checkStrictAlternation(ALG_F2_TRAP), false);
+assert.equal(isZeroMat(jacobiSumMat(L_X, L_Y, L_Z)), true);
+assert.equal(isZeroMat(jacobiSumMat(K2_X, K2_Y, K2_Z)), true);
+assert.equal(isZeroMat(jacobiSumMat(SL2_H, SL2_E, SL2_F)), true);
+assert.equal(isZeroMat(matMod(commutator(SL2_H, SL2_E), 2)), true);
+assert.equal(isZeroMat(matMod(commutator(SL2_H, SL2_F), 2)), true);
+assert.equal(matEq(matMod(commutator(SL2_E, SL2_F), 2), matMod(SL2_H, 2)), true);
+assert.deepEqual(centerBasis(ALG_SL2_F2), ["H"]);
+
+// Module 3: centers, subalgebras, and ideals on K_2, P_3, sl_2
+assert.deepEqual(centerBasis(ALG_K2), ["e_AB"]);
+assert.deepEqual(centerBasis(ALG_P3), ["e_AB", "e_BC"]);
+assert.deepEqual(centerBasis(ALG_SL2), []);
+assert.equal(checkSubalgebraSubset(ALG_SL2, ["H", "E"]).ok, true);
+assert.equal(checkIdealSubset(ALG_SL2, ["H", "E"]).ok, false);
+assert.equal(checkIdealSubset(ALG_P3, ["A"]).ok, false);
+assert.equal(checkIdealSubset(ALG_P3, ["A", "e_AB"]).ok, true);
+
+console.log("WEB ENGINE PARITY + MUTATION CHECK PASSED (Modules 0-3 100% match with liezero)");

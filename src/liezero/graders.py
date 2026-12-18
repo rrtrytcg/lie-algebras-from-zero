@@ -4,6 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .algebras import (
+    ALG_F2_TRAP,
+    ALG_K2,
+    ALG_P3,
+    ALG_SL2,
+    check_ideal_subset,
+    check_subalgebra_subset,
+)
 from .exact_mat import IntMat, _require_int, commutator, zero_mat
 from .examples import K2_X, K2_Y, K2_Z, L_x, L_y, L_z, SL2_E, SL2_F, SL2_H
 
@@ -281,4 +289,219 @@ def check_m1_ex4(candidate: object) -> GradeResult:
     return GradeResult(
         True,
         f"Exact match! Your matrix ({candidate[0, 2]} * K2_Z) is strictly upper-triangular, nonzero, and commutes with both K2_X and K2_Y.",
+    )
+
+
+# ===========================================================================
+# Module 2 Graders (What a Lie algebra is)
+# ===========================================================================
+
+
+def check_m2_ex1(skew_ok: object, strict_alt_ok: object) -> GradeResult:
+    """Check Module 2 Exercise 1: ALG_F2_TRAP fools skew-symmetry (True) but fails strict alternation (False)."""
+    if not isinstance(skew_ok, bool) or not isinstance(strict_alt_ok, bool):
+        return GradeResult(
+            False,
+            "Both arguments must be booleans (True or False).",
+            "Call check_skew_symmetry(ALG_F2_TRAP) and check_strict_alternation(ALG_F2_TRAP).",
+        )
+    if skew_ok is False and strict_alt_ok is True:
+        return GradeResult(
+            False,
+            "The two booleans are reversed.",
+            "Over F_2, 1 == -1 (mod 2), so skew-symmetry is fooled (True) while strict alternation catches [x, x] = x != 0 (False).",
+        )
+    if skew_ok is not True:
+        return GradeResult(
+            False,
+            "skew_ok should be True on ALG_F2_TRAP.",
+            "Evaluate check_skew_symmetry(ALG_F2_TRAP): 1 + 1 = 0 (mod 2)!",
+        )
+    if strict_alt_ok is not False:
+        return GradeResult(
+            False,
+            "strict_alt_ok should be False on ALG_F2_TRAP.",
+            "Evaluate check_strict_alternation(ALG_F2_TRAP): [x, x] = x != 0.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Over F_2, skew-symmetry is fooled (True), while strict alternation [x, x] = 0 catches the fake bracket (False).",
+    )
+
+
+def check_m2_ex2(jac_k2: object, jac_sl2: object) -> GradeResult:
+    """Check Module 2 Exercise 2: Jacobi sum vanishes for (K2_X, K2_Y, K2_Z) and (SL2_H, SL2_E, SL2_F)."""
+    if not isinstance(jac_k2, IntMat) or jac_k2.shape != (3, 3):
+        return GradeResult(
+            False,
+            "jac_k2 must be a 3x3 IntMat.",
+            "Compute jacobi_sum_mat(K2_X, K2_Y, K2_Z).",
+        )
+    if not isinstance(jac_sl2, IntMat) or jac_sl2.shape != (2, 2):
+        return GradeResult(
+            False,
+            "jac_sl2 must be a 2x2 IntMat.",
+            "Compute jacobi_sum_mat(SL2_H, SL2_E, SL2_F).",
+        )
+    if jac_k2 != zero_mat(3, 3):
+        return GradeResult(
+            False,
+            "jac_k2 is not the 3x3 zero matrix.",
+            "Check all three cyclic terms in jacobi_sum_mat(K2_X, K2_Y, K2_Z).",
+        )
+    if jac_sl2 != zero_mat(2, 2):
+        return GradeResult(
+            False,
+            "jac_sl2 is not the 2x2 zero matrix.",
+            "Check all three cyclic terms in jacobi_sum_mat(SL2_H, SL2_E, SL2_F).",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Both K_2 and sl_2 satisfy the Jacobi identity with exact zero leftovers.",
+    )
+
+
+def check_m2_ex3(he_mod2: object, hf_mod2: object, ef_mod2: object) -> GradeResult:
+    """Check Module 2 Exercise 3: sl_2 brackets reduced modulo 2 (exact F_2 arithmetic)."""
+    for name, val in (("he_mod2", he_mod2), ("hf_mod2", hf_mod2), ("ef_mod2", ef_mod2)):
+        if not isinstance(val, IntMat) or val.shape != (2, 2):
+            return GradeResult(
+                False,
+                f"{name} must be a 2x2 IntMat.",
+                "Compute commutator(A, B).mod(2) for each pair in sl_2.",
+            )
+    z2 = zero_mat(2, 2)
+    h_mod2 = SL2_H.mod(2)
+    if he_mod2 != z2 or hf_mod2 != z2:
+        return GradeResult(
+            False,
+            "Over F_2, both [H, E] = 2E and [H, F] = -2F reduce to the 2x2 zero matrix.",
+            "Call .mod(2) on commutator(SL2_H, SL2_E) and commutator(SL2_H, SL2_F).",
+        )
+    if ef_mod2 != h_mod2:
+        return GradeResult(
+            False,
+            "[E, F] mod 2 does not match H mod 2.",
+            "Call commutator(SL2_E, SL2_F).mod(2); note -1 mod 2 == 1.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! Over F_2, [H, E] = 0 and [H, F] = 0 while [E, F] = H — so sl_2(F_2) collapses into a Heisenberg-like table!",
+    )
+
+
+# ===========================================================================
+# Module 3 Graders (Subalgebras, ideals, quotients, and the center)
+# ===========================================================================
+
+
+def _parse_basis_names(obj: object, label: str) -> set[str] | None:
+    if not isinstance(obj, (list, tuple, set, frozenset)):
+        return None
+    if not all(isinstance(x, str) for x in obj):
+        return None
+    return set(obj)
+
+
+def check_m3_ex1(center_k2: object, center_p3: object, center_sl2: object) -> GradeResult:
+    """Check Module 3 Exercise 1: centers of K_2, P_3, and sl_2."""
+    ck = _parse_basis_names(center_k2, "center_k2")
+    cp = _parse_basis_names(center_p3, "center_p3")
+    cs = _parse_basis_names(center_sl2, "center_sl2")
+    if ck is None or cp is None or cs is None:
+        return GradeResult(
+            False,
+            "Each center must be a tuple, list, or set of basis element names (strings).",
+            "Use center_basis(ALG_K2), center_basis(ALG_P3), and center_basis(ALG_SL2).",
+        )
+    if ck != {"e_AB"}:
+        return GradeResult(
+            False,
+            f"center_k2 = {sorted(ck)} is incorrect.",
+            "In K_2, only the edge element e_AB commutes with every element.",
+        )
+    if cp != {"e_AB", "e_BC"}:
+        return GradeResult(
+            False,
+            f"center_p3 = {sorted(cp)} is incorrect.",
+            "In the path A-B-C (P_3), every vertex has an incident edge; which basis elements commute with all 5?",
+        )
+    if cs != set():
+        return GradeResult(
+            False,
+            f"center_sl2 = {sorted(cs)} is incorrect.",
+            "Does ANY basis element of sl_2 (over Z) commute with all of H, E, F?",
+        )
+    return GradeResult(
+        True,
+        "Exact match! z(K_2) = {e_AB}, z(P_3) = {e_AB, e_BC}, and z(sl_2) = {} (trivial center {0}).",
+    )
+
+
+def check_m3_ex2(p3_ideal_subset: object) -> GradeResult:
+    """Check Module 3 Exercise 2: any proper, nonempty basis-spanned ideal of ALG_P3."""
+    chosen = _parse_basis_names(p3_ideal_subset, "p3_ideal_subset")
+    if chosen is None:
+        return GradeResult(
+            False,
+            "Provide a list, tuple, or set of basis names from ALG_P3.",
+            "Basis names of ALG_P3 are ('A', 'B', 'C', 'e_AB', 'e_BC').",
+        )
+    unknown = chosen - set(ALG_P3.basis)
+    if unknown:
+        return GradeResult(
+            False,
+            f"Unknown basis name(s) for P_3: {sorted(unknown)}.",
+            "Choose from ('A', 'B', 'C', 'e_AB', 'e_BC').",
+        )
+    if len(chosen) == 0:
+        return GradeResult(
+            False,
+            "The empty set ({0}) is a trivial ideal; build a NONEMPTY proper ideal.",
+            "Try including an edge element like 'e_AB' or 'e_BC'.",
+        )
+    if len(chosen) == ALG_P3.dim:
+        return GradeResult(
+            False,
+            "Selecting all 5 basis elements gives the whole algebra; build a PROPER ideal (fewer than 5 elements).",
+            "Can you keep only the edge elements, or a vertex together with its incident edge?",
+        )
+    ok, leak = check_ideal_subset(ALG_P3, sorted(chosen))
+    if not ok:
+        return GradeResult(
+            False,
+            f"Not an ideal — bracket leaked outside your subset: {leak}.",
+            "Whenever you include a vertex u, any edge touching u can be produced by [neighbor, u], so that edge must be inside your ideal too!",
+        )
+    return GradeResult(
+        True,
+        f"Exact match! span({sorted(chosen)}) is a valid proper nonzero ideal of P_3 (safe to collapse to 0 in a quotient).",
+    )
+
+
+def check_m3_ex3(is_subalg: object, is_ideal: object) -> GradeResult:
+    """Check Module 3 Exercise 3: span(H, E) in sl_2 is a subalgebra (True) but NOT an ideal (False)."""
+    if not isinstance(is_subalg, bool) or not isinstance(is_ideal, bool):
+        return GradeResult(
+            False,
+            "Both arguments must be booleans (True or False).",
+            "Call check_subalgebra_subset(ALG_SL2, ['H', 'E'])[0] and check_ideal_subset(ALG_SL2, ['H', 'E'])[0].",
+        )
+    ok_sub, _ = check_subalgebra_subset(ALG_SL2, ["H", "E"])
+    ok_id, leak = check_ideal_subset(ALG_SL2, ["H", "E"])
+    if is_subalg != ok_sub:
+        return GradeResult(
+            False,
+            "is_subalg is incorrect for span(H, E) in sl_2.",
+            "Check [H, E] = 2E: does it stay inside span(H, E)?",
+        )
+    if is_ideal != ok_id:
+        return GradeResult(
+            False,
+            "is_ideal is incorrect for span(H, E) in sl_2.",
+            f"Test bracketing with an outside element F: {leak}.",
+        )
+    return GradeResult(
+        True,
+        "Exact match! span(H, E) is closed on its own (subalgebra = True), but [F, H] = 2F escapes outside it (ideal = False).",
     )

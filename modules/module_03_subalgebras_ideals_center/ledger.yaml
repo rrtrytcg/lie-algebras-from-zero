@@ -1,0 +1,99 @@
+module: module_03_subalgebras_ideals_center
+title: "Module 3: Subalgebras, ideals, quotients, and the center"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M3-C01
+    statement: "The centers of K_2, P_3, and sl_2 (over Z) are z(K_2) = span(e_AB), z(P_3) = span(e_AB, e_BC), and z(sl_2) = {0}."
+    location: "lesson.md#sec-2; notebook.ipynb#m3-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Direct adjacency-matrix / matrix-commutator nullspace check on all basis elements (zero reuse of BasisAlgebra)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exact centers match {e_AB}, {e_AB, e_BC}, {}"
+    status: computationally verified
+
+  - id: M3-C02
+    statement: "In ALG_SL2 (over Z), span(H, E) is a subalgebra ([H, E] = 2E) but NOT an ideal ([F, H] = 2F escapes)."
+    location: "lesson.md#sec-1,sec-2; notebook.ipynb#m3-ex3"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Direct 2x2 integer matrix commutator check on all 9 pairs from {H, E, F} plus exhaustive scan of all 8 basis subsets of sl_2"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: span(H,E) closed internally; [F,H]=2F escapes; only {} and {H,E,F} are basis-spanned ideals of sl_2"
+    status: computationally verified
+
+  - id: M3-C03
+    statement: "In ALG_P3 (path A-B-C), a subset of basis elements spans an ideal iff every vertex in the subset brings along all incident edges (13 of 32 basis subsets are ideals, 11 proper nonempty)."
+    location: "lesson.md#sec-2; notebook.ipynb#m3-ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Exhaustive brute-force scan over all 2^5 = 32 basis subsets of P_3 using independent incidence-graph check"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: exactly 13/32 subsets are ideals (11 proper nonempty), matching the incident-edge closure rule 32/32"
+    status: computationally verified
+
+  - id: M3-EX1
+    statement: "Exercise 1 grader check_m3_ex1(('e_AB',), ('e_AB', 'e_BC'), ())."
+    location: "notebook.ipynb#m3-ex1; src/liezero/graders.py:check_m3_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (adding vertex to center, omitting edge, claiming H central in sl_2 over Z)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M3-EX2
+    statement: "Exercise 2 open-ended ideal grader check_m3_ex2(subset) accepts proper nonempty ideals and rejects empty, full, and leaking subsets."
+    location: "notebook.ipynb#m3-ex2; src/liezero/graders.py:check_m3_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite with equivalent ideals ({e_AB, e_BC}, {C, e_BC}) and hostile mutants ({}, full P_3, {A}, {B}, {A, B})"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: equivalent ideals accepted; all hostile mutants killed"
+    status: computationally verified
+
+  - id: M3-EX3
+    statement: "Exercise 3 grader check_m3_ex3(True, False)."
+    location: "notebook.ipynb#m3-ex3; src/liezero/graders.py:check_m3_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (True/True, False/False, False/True, non-bool)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M3-MOT
+    statement: "Headline Motivation 'Why': Collapsing an ordinary subalgebra like {H, E} breaks external brackets ([F, H] = 2F); ideals absorb all outside brackets so quotients work, and the center isolates completely invisible elements."
+    location: "lesson.md#sec-1,sec-2,sec-3"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M3-CIT1
+    statement: "Textbook anchor: Erdmann-Wildon Chapter 1 exact section/theorem numbers."
+    location: "lesson.md#sec-4"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: chapter title confirmed via TOC; exact section/theorem numbers not inspected"
+    status: drafted

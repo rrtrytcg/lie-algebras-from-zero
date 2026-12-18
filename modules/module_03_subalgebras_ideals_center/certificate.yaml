@@ -1,0 +1,20 @@
+protocol: MESHUGAH-1.1 + PED
+target: "module_03_subalgebras_ideals_center / v0.2.0-alpha.1"
+artifacts_available: ["text", "python", "notebook", "web"]
+browser_runtime: "Interactive JS engine (web/engine.js) + jupyterlite-core>=0.8.0,<0.9.0 + jupyterlite-pyodide-kernel 0.8.8"
+ci_audit_runtime: "macOS arm64 / Ubuntu CI, Python 3.12+/3.14, Node.js, zero random seeds (exhaustive)"
+headline_claims_verified: "2 / 3 (M3-C01, M3-C02 verified; M3-MOT pending human beginner test)"
+ledger_coverage: "6 verified / 8 total, including displayed identities and answer keys"
+verified_clean_breakdown: "6 exhaustive, 0 sampled, 0 prose-audited"
+auditor_judgment_calls: "6 items: 3 LaTeX<->Code convention mappings, 1 PED bibliographic-line exclusion, 2 equivalent mutants (M3-EX2-EQ1, M3-EX2-EQ2)"
+mutation_testing: "12 killed / 2 equivalent / 0 insensitive"
+could_not_verify_count: "1 item (M3-CIT1 primary-text section numbers)"
+terms_before_definition: 0
+code_symbols_before_intro: 0
+learner_tests: "0 learners tested yet (awaiting >=1 no-background tester under Section 9 two-part Motivation 'Why' rubric)"
+findings:
+  P0: 0
+  P1_headline_escalated: 0
+  P1_standard: 0
+  P2: 0
+verdict: "INCOMPLETE AUDIT (NO P0 FOUND)"

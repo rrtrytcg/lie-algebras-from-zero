@@ -26,6 +26,8 @@ An open-source, interactive, computation-first course on Lie algebras for comple
 |---|---|---|---|---|
 | **Module 0: Why symmetry?** | [`lesson.md`](modules/module_00_why_symmetry/lesson.md) | [`notebook.ipynb`](modules/module_00_why_symmetry/notebook.ipynb) | [`ledger.yaml`](modules/module_00_why_symmetry/ledger.yaml) | [`certificate.yaml`](modules/module_00_why_symmetry/certificate.yaml) |
 | **Module 1: Matrices as actions, commutators, and your first graph** | [`lesson.md`](modules/module_01_matrices_commutators_k2/lesson.md) | [`notebook.ipynb`](modules/module_01_matrices_commutators_k2/notebook.ipynb) | [`ledger.yaml`](modules/module_01_matrices_commutators_k2/ledger.yaml) | [`certificate.yaml`](modules/module_01_matrices_commutators_k2/certificate.yaml) |
+| **Module 2: What a Lie algebra is** | [`lesson.md`](modules/module_02_what_a_lie_algebra_is/lesson.md) | [`notebook.ipynb`](modules/module_02_what_a_lie_algebra_is/notebook.ipynb) | [`ledger.yaml`](modules/module_02_what_a_lie_algebra_is/ledger.yaml) | [`certificate.yaml`](modules/module_02_what_a_lie_algebra_is/certificate.yaml) |
+| **Module 3: Subalgebras, ideals, quotients, and the center** | [`lesson.md`](modules/module_03_subalgebras_ideals_center/lesson.md) | [`notebook.ipynb`](modules/module_03_subalgebras_ideals_center/notebook.ipynb) | [`ledger.yaml`](modules/module_03_subalgebras_ideals_center/ledger.yaml) | [`certificate.yaml`](modules/module_03_subalgebras_ideals_center/certificate.yaml) |
 
 ---
 

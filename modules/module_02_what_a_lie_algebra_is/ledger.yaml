@@ -1,0 +1,99 @@
+module: module_02_what_a_lie_algebra_is
+title: "Module 2: What a Lie algebra is"
+protocol: MESHUGAH-1.1 + PED
+rows:
+  - id: M2-C01
+    statement: "Over F_2, the 1-dimensional bracket [x, x] = x satisfies skew-symmetry [a, b] = -[b, a] yet fails strict alternation [a, a] = 0."
+    location: "lesson.md#sec-1,sec-2; notebook.ipynb#m2-ex1"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Exhaustive check over all pairs (a, b) in F_2 x F_2 (4 pairs) directly in mod-2 arithmetic"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: (a*b + b*a) % 2 == 0 for all 4 pairs, while (1*1) % 2 == 1 != 0"
+    status: computationally verified
+
+  - id: M2-C02
+    statement: "K_2 and sl_2 satisfy strict alternation and the Jacobi identity over both Z and F_2."
+    location: "lesson.md#sec-3; notebook.ipynb#m2-ex2"
+    tier: computational
+    headline: true
+    independent_check:
+      method: "Raw triple-nested loop over all 27 basis triples using direct matrix commutators (Z and mod 2)"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: all 27/27 triples vanish for K_2 and sl_2 over both Z and F_2"
+    status: computationally verified
+
+  - id: M2-C03
+    statement: "Over F_2, sl_2 satisfies [H, E] = 0, [H, F] = 0, and [E, F] = H (mod 2)."
+    location: "lesson.md#sec-3; notebook.ipynb#m2-ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Direct 2x2 mod-2 matrix multiplication without liezero"
+      coverage: exhaustive
+      script: "audit/independent_verify.py"
+      output: "PASS: [H,E]=0, [H,F]=0, [E,F]=I_2=H (mod 2)"
+    status: computationally verified
+
+  - id: M2-EX1
+    statement: "Exercise 1 grader check_m2_ex1(True, False)."
+    location: "notebook.ipynb#m2-ex1; src/liezero/graders.py:check_m2_ex1"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (swapped bools, both True, both False, non-bool)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M2-EX2
+    statement: "Exercise 2 grader check_m2_ex2(zero_mat(3,3), zero_mat(2,2))."
+    location: "notebook.ipynb#m2-ex2; src/liezero/graders.py:check_m2_ex2"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (nonzero 3x3, nonzero 2x2, wrong shape)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M2-EX3
+    statement: "Exercise 3 grader check_m2_ex3(zero_mat(2,2), zero_mat(2,2), SL2_H.mod(2))."
+    location: "notebook.ipynb#m2-ex3; src/liezero/graders.py:check_m2_ex3"
+    tier: computational
+    headline: false
+    independent_check:
+      method: "Mutation suite (unreduced 2*E, unreduced SL2_H with -1, zero EF)"
+      coverage: exhaustive
+      script: "audit/mutation_test.py"
+      output: "PASS: all injected mutants killed"
+    status: computationally verified
+
+  - id: M2-MOT
+    statement: "Headline Motivation 'Why': Arbitrary bracket tables contradict themselves and skew-symmetry fails over F_2; bilinearity, strict alternation [x, x]=0, and Jacobi form the minimal consistency filter."
+    location: "lesson.md#sec-1,sec-2,sec-4"
+    tier: prose
+    headline: true
+    independent_check:
+      method: "PED mechanical check + pending Section 9 human beginner rubric"
+      coverage: prose-audited
+      script: "audit/ped_checker.py"
+      output: "PED mechanical PASS; awaiting >=1 no-background human tester"
+    status: drafted
+
+  - id: M2-CIT1
+    statement: "Textbook anchor: Erdmann-Wildon Chapter 1 exact section/theorem numbers."
+    location: "lesson.md#sec-5"
+    tier: cited
+    headline: false
+    independent_check:
+      method: "Primary text inspection required (MESHUGAH-1.1 Art. V)"
+      coverage: prose-audited
+      script: "none"
+      output: "Could Not Verify: chapter title confirmed via TOC; exact section/theorem numbers not inspected"
+    status: drafted

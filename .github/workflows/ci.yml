@@ -72,6 +72,10 @@ jobs:
           test -f _output/files/modules/module_00_why_symmetry/liezero/__init__.py
           test -f _output/files/modules/module_01_matrices_commutators_k2/notebook.ipynb
           test -f _output/files/modules/module_01_matrices_commutators_k2/liezero/__init__.py
+          test -f _output/files/modules/module_02_what_a_lie_algebra_is/notebook.ipynb
+          test -f _output/files/modules/module_02_what_a_lie_algebra_is/liezero/__init__.py
+          test -f _output/files/modules/module_03_subalgebras_ideals_center/notebook.ipynb
+          test -f _output/files/modules/module_03_subalgebras_ideals_center/liezero/__init__.py
           test -f _output/files/liezero/__init__.py
           test -f _output/files/src/liezero/exact_mat.py
       - name: Configure GitHub Pages

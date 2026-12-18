@@ -14,8 +14,10 @@
           <span class="brand-badge">Zero-Prereq Interactive</span>
         </div>
         <nav class="nav-tabs" aria-label="Course modules">
-          <button class="tab-btn active" data-tab="mod0">Module 0: Why symmetry?</button>
+          <button class="tab-btn active" data-tab="mod0">Module 0: Symmetry</button>
           <button class="tab-btn" data-tab="mod1">Module 1: Actions &amp; K_2</button>
+          <button class="tab-btn" data-tab="mod2">Module 2: Lie Algebra</button>
+          <button class="tab-btn" data-tab="mod3">Module 3: Ideals &amp; Center</button>
           <button class="tab-btn" data-tab="glossary">Glossary</button>
         </nav>
         <a
@@ -265,13 +267,158 @@
           </ol>
           <div class="btn-row">
             <button class="btn" id="btn-toggle-why1">Show plain-English check</button>
-            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
-              Explore in Python Lab (JupyterLite) &#8599;
-            </a>
+            <button class="btn btn-teal" data-goto="mod2">Continue to Module 2 &rarr;</button>
           </div>
           <div id="why1-answer" class="why-box" style="display:none;">
             <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Checking one point at a time is piecemeal, and we wouldn't see the huge difference between algebras whose leftovers die out immediately (K_2) versus those that cycle forever (sl_2).</p>
             <p style="margin:0;"><strong>(b) Job of the commutator:</strong> Packaging actions as matrices lets <code>A&middot;B &minus; B&middot;A</code> test order-sensitivity on every state at once — and lets a simple graph picture (<code>A &mdash; B</code>) dictate which moves produce a nonzero leftover.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 2 ==================== -->
+      <section id="panel-mod2" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 2 &middot; Consistency rules &amp; the mod-2 trap</div>
+          <h1>What a Lie algebra is</h1>
+          <p class="lead">
+            <strong>Big question:</strong> Which rules must any bracket obey so we can build algebras directly without guessing matrices?<br />
+            <strong>One idea to land:</strong> Bilinearity, <strong>strict alternation</strong> (<code>[x, x] = 0</code>), and the <strong>Jacobi balance rule</strong> filter out broken tables — even in mod-2 arithmetic.
+          </p>
+        </div>
+
+        <!-- Step 1: Mod-2 Trap Toy -->
+        <div class="card card-accent-rose">
+          <h2>1. The Mod-2 Trap: Why &ldquo;[x, y] = &minus;[y, x]&rdquo; isn't strong enough</h2>
+          <p>
+            In clock arithmetic <strong>mod 2 (F_2)</strong>, only <code>0</code> and <code>1</code> exist, and <code>1 + 1 = 0</code> — which means <strong><code>+1</code> and <code>&minus;1</code> are the exact same number!</strong>
+          </p>
+          <p>
+            Test a fake bracket rule where an element has a nonzero bracket <em>with itself</em> (<code>[x, x] = x</code>). Switch between Whole Numbers and Mod 2 below and watch which rule gets fooled:
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-selected" id="m2-mode-z">Whole Numbers (Z)</button>
+            <button class="btn btn-x" id="m2-mode-f2">Clock Arithmetic Mod 2 (F_2)</button>
+            <button class="btn" id="m2-toggle-fake">Fake rule [x, x] = x: ON</button>
+          </div>
+          <div id="m2-trap-output"></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+
+          <h3>Bonus surprise: Watch sl_2 collapse in Mod 2!</h3>
+          <p class="small muted">In Module 1, <code>sl_2</code> cycled forever because <code>[H, E] = 2E</code> and <code>[H, F] = &minus;2F</code>. What happens to every factor of <code>2</code> when we switch to Mod 2?</p>
+          <div class="btn-row">
+            <button class="btn btn-teal" id="m2-sl2-z">View sl_2 over Z</button>
+            <button class="btn btn-primary" id="m2-sl2-f2">View sl_2 over F_2 (mod 2)</button>
+          </div>
+          <div id="m2-sl2-mod-out"></div>
+        </div>
+
+        <!-- Step 2: 3-Term Jacobi Balance & Sabotage Tester -->
+        <div class="card card-accent-teal">
+          <h2>2. The Jacobi Balance Rule (try breaking it!)</h2>
+          <p>
+            For any three moves <code>x, y, z</code>, a valid Lie algebra must balance all three nested cyclic brackets to exact zero:
+            <code>[x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0</code>.
+          </p>
+          <p class="small muted">Pick an algebra below — and try clicking <strong>Sabotage one sign!</strong> to watch the balance shatter immediately:</p>
+          <div class="btn-row">
+            <button class="btn btn-selected" data-jac-alg="so3">3D Nudges (L_x, L_y, L_z)</button>
+            <button class="btn" data-jac-alg="k2">K_2 (X, Y, Z)</button>
+            <button class="btn" data-jac-alg="sl2">sl_2 (H, E, F)</button>
+            <button class="btn btn-x" id="m2-sabotage-btn">Sabotage one sign: OFF</button>
+          </div>
+          <div id="m2-jacobi-out"></div>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-purple">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went missing without strict alternation and the Jacobi balance rule?</strong></li>
+            <li><strong>What job do the three Lie algebra rules do when we turn them on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why2">Show plain-English check</button>
+            <button class="btn btn-teal" data-goto="mod3">Continue to Module 3 &rarr;</button>
+          </div>
+          <div id="why2-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Arbitrary bracket tables can contradict themselves on three moves, and the naive rule <code>[x, y] = &minus;[y, x]</code> fails to stop <code>[x, x] = x</code> in mod-2 arithmetic.</p>
+            <p style="margin:0;"><strong>(b) Job of the axioms:</strong> Bilinearity, strict alternation (<code>[x, x] = 0</code>), and Jacobi act as the exact minimal consistency filter so you can build valid algebras directly from graphs or tables without needing matrices first.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 3 ==================== -->
+      <section id="panel-mod3" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 3 &middot; Collapsing cleanly &amp; invisible elements</div>
+          <h1>Subalgebras, ideals, quotients, and the center</h1>
+          <p class="lead">
+            <strong>Big question:</strong> Which pieces of an algebra can you safely collapse to zero without breaking the bracket, and which pieces does the bracket never see?<br />
+            <strong>One idea to land:</strong> An <strong>ideal</strong> absorbs brackets from the whole algebra; the <strong>center</strong> collects the elements that commute with everything.
+          </p>
+        </div>
+
+        <!-- Step 1: Collapse-to-Zero Ideal Leak Detector -->
+        <div class="card card-accent-teal">
+          <h2>1. Collapse-to-Zero Lab: Subalgebra vs. Ideal</h2>
+          <p>
+            Pick an algebra, then toggle which basis elements you want to <strong>collapse to 0</strong>. Watch whether external brackets stay trapped inside your selection (a valid <strong>ideal</strong>, safe to form a <strong>quotient</strong>) or <strong>leak back out</strong>!
+          </p>
+          <div class="btn-row">
+            <button class="btn" data-m3-alg="k2">K_2 (A &mdash; B)</button>
+            <button class="btn btn-selected" data-m3-alg="p3">P_3 (A &mdash; B &mdash; C)</button>
+            <button class="btn" data-m3-alg="sl2">sl_2 (H, E, F)</button>
+          </div>
+          <div class="small muted">Quick experiments:</div>
+          <div class="btn-row">
+            <button class="btn" id="m3-preset-p3-leak">P_3: Try {A} (leaks!)</button>
+            <button class="btn" id="m3-preset-p3-ideal">P_3: Try {A, e_AB} (ideal!)</button>
+            <button class="btn" id="m3-preset-sl2-trap">sl_2: Try {H, E} (subalgebra trap!)</button>
+          </div>
+          <div class="split-grid" style="margin-top:12px;">
+            <div>
+              <div class="small"><strong>Click elements to put in your subset:</strong></div>
+              <div class="btn-row" id="m3-subset-toggles"></div>
+              <div id="m3-ideal-verdict"></div>
+            </div>
+            <div class="book-stage" id="m3-graph-svg"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Center Row Scanner -->
+        <div class="card card-accent-purple">
+          <h2>2. Center Scanner: Which elements are invisible to the bracket?</h2>
+          <p>
+            An element lives in the <strong>center</strong> if its bracket with <em>every</em> element in the algebra is <code>0</code>. Click any element below to inspect its full multiplication row:
+          </p>
+          <div class="btn-row" id="m3-center-alg-pick">
+            <button class="btn" data-c-alg="k2">K_2</button>
+            <button class="btn btn-selected" data-c-alg="p3">P_3 (A &mdash; B &mdash; C)</button>
+            <button class="btn" data-c-alg="sl2">sl_2 (over Z)</button>
+          </div>
+          <div id="m3-center-table"></div>
+        </div>
+
+        <!-- Step 3: Motivation "Why" Check -->
+        <div class="card card-accent-rose">
+          <h2>3. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke when we tried collapsing a plain subalgebra like <code>{H, E}</code> in <code>sl_2</code> to zero?</strong></li>
+            <li><strong>What jobs do ideals and the center do when we turn them on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why3">Show plain-English check</button>
+            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
+              Open Python Lab (Modules 0–3 Notebooks) &#8599;
+            </a>
+          </div>
+          <div id="why3-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Even though <code>{H, E}</code> is closed on its own (a subalgebra), bracketing from outside gives <code>[F, H] = 2F</code>, which leaks out and blows up elements we did not want to erase.</p>
+            <p style="margin:0;"><strong>(b) Job of ideals &amp; center:</strong> Ideals absorb every external bracket so collapsing them yields a clean smaller quotient algebra; the center pinpoints the completely invisible elements that commute with every move.</p>
           </div>
         </div>
       </section>

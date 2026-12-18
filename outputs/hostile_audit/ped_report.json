@@ -25,6 +25,30 @@
       "motivation_structure_errors": [],
       "notebook_execution_errors": [],
       "passed": true
+    },
+    {
+      "module_id": 2,
+      "slug": "module_02_what_a_lie_algebra_is",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
+    },
+    {
+      "module_id": 3,
+      "slug": "module_03_subalgebras_ideals_center",
+      "terms_before_definition": [],
+      "terms_before_definition_count": 0,
+      "missing_glossary_links": [],
+      "code_symbols_before_intro": [],
+      "code_symbols_before_intro_count": 0,
+      "motivation_structure_errors": [],
+      "notebook_execution_errors": [],
+      "passed": true
     }
   ],
   "passed": true

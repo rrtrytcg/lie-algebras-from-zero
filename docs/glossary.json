@@ -111,40 +111,72 @@
       "term": "Lie algebra",
       "aliases": ["Lie algebras"],
       "introduced_in": 2,
-      "motivation_why": "Extracts the three minimal rules (bilinearity, alternation, Jacobi) that any consistent commutator system must obey.",
-      "definition": "A vector space (or module over Z) equipped with a bilinear bracket satisfying [x, x] = 0 and the Jacobi identity."
+      "motivation_why": "Extracts the three minimal rules (bilinearity, strict alternation, Jacobi) that any consistent commutator system must obey.",
+      "definition": "A collection of vectors (over Z or a field such as F_2) equipped with a bilinear bracket satisfying [x, x] = 0 and the Jacobi identity."
     },
     {
-      "id": "jacobi-identity",
-      "term": "Jacobi identity",
-      "aliases": ["Jacobi"],
+      "id": "bilinearity",
+      "term": "bilinearity",
+      "aliases": ["bilinear"],
       "introduced_in": 2,
-      "motivation_why": "Guarantees that bracket leftovers remain consistent when combining three moves.",
-      "definition": "The identity [x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0 for all elements x, y, z."
+      "motivation_why": "Lets you break any bracket of combined moves into brackets of the basic building blocks.",
+      "definition": "The bracket respects addition and integer scaling in both slots: [a*x + b*y, z] = a*[x, z] + b*[y, z] and similarly in the second slot."
     },
     {
       "id": "strict-alternation",
       "term": "strict alternation",
       "aliases": ["alternating"],
       "introduced_in": 2,
-      "motivation_why": "Forces every element to have zero bracket with itself even in characteristic 2 where x = -x.",
-      "definition": "The axiom [x, x] = 0 for all x."
+      "motivation_why": "Forces every element to have zero bracket with itself even in mod-2 arithmetic where +1 and -1 are identical.",
+      "definition": "The axiom [x, x] = 0 for every element x (which automatically implies [x, y] = -[y, x])."
+    },
+    {
+      "id": "jacobi-identity",
+      "term": "Jacobi identity",
+      "aliases": ["Jacobi"],
+      "introduced_in": 2,
+      "motivation_why": "Guarantees that bracket leftovers remain consistent when combining three moves, preventing contradictory multiplication tables.",
+      "definition": "The cyclic balance rule [x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0 for all elements x, y, z."
+    },
+    {
+      "id": "mod-2",
+      "term": "F_2",
+      "aliases": ["mod 2", "modulo 2"],
+      "introduced_in": 2,
+      "motivation_why": "Exposes hidden sign traps (because 1 + 1 = 0 means +1 = -1) and reveals where even factors like 2E suddenly vanish.",
+      "definition": "Exact clock arithmetic with only two numbers, 0 and 1, where 1 + 1 = 0 (every even integer becomes 0 and every odd integer becomes 1)."
+    },
+    {
+      "id": "subalgebra",
+      "term": "subalgebra",
+      "aliases": ["subalgebras"],
+      "introduced_in": 3,
+      "motivation_why": "Captures a self-contained smaller pocket of moves inside a larger algebra whose brackets never leave that pocket.",
+      "definition": "A linear subset S such that [x, y] stays inside S whenever both x and y are in S."
     },
     {
       "id": "ideal",
       "term": "ideal",
       "aliases": ["ideals"],
       "introduced_in": 3,
-      "motivation_why": "Identifies the exact sub-parts you can safely collapse to zero without breaking the bracket.",
-      "definition": "A subspace I such that [x, y] stays in I whenever x is anywhere in the algebra and y is in I."
+      "motivation_why": "Identifies the exact sub-parts you can safely collapse to zero without breaking the bracket table.",
+      "definition": "A linear subset I that absorbs brackets from the ENTIRE algebra: [x, y] stays in I whenever x is anywhere in the algebra and y is in I."
+    },
+    {
+      "id": "quotient",
+      "term": "quotient",
+      "aliases": ["quotients", "quotienting"],
+      "introduced_in": 3,
+      "motivation_why": "Simplifies a big algebra into a smaller shadow algebra by declaring every element of an ideal to be 0.",
+      "definition": "The new algebra g / I obtained by collapsing an ideal I to 0; well-defined precisely because I absorbs all external brackets."
     },
     {
       "id": "center",
       "term": "center",
       "aliases": ["central"],
       "introduced_in": 3,
-      "motivation_why": "Collects the invisible elements that commute with every move in the algebra.",
-      "definition": "The set of all elements z such that [z, x] = 0 for every element x in the algebra."
+      "motivation_why": "Collects the invisible elements that commute with every single move in the algebra.",
+      "definition": "Written z(g), the set of all elements z such that [z, x] = 0 for every element x in g. Always an ideal."
     },
     {
       "id": "nilpotent",

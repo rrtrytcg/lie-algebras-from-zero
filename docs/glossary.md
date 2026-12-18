@@ -64,10 +64,52 @@ Every mathematical term introduced in *Lie Algebras from Zero* is listed below a
 
 ---
 
-## Upcoming Modules (Modules 2–8, reserved anchors)
+## Module 2: What a Lie algebra is
 
-- **Module 2:** <a id="lie-algebra"></a>Lie algebra, <a id="jacobi-identity"></a>Jacobi identity, <a id="strict-alternation"></a>strict alternation
-- **Module 3:** <a id="ideal"></a>ideal, <a id="center"></a>center
+### <a id="lie-algebra"></a>Lie algebra
+- **Why it exists:** Extracts the three minimal rules (bilinearity, strict alternation, Jacobi) that any consistent commutator system must obey.
+- **Definition:** A collection of vectors (over $\mathbb{Z}$ or a field such as $\mathbb{F}_2$) equipped with a bilinear bracket satisfying $[x, x] = 0$ and the Jacobi identity.
+
+### <a id="bilinearity"></a>bilinearity
+- **Why it exists:** Lets you break any bracket of combined moves into brackets of the basic building blocks.
+- **Definition:** The bracket respects addition and integer scaling in both slots: $[a x + b y, z] = a [x, z] + b [y, z]$ and similarly in the second slot.
+
+### <a id="strict-alternation"></a>strict alternation
+- **Why it exists:** Forces every element to have zero bracket with itself even in mod-2 arithmetic where $+1$ and $-1$ are identical.
+- **Definition:** The axiom $[x, x] = 0$ for every element $x$ (which automatically implies $[x, y] = -[y, x]$).
+
+### <a id="jacobi-identity"></a>Jacobi identity
+- **Why it exists:** Guarantees that bracket leftovers remain consistent when combining three moves, preventing contradictory multiplication tables.
+- **Definition:** The cyclic balance rule $[x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0$ for all elements $x, y, z$.
+
+### <a id="mod-2"></a>$\mathbb{F}_2$ (`mod 2`)
+- **Why it exists:** Exposes hidden sign traps (because $1 + 1 = 0$ means $+1 = -1$) and reveals where even factors like $2E$ suddenly vanish.
+- **Definition:** Exact clock arithmetic with only two numbers, $0$ and $1$, where $1 + 1 = 0$.
+
+---
+
+## Module 3: Subalgebras, ideals, quotients, and the center
+
+### <a id="subalgebra"></a>subalgebra
+- **Why it exists:** Captures a self-contained smaller pocket of moves inside a larger algebra whose brackets never leave that pocket.
+- **Definition:** A linear subset $S$ such that $[x, y] \in S$ whenever both $x, y \in S$.
+
+### <a id="ideal"></a>ideal
+- **Why it exists:** Identifies the exact sub-parts you can safely collapse to zero without breaking the bracket table.
+- **Definition:** A linear subset $I$ that absorbs brackets from the entire algebra: $[x, y] \in I$ whenever $x$ is anywhere in the algebra and $y \in I$.
+
+### <a id="quotient"></a>quotient
+- **Why it exists:** Simplifies a big algebra into a smaller shadow algebra by declaring every element of an ideal to be $0$.
+- **Definition:** The new algebra $\mathfrak{g}/I$ obtained by collapsing an ideal $I$ to $0$; well-defined precisely because $I$ absorbs all external brackets.
+
+### <a id="center"></a>center
+- **Why it exists:** Collects the invisible elements that commute with every single move in the algebra.
+- **Definition:** Written $\mathfrak{z}(\mathfrak{g})$, the set of all elements $z$ such that $[z, x] = 0$ for every $x \in \mathfrak{g}$. Always an ideal.
+
+---
+
+## Upcoming Modules (Modules 4–8, reserved anchors)
+
 - **Module 4:** <a id="nilpotent"></a>nilpotent
 - **Module 5:** <a id="graph-lie-algebra"></a>graph Lie algebra
 - **Module 6:** <a id="derivation"></a>derivation, <a id="vicinal-preorder"></a>vicinal preorder
