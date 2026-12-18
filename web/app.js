@@ -134,9 +134,9 @@ function renderBookSVG(orientation, title, subtitle, width = 230, height = 216) 
         })
         .join(" ");
       let txt = "";
-      if (depth > 0.05) {
+      if (depth > 0.08) {
         const [lx, ly] = projectIso(centroid, cx, cy, scale);
-        txt = `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${labelColor}">${label}</text>`;
+        txt = `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${labelColor}" opacity="0.92">${label}</text>`;
       }
       return `<polygon points="${poly}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>${txt}`;
     })
@@ -269,10 +269,13 @@ function buildStrip(moves, title) {
     hist.push(lbl);
     panels.push(renderBookSVG(cur, `After ${lbl}`, hist.join(" → "), 195, 185));
   }
+  const joined = panels
+    .map((svg, idx) => (idx === 0 ? svg : `<span class="step-group"><span class="step-arrow">&rarr;</span>${svg}</span>`))
+    .join("");
   return `
     <div style="margin-bottom:10px;">
       <div class="small" style="font-weight:700;margin-bottom:4px;">${title}</div>
-      <div class="compare-strip">${panels.join('<span class="step-arrow">&rarr;</span>')}</div>
+      <div class="compare-strip">${joined}</div>
     </div>`;
 }
 
@@ -394,7 +397,7 @@ function slotCard(vec, title, highlightIdx = -1) {
       ${vec
         .map((v, idx) => {
           const cls = v === 0 ? "dead" : idx === highlightIdx ? "lit" : "";
-          return `<div class="slot-row ${cls}"><span>slot ${idx + 1}</span><span>${v}</span></div>`;
+          return `<div class="slot-row ${cls}"><span class="slot-label">Slot ${idx + 1}:</span><span class="slot-val">${v}</span></div>`;
         })
         .join("")}
     </div>`;
@@ -617,7 +620,7 @@ document.getElementById("m2-sl2-f2").addEventListener("click", () => renderSL2Mo
 renderSL2Mod(true);
 
 // Jacobi Balance & Sabotage Tester
-let jacAlg = "so3";
+let jacAlg = "sl2";
 let jacSabotage = false;
 
 function renderJacobi() {
@@ -630,8 +633,9 @@ function renderJacobi() {
 
   let triple, names;
   if (jacAlg === "so3") {
-    triple = [L_X, L_Y, L_Z];
-    names = ["L_x", "L_y", "L_z"];
+    // Use mixed triple (L_x, L_y, L_x + L_z) so students see NONZERO cancellation: +L_y + 0 + (-L_y) = 0!
+    triple = [L_X, L_Y, matAdd(L_X, L_Z)];
+    names = ["L_x", "L_y", "L_x+L_z"];
   } else if (jacAlg === "k2") {
     triple = [K2_X, K2_Y, K2_Z];
     names = ["X", "Y", "Z"];
@@ -642,91 +646,68 @@ function renderJacobi() {
   const [A, B, C] = triple;
   const [nA, nB, nC] = names;
 
-  // Normal matrix terms vs sabotaged sign flip on the first outer bracket
   let t1 = commutator(A, commutator(B, C));
   let t2 = commutator(B, commutator(C, A));
   let t3 = commutator(C, commutator(A, B));
   if (jacSabotage) {
-    // Flip a bracket sign in a way that actually breaks Jacobi on every non-trivial triple
     if (jacAlg === "so3") {
-      // Sabotage [L_x, [L_y, L_z]] = [L_x, L_x] = 0 -> use mixed triple (L_x, L_y, L_x + L_z)
-      const Cmix = matAdd(L_X, L_Z);
-      t1 = matScale(-1, commutator(L_X, commutator(L_Y, Cmix)));
-      t2 = commutator(L_Y, commutator(Cmix, L_X));
-      t3 = commutator(Cmix, commutator(L_X, L_Y));
+      t1 = matScale(-1, t1);
       const total = matAdd(matAdd(t1, t2), t3);
       document.getElementById("m2-jacobi-out").innerHTML = `
-        <div class="small muted">Testing triple <code>(L_x, L_y, L_x + L_z)</code> with first sign sabotaged:</div>
+        <div class="small muted">Sabotaged first sign on triple <code>(L_x, L_y, L_x + L_z)</code>:</div>
         <div class="eq-row">
           ${renderMatrixHTML(t1, "−[L_x, [L_y, L_x+L_z]]")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(t2, "[L_y, [L_x+L_z, L_x]]")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(t3, "[L_x+L_z, [L_x, L_y]]")}
-          <span class="eq-op">=</span>
-          ${renderMatrixHTML(total, "Sum (NONZERO ✗)")}
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(t2, "[L_y, [L_x+L_z, L_x]]")}</span>
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(t3, "[L_x+L_z, [L_x, L_y]]")}</span>
+          <span class="eq-group"><span class="eq-op">=</span>${renderMatrixHTML(total, "Sum = −2L_y (BROKEN ✗)")}</span>
         </div>
-        <div class="banner banner-fail small"><strong>JACOBI BROKEN!</strong> Flipping a single sign destroys the cyclic cancellation — the three leftovers no longer add to 0!</div>`;
+        <div class="banner banner-fail small"><strong>JACOBI BROKEN!</strong> Flipping a single sign destroys the cancellation — instead of canceling to 0, the leftovers pile up to <code>−2L_y ≠ 0</code>!</div>`;
       return;
     } else if (jacAlg === "k2") {
-      // Sabotage K_2 by changing [X, Z] from 0 to +X (so [Z, X] = -X) on triple (X, Y, Z):
-      // [X, [Y, Z]] = [X, 0] = 0
-      // [Y, [Z, X]] = [Y, -X] = +Z
-      // [Z, [X, Y]] = [Z, Z] = 0
-      // Sum = Z != 0!
       const z3 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
       document.getElementById("m2-jacobi-out").innerHTML = `
         <div class="small muted">Sabotaged K_2 by setting <code>[X, Z] = +X</code> (so <code>[Z, X] = −X</code>) on triple <code>(X, Y, Z)</code>:</div>
         <div class="eq-row">
           ${renderMatrixHTML(z3, "[X, [Y, Z]] = 0")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(K2_Z, "[Y, [Z, X]] = [Y, −X] = Z")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(z3, "[Z, [X, Y]] = [Z, Z] = 0")}
-          <span class="eq-op">=</span>
-          ${renderMatrixHTML(K2_Z, "Sum = Z (BROKEN ✗)")}
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(K2_Z, "[Y, [Z, X]] = Z")}</span>
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(z3, "[Z, [X, Y]] = 0")}</span>
+          <span class="eq-group"><span class="eq-op">=</span>${renderMatrixHTML(K2_Z, "Sum = Z (BROKEN ✗)")}</span>
         </div>
         <div class="banner banner-fail small"><strong>JACOBI BROKEN!</strong> Changing just <code>[X, Z]</code> from <code>0</code> to <code>X</code> makes the Jacobi sum equal <code>Z ≠ 0</code> — the table contradicts itself!</div>`;
       return;
     } else {
-      t1 = matScale(-1, t1);
-      // For sl_2, test (H, E, F) with sabotaged [E, F] -> -H:
-      const b1 = commutator(SL2_H, matScale(-1, SL2_H)); // 0
-      const b2 = commutator(SL2_E, commutator(SL2_F, SL2_H)); // [E, 2F] = 2H -> with sabotaged [E,F]=-H gives -2H
-      const b3 = commutator(SL2_F, commutator(SL2_H, SL2_E)); // [F, 2E] = -2H -> with sabotaged gives +2H
-      // Even cleaner: sabotage [H, E] = +2E -> -2E on triple (H, E, F)!
-      const s1 = commutator(SL2_H, commutator(SL2_E, SL2_F)); // [H, H] = 0
-      const s2 = commutator(SL2_E, commutator(SL2_F, SL2_H)); // [E, 2F] = 2H
-      const s3 = commutator(SL2_F, matScale(-2, SL2_E)); // [F, -2E] = +2H!
-      const total = matAdd(matAdd(s1, s2), s3); // 4H != 0!
+      const s1 = commutator(SL2_H, commutator(SL2_E, SL2_F));
+      const s2 = commutator(SL2_E, commutator(SL2_F, SL2_H));
+      const s3 = commutator(SL2_F, matScale(-2, SL2_E));
+      const total = matAdd(matAdd(s1, s2), s3);
       document.getElementById("m2-jacobi-out").innerHTML = `
         <div class="small muted">Sabotaged <code>[H, E]</code> from <code>+2E</code> to <code>−2E</code> on triple <code>(H, E, F)</code>:</div>
         <div class="eq-row">
           ${renderMatrixHTML(s1, "[H, [E, F]] = 0")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(s2, "[E, [F, H]] = 2H")}
-          <span class="eq-op">+</span>
-          ${renderMatrixHTML(s3, "[F, −2E] = +2H")}
-          <span class="eq-op">=</span>
-          ${renderMatrixHTML(total, "Sum = 4H (BROKEN ✗)")}
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(s2, "[E, [F, H]] = 2H")}</span>
+          <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(s3, "[F, −2E] = +2H")}</span>
+          <span class="eq-group"><span class="eq-op">=</span>${renderMatrixHTML(total, "Sum = 4H (BROKEN ✗)")}</span>
         </div>
-        <div class="banner banner-fail small"><strong>JACOBI BROKEN!</strong> Flipping just one sign in <code>[H, E]</code> makes the Jacobi sum explode to <code>4H ≠ 0</code>!</div>`;
+        <div class="banner banner-fail small"><strong>JACOBI BROKEN!</strong> Flipping just one sign in <code>[H, E]</code> turns <code>2H + (−2H) = 0</code> into <code>2H + 2H = 4H ≠ 0</code>!</div>`;
       return;
     }
   }
 
   const total = jacobiSumMat(A, B, C);
+  const note =
+    jacAlg === "sl2"
+      ? "<strong>Nonzero leftovers cancel cleanly!</strong> Notice <code>[E, [F, H]] = +2H</code> and <code>[F, [H, E]] = −2H</code> are both nonzero, yet add to exact <code>0</code>. Click <strong>Sabotage one sign</strong> to break that balance!"
+      : jacAlg === "so3"
+      ? "<strong>Nonzero leftovers cancel cleanly!</strong> Here <code>+L_y + 0 + (−L_y) = 0</code>. Click <strong>Sabotage one sign</strong> to watch the cancellation shatter!"
+      : "<strong>Exact zero!</strong> In K_2 every double bracket is already 0 (we'll see why in Module 4!). Click <strong>Sabotage one sign</strong> to see what breaks if you tamper with <code>[X, Z]</code>.";
   document.getElementById("m2-jacobi-out").innerHTML = `
     <div class="eq-row">
       ${renderMatrixHTML(t1, `[${nA}, [${nB}, ${nC}]]`)}
-      <span class="eq-op">+</span>
-      ${renderMatrixHTML(t2, `[${nB}, [${nC}, ${nA}]]`)}
-      <span class="eq-op">+</span>
-      ${renderMatrixHTML(t3, `[${nC}, [${nA}, ${nB}]]`)}
-      <span class="eq-op">=</span>
-      ${renderMatrixHTML(total, "Sum = 0 (BALANCED ✓)")}
+      <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(t2, `[${nB}, [${nC}, ${nA}]]`)}</span>
+      <span class="eq-group"><span class="eq-op">+</span>${renderMatrixHTML(t3, `[${nC}, [${nA}, ${nB}]]`)}</span>
+      <span class="eq-group"><span class="eq-op">=</span>${renderMatrixHTML(total, "Sum = 0 (BALANCED ✓)")}</span>
     </div>
-    <div class="banner banner-pass small"><strong>Exact zero!</strong> All three nested leftovers cancel cleanly. Now try clicking <strong>Sabotage one sign</strong> to see what breaks!</div>`;
+    <div class="banner banner-pass small">${note}</div>`;
 }
 
 document.querySelectorAll("[data-jac-alg]").forEach((btn) => {
@@ -869,20 +850,23 @@ document.getElementById("m3-preset-sl2-trap").addEventListener("click", () => {
 });
 renderM3IdealLab();
 
-// Center Row Scanner
+// Center Row Scanner (clickable rows!)
 let m3CenterKey = "p3";
+let m3SelectedRowIdx = 3; // Default on e_AB in P_3
 
 function renderCenterScanner() {
   document.querySelectorAll("[data-c-alg]").forEach((b) =>
     b.classList.toggle("btn-selected", b.dataset.cAlg === m3CenterKey)
   );
   const alg = M3_ALGS[m3CenterKey];
+  if (m3SelectedRowIdx >= alg.dim) m3SelectedRowIdx = 0;
   const centralSet = new Set(centerBasis(alg));
 
   const headerCells = alg.basis.map((b) => `<th style="padding:6px 10px;border-bottom:2px solid #cbd5e1;">${b}</th>`).join("");
   const rows = alg.basis
     .map((rowName, i) => {
       const isCen = centralSet.has(rowName);
+      const isSel = i === m3SelectedRowIdx;
       const cells = alg.basis
         .map((_, j) => {
           const txt = formatAlgVec(alg, algBracketBasis(alg, i, j));
@@ -894,7 +878,7 @@ function renderCenterScanner() {
       const badge = isCen
         ? `<span style="background:#ccfbf1;color:#115e59;padding:2px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;">IN CENTER ✓</span>`
         : `<span style="color:#94a3b8;font-size:0.76rem;">active</span>`;
-      return `<tr><td style="padding:6px 10px;font-weight:700;background:${isCen ? "#f0fdfa" : "#ffffff"};border:1px solid #e2e8f0;">${rowName}</td>${cells}<td style="padding:6px 10px;border:1px solid #e2e8f0;">${badge}</td></tr>`;
+      return `<tr class="center-row-clickable ${isSel ? "center-row-selected" : ""}" data-row-idx="${i}"><td style="padding:6px 10px;font-weight:700;background:${isCen ? "#f0fdfa" : "#ffffff"};border:1px solid #e2e8f0;">${rowName}</td>${cells}<td style="padding:6px 10px;border:1px solid #e2e8f0;">${badge}</td></tr>`;
     })
     .join("");
 
@@ -902,7 +886,8 @@ function renderCenterScanner() {
     ? `Center of ${alg.name}: <strong>{ ${[...centralSet].join(", ")} }</strong> (every entry in their row is 0!).`
     : `Center of ${alg.name}: <strong>{ 0 } (trivial)</strong> — no nonzero element commutes with everything!`;
 
-  document.getElementById("m3-center-table").innerHTML = `
+  const tableHost = document.getElementById("m3-center-table");
+  tableHost.innerHTML = `
     <div style="overflow-x:auto;margin-top:10px;">
       <table style="border-collapse:collapse;width:100%;font-size:0.9rem;">
         <thead><tr><th style="padding:6px 10px;border-bottom:2px solid #cbd5e1;text-align:left;">[row, col]</th>${headerCells}<th style="padding:6px 10px;border-bottom:2px solid #cbd5e1;text-align:left;">Status</th></tr></thead>
@@ -910,11 +895,33 @@ function renderCenterScanner() {
       </table>
     </div>
     <div class="banner ${centralSet.size ? "banner-pass" : "banner-warn"} small">${summary}</div>`;
+
+  tableHost.querySelectorAll("[data-row-idx]").forEach((tr) => {
+    tr.addEventListener("click", () => {
+      m3SelectedRowIdx = Number(tr.dataset.rowIdx);
+      renderCenterScanner();
+    });
+  });
+
+  // Live row-specific explanation
+  const selName = alg.basis[m3SelectedRowIdx];
+  const nonzeros = [];
+  for (let j = 0; j < alg.dim; j++) {
+    const txt = formatAlgVec(alg, algBracketBasis(alg, m3SelectedRowIdx, j));
+    if (txt !== "0") nonzeros.push(`[${selName}, ${alg.basis[j]}] = ${txt}`);
+  }
+  const explainEl = document.getElementById("m3-center-row-explain");
+  if (nonzeros.length === 0) {
+    explainEl.innerHTML = `<div class="banner banner-pass small"><strong>Inspecting row <code>${selName}</code>:</strong> Every bracket <code>[${selName}, ·]</code> is <code>0</code> — so <code>${selName}</code> is invisible to the bracket and belongs to the <strong>center</strong>!</div>`;
+  } else {
+    explainEl.innerHTML = `<div class="banner banner-info small"><strong>Inspecting row <code>${selName}</code>:</strong> Not in the center because <code>${nonzeros.join(", ")}</code> is nonzero.</div>`;
+  }
 }
 
 document.querySelectorAll("[data-c-alg]").forEach((btn) => {
   btn.addEventListener("click", () => {
     m3CenterKey = btn.dataset.cAlg;
+    m3SelectedRowIdx = 0;
     renderCenterScanner();
   });
 });
@@ -944,10 +951,11 @@ function renderLadderCard(title, ruleText, steps, reachesZero, accentColor) {
       const spanTxt = s.dim === 0 ? "{ 0 }" : `{ ${s.basis.join(", ")} }`;
       const bg = s.dim === 0 ? "#dcfce7" : "#ffffff";
       const bd = s.dim === 0 ? "#16a34a" : "#cbd5e1";
+      const dirWord = s.dim === 1 ? "1 direction" : `${s.dim} directions`;
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:${bg};border:1.5px solid ${bd};margin-bottom:6px;font-family:ui-monospace,monospace;font-size:0.86rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:${bg};border:1.5px solid ${bd};margin-bottom:6px;font-family:ui-monospace,monospace;font-size:0.85rem;">
           <span><strong>Step ${s.step}</strong>: ${spanTxt}</span>
-          <span style="font-weight:700;color:${s.dim === 0 ? "#15803d" : "#475569"};">dim ${s.dim}</span>
+          <span style="font-weight:700;color:${s.dim === 0 ? "#15803d" : "#475569"};">${dirWord}</span>
         </div>`;
     })
     .join("");
@@ -1044,18 +1052,24 @@ function renderM5Builder() {
     })
     .join("");
 
-  // Edges + labels
+  // Edges + labels: offset at t=0.34 along chord so crossing chords on n=6 never stack on top of each other,
+  // and wrap line + wide invisible hit-target + pill in one clickable <g> so clicking ANYWHERE on an edge erases it!
   const edgeSvg = info.edges
     .map(([u, v]) => {
       const [x1, y1] = pts[u];
       const [x2, y2] = pts[v];
-      const mx = (x1 + x2) / 2;
-      const my = (y1 + y2) / 2;
+      const t = 0.34;
+      const mx = x1 + t * (x2 - x1);
+      const my = y1 + t * (y2 - y1);
       return `
-        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
-              stroke="#0f766e" stroke-width="3.2" style="cursor:pointer;" data-edge-u="${u}" data-edge-v="${v}"/>
-        <rect x="${(mx - 18).toFixed(1)}" y="${(my - 9).toFixed(1)}" width="36" height="18" rx="5" fill="#ffffff" stroke="#99f6e4"/>
-        <text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#115e59" style="pointer-events:none;">e_${u}_${v}</text>`;
+        <g data-edge-u="${u}" data-edge-v="${v}" style="cursor:pointer;">
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+                stroke="transparent" stroke-width="14"/>
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+                stroke="#0f766e" stroke-width="3.2"/>
+          <rect x="${(mx - 19).toFixed(1)}" y="${(my - 9).toFixed(1)}" width="38" height="18" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+          <text x="${mx.toFixed(1)}" y="${(my + 3.5).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#115e59">e_${u}_${v}</text>
+        </g>`;
     })
     .join("");
 
@@ -1077,15 +1091,17 @@ function renderM5Builder() {
 
   const canvasEl = document.getElementById("m5-graph-canvas");
   canvasEl.innerHTML = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="330" height="280" viewBox="0 0 330 280"
-         style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;user-select:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="330" height="260" viewBox="0 0 330 260"
+         style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;user-select:none;max-width:100%;height:auto;">
       ${triSvg}
       ${edgeSvg}
       ${vertSvg}
-      <text x="165" y="268" text-anchor="middle" font-size="10.5" fill="#475569">
-        Blue = connected &middot; Amber = isolated (enters center!) &middot; Teal fill = triangle
-      </text>
-    </svg>`;
+    </svg>
+    <div class="small muted" style="text-align:center;max-width:330px;margin-top:4px;">
+      <span style="color:#1e40af;font-weight:700;">Blue</span> = connected &middot;
+      <span style="color:#b45309;font-weight:700;">Amber</span> = isolated (joins center!) &middot;
+      <span style="color:#0f766e;font-weight:700;">Teal fill</span> = triangle
+    </div>`;
 
   canvasEl.querySelectorAll("[data-vertex]").forEach((g) => {
     g.addEventListener("click", () => {
@@ -1104,19 +1120,19 @@ function renderM5Builder() {
     });
   });
 
-  canvasEl.querySelectorAll("[data-edge-u]").forEach((line) => {
-    line.addEventListener("click", () => {
+  canvasEl.querySelectorAll("[data-edge-u]").forEach((edgeGroup) => {
+    edgeGroup.addEventListener("click", () => {
       m5SelectedVertex = null;
-      toggleM5Edge(Number(line.dataset.edgeU), Number(line.dataset.edgeV));
+      toggleM5Edge(Number(edgeGroup.dataset.edgeU), Number(edgeGroup.dataset.edgeV));
     });
   });
 
   document.getElementById("m5-draw-hint").textContent =
     m5SelectedVertex === null
-      ? "Click any vertex to start adding or removing an edge (or click an edge to erase it)."
+      ? "Click any two vertices to add/remove an edge — or click directly on any edge (or its e_u_v pill) to erase it."
       : `Vertex ${m5SelectedVertex} selected — now click a second vertex to toggle the edge!`;
 
-  const compStr = info.components.map((c) => `{${c.join(", ")}}`).join("  ⊔  ");
+  const compStr = info.components.map((c) => `{${c.join(", ")}}`).join("  and  ");
   const triStr = info.triangles.length
     ? info.triangles.map((t) => `(${t.join(", ")})`).join(", ")
     : "None (triangle-free)";
@@ -1126,30 +1142,33 @@ function renderM5Builder() {
     <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;">
       <h3 style="margin:0 0 8px;">Instant Algebra Readout: <code>n_G</code></h3>
       <div class="small" style="display:grid;gap:6px;">
-        <div><strong>Dimension:</strong> <code>|V| + |E| = ${info.n} + ${info.edges.length} = ${info.dim}</code></div>
+        <div><strong>Total size (dots + lines):</strong> <code>${info.n} + ${info.edges.length} = ${info.dim}</code> directions</div>
         <div><strong>Nilpotency class:</strong> <code>${info.nilpotencyClass}</code> ${info.nilpotencyClass === 2 ? "(2-step nilpotent &rarr; Jacobi automatic ✓)" : "(abelian &rarr; all brackets 0 ✓)"}</div>
-        <div><strong>Isolated vertices:</strong> <code>${isoStr}</code></div>
-        <div><strong>Center z(n_G) (dim ${info.center.length}):</strong> <code>{ ${info.center.join(", ")} }</code></div>
-        <div><strong>Connected components (${info.components.length}):</strong> <code>${compStr}</code></div>
+        <div><strong>Isolated dots (no lines):</strong> <code>${isoStr}</code></div>
+        <div><strong>Center (invisible elements, ${info.center.length}):</strong> <code>{ ${info.center.join(", ")} }</code></div>
+        <div><strong>Separate pieces (${info.components.length}):</strong> <code>${compStr}</code></div>
         <div><strong>Triangles (${info.triangles.length}):</strong> <code>${triStr}</code></div>
       </div>
     </div>`;
 
   const bracketLines = info.edges.length
     ? info.edges.map(([u, v]) => `<code>[v_${u}, v_${v}] = +e_${u}_${v}</code>`).join(" &nbsp;&middot;&nbsp; ")
-    : `<span class="muted">All brackets are 0 (empty graph = abelian Lie algebra).</span>`;
+    : `<span class="muted">All brackets are 0 (no lines = completely commutative).</span>`;
 
   const pyEdges = `[${info.edges.map(([u, v]) => `(${u}, ${v})`).join(", ")}]`;
   document.getElementById("m5-brackets-box").innerHTML = `
     <div class="banner banner-info small">
-      <strong>Exact integer nonzero brackets (u &lt; v):</strong><br />
+      <strong>Exact integer nonzero brackets (smaller dot &lt; larger dot):</strong><br />
       <div style="margin-top:4px;">${bracketLines}</div>
     </div>
-    <div style="margin-top:8px;font-family:ui-monospace,monospace;font-size:0.82rem;background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;">
-      from liezero import make_graph, from_graph<br />
-      g = make_graph(${info.n}, ${pyEdges})<br />
-      alg = from_graph(${info.n}, g.edges)
-    </div>`;
+    <details class="code-disclosure">
+      <summary>Optional: Show Python code for this graph</summary>
+      <div style="margin-top:8px;font-family:ui-monospace,monospace;font-size:0.82rem;background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:8px;overflow-x:auto;">
+        from liezero import make_graph, from_graph<br />
+        g = make_graph(${info.n}, ${pyEdges})<br />
+        alg = from_graph(${info.n}, g.edges)
+      </div>
+    </details>`;
 }
 
 document.querySelectorAll("[data-m5-n]").forEach((btn) => {

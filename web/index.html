@@ -173,6 +173,20 @@
           </p>
         </div>
 
+        <!-- Step 0: 10-second Matrix Primer -->
+        <div class="card">
+          <h2>0. Quick 10-second primer: How a grid acts on a list of numbers</h2>
+          <p>
+            Think of a <strong>matrix</strong> as a simple instruction sheet with one row per output slot. Each row tells you which input slots to copy (and multiply) into that output slot:
+          </p>
+          <div class="banner banner-info small">
+            <strong>Example — look at <code>X</code> acting on <code>(a, b, c)</code>:</strong><br />
+            Row 1 is <code>[0, 1, 0]</code> &rarr; <em>&ldquo;ignore slot 1, copy <strong>1&times; slot 2</strong>, ignore slot 3&rdquo;</em> &rArr; new slot 1 is <strong><code>b</code></strong>.<br />
+            Rows 2 &amp; 3 are all zeros &rarr; new slots 2 &amp; 3 become <strong><code>0</code></strong>. So <code>X</code> turns <code>(a, b, c)</code> into <code>(b, 0, 0)</code>!<br />
+            <strong>Multiplying two grids <code>A&middot;B</code></strong> simply builds the single grid that does <strong>B first, then A</strong>.
+          </div>
+        </div>
+
         <!-- Step 1: Interactive 3-Slot Relay Race -->
         <div class="card card-accent-teal">
           <h2>1. Your first graph (K_2) as a 3-slot relay race</h2>
@@ -325,9 +339,9 @@
           </p>
           <p class="small muted">Pick an algebra below — and try clicking <strong>Sabotage one sign!</strong> to watch the balance shatter immediately:</p>
           <div class="btn-row">
-            <button class="btn btn-selected" data-jac-alg="so3">3D Nudges (L_x, L_y, L_z)</button>
+            <button class="btn btn-selected" data-jac-alg="sl2">sl_2 (H, E, F) — nonzero cancel!</button>
+            <button class="btn" data-jac-alg="so3">3D Nudges (L_x, L_y, L_x+L_z)</button>
             <button class="btn" data-jac-alg="k2">K_2 (X, Y, Z)</button>
-            <button class="btn" data-jac-alg="sl2">sl_2 (H, E, F)</button>
             <button class="btn btn-x" id="m2-sabotage-btn">Sabotage one sign: OFF</button>
           </div>
           <div id="m2-jacobi-out"></div>
@@ -369,6 +383,9 @@
           <p>
             Pick an algebra, then toggle which basis elements you want to <strong>collapse to 0</strong>. Watch whether external brackets stay trapped inside your selection (a valid <strong>ideal</strong>, safe to form a <strong>quotient</strong>) or <strong>leak back out</strong>!
           </p>
+          <p class="small muted">
+            <strong>New picture — <code>P_3 (A &mdash; B &mdash; C)</code>:</strong> Just like the single line in <code>K_2</code> gave one edge element <code>e_AB = [A, B]</code>, a 3-dot path with two lines gives two edge elements <code>e_AB = [A, B]</code> and <code>e_BC = [B, C]</code> (while disconnected dots <code>A</code> and <code>C</code> commute: <code>[A, C] = 0</code>).
+          </p>
           <div class="btn-row">
             <button class="btn" data-m3-alg="k2">K_2 (A &mdash; B)</button>
             <button class="btn btn-selected" data-m3-alg="p3">P_3 (A &mdash; B &mdash; C)</button>
@@ -394,7 +411,7 @@
         <div class="card card-accent-purple">
           <h2>2. Center Scanner: Which elements are invisible to the bracket?</h2>
           <p>
-            An element lives in the <strong>center</strong> if its bracket with <em>every</em> element in the algebra is <code>0</code>. Click any element below to inspect its full multiplication row:
+            An element lives in the <strong>center</strong> if its bracket with <em>every</em> element in the algebra is <code>0</code>. Pick an algebra below, then <strong>click any row in the table</strong> to inspect why that element is (or isn't) invisible:
           </p>
           <div class="btn-row" id="m3-center-alg-pick">
             <button class="btn" data-c-alg="k2">K_2</button>
@@ -402,6 +419,7 @@
             <button class="btn" data-c-alg="sl2">sl_2 (over Z)</button>
           </div>
           <div id="m3-center-table"></div>
+          <div id="m3-center-row-explain"></div>
         </div>
 
         <!-- Step 3: Motivation "Why" Check -->
@@ -438,14 +456,14 @@
         <div class="card card-accent-teal">
           <h2>1. The Dual Ruler Lab: Derived vs. Lower Central Series</h2>
           <p>
-            Pick an algebra below to compare both rulers side by side. Pay special attention to <strong><code>B_2 = span(H, E)</code></strong> (our subalgebra from Module 3): bracketing the leftover <em>with itself</em> hits 0 (<strong>solvable</strong>), while bracketing with the <em>whole algebra</em> stays stuck at <code>{E}</code> forever (<strong>not nilpotent</strong>)!
+            Pick an algebra below to compare both rulers side by side. Each rung shows how many independent directions (<code>dim</code>) are still left. Pay special attention to <strong><code>B_2</code> (combinations of <code>H</code> and <code>E</code> from Module 3)</strong>: bracketing the leftover <em>with itself</em> hits 0 (<strong>solvable</strong>), while bracketing with the <em>whole algebra</em> stays stuck at <code>{E}</code> forever (<strong>not nilpotent</strong>)!
           </p>
           <div class="btn-row" id="m4-alg-picker">
-            <button class="btn" data-m4-alg="e2">E_2 (Abelian)</button>
+            <button class="btn" data-m4-alg="e2">E_2 (all brackets 0)</button>
             <button class="btn" data-m4-alg="k2">K_2 (Heisenberg)</button>
             <button class="btn" data-m4-alg="p3">P_3 (Path A-B-C)</button>
-            <button class="btn btn-selected" data-m4-alg="b2">B_2 = span(H, E) (Split!)</button>
-            <button class="btn" data-m4-alg="sl2">sl_2 (Over Z)</button>
+            <button class="btn btn-selected" data-m4-alg="b2">B_2 (H &amp; E only — Split!)</button>
+            <button class="btn" data-m4-alg="sl2">sl_2 (H, E, F)</button>
           </div>
           <div id="m4-rulers-out"></div>
         </div>
