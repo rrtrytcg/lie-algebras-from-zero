@@ -6,9 +6,8 @@ An open-source, interactive, computation-first course on Lie algebras for comple
 
 ## Launch in Your Browser (Zero Installs)
 
-- **Start Here (JupyterLite):** https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=START_HERE.ipynb
-- **Module 0 (Why symmetry?):** https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=modules/module_00_why_symmetry/notebook.ipynb
-- **Module 1 (Matrices, commutators, and $K_2$):** https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=modules/module_01_matrices_commutators_k2/notebook.ipynb
+- **Interactive Course (Recommended for Beginners — No Coding / No IDE):** https://rrtrytcg.github.io/lie-algebras-from-zero/
+- **Optional Python Lab (JupyterLite + Pyodide):** https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=START_HERE.ipynb
 - **Day-0 Browser Smoke Test (`python-flint` WASM):** https://rrtrytcg.github.io/lie-algebras-from-zero/lab/index.html?path=smoke_test_pyodide_flint.ipynb
 
 ---

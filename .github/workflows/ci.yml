@@ -34,6 +34,8 @@ jobs:
         run: python audit/independent_verify.py
       - name: Run Article IV.3 Auto-Grader Mutation Suite
         run: python audit/mutation_test.py
+      - name: Verify Interactive Web Engine Parity (Node.js)
+        run: node audit/verify_web_engine.mjs
       - name: Run python-flint Exact SNF & Modular Rank Smoke Test
         run: |
           python -c "import sys; sys.path.insert(0, 'src'); from liezero import flint_smoke_test; r = flint_smoke_test(); print(r); assert r['snf_diagonal'] == [2, 6, 12] and (r['rank_F2'], r['rank_F3'], r['rank_F5']) == (0, 1, 3)"
@@ -56,8 +58,13 @@ jobs:
       - name: Build static JupyterLite bundle
         working-directory: jupyterlite
         run: jupyter lite build --config jupyter_lite_config.json
+      - name: Copy interactive student web app to site root
+        run: cp web/index.html web/styles.css web/app.js web/engine.js _output/
       - name: Verify expected notebooks and engine in built bundle
         run: |
+          test -f _output/index.html
+          test -f _output/app.js
+          test -f _output/engine.js
           test -f _output/lab/index.html
           test -f _output/files/START_HERE.ipynb
           test -f _output/files/smoke_test_pyodide_flint.ipynb

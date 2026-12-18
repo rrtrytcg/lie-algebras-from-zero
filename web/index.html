@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lie Algebras from Zero — Interactive Course</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          Lie Algebras from Zero
+          <span class="brand-badge">Zero-Prereq Interactive</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Course modules">
+          <button class="tab-btn active" data-tab="mod0">Module 0: Why symmetry?</button>
+          <button class="tab-btn" data-tab="mod1">Module 1: Actions &amp; K_2</button>
+          <button class="tab-btn" data-tab="glossary">Glossary</button>
+        </nav>
+        <a
+          class="lab-link"
+          href="./lab/index.html?path=START_HERE.ipynb"
+          target="_blank"
+          rel="noopener"
+          title="Optional Python + python-flint JupyterLite notebooks"
+        >
+          Python Lab &#8599;
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ==================== MODULE 0 ==================== -->
+      <section id="panel-mod0" class="panel active">
+        <div class="hero">
+          <div class="eyebrow">Module 0 &middot; No prerequisites</div>
+          <h1>Why symmetry?</h1>
+          <p class="lead">
+            <strong>Big question:</strong> What is left over when you do two 3D rotations in opposite orders?<br />
+            <strong>One idea to land:</strong> Order matters — and the <em>bracket</em> is the exact tool that captures the leftover difference.
+          </p>
+        </div>
+
+        <!-- Step 1: Predict First -->
+        <div class="card card-accent-rose">
+          <h2>1. Predict first: Does order matter when you flip a book?</h2>
+          <p>
+            With ordinary numbers, <strong>3 + 5 = 5 + 3</strong> and <strong>3 &times; 5 = 5 &times; 3</strong>. Swapping the order never changes the answer.
+          </p>
+          <p>
+            Now imagine a flat book on a table (teal front cover facing <strong>up</strong>, amber spine on the <strong>left</strong>). We have two 90&deg; turns:
+            <strong>Turn X</strong> (tilts around the red right-pointing axis) and <strong>Turn Y</strong> (rolls around the blue away-pointing axis).
+          </p>
+          <p><strong>Your guess before clicking:</strong> If you do <em>Turn X then Turn Y</em>, versus <em>Turn Y then Turn X</em>, will the book end up in the exact same position?</p>
+          <div class="btn-row">
+            <button class="btn" id="m0-pred-same">Yes — same ending position</button>
+            <button class="btn" id="m0-pred-diff">No — different ending positions</button>
+          </div>
+          <div id="m0-pred-feedback"></div>
+        </div>
+
+        <!-- Step 2: Live 3D Book Playground -->
+        <div class="card card-accent-teal">
+          <h2>2. Try it live: Click to turn the 3D book</h2>
+          <p class="muted small">
+            Every turn uses exact whole numbers (zero decimals, zero trig). Watch the <strong>red arrow</strong> starting at <code>(1, 0, 0)</code> (pointing right).
+          </p>
+
+          <div class="split-grid">
+            <div class="book-stage">
+              <div id="m0-live-book"></div>
+              <div class="history-pill" id="m0-history">Moves: Start</div>
+            </div>
+            <div>
+              <h3>Click a 90&deg; turn</h3>
+              <div class="btn-row">
+                <button class="btn btn-x" id="btn-rx">Turn X (90&deg;)</button>
+                <button class="btn btn-y" id="btn-ry">Turn Y (90&deg;)</button>
+                <button class="btn btn-z" id="btn-rz">Turn Z (90&deg;)</button>
+                <button class="btn" id="btn-reset-book">Reset</button>
+              </div>
+              <p class="small muted">Quick experiments:</p>
+              <div class="btn-row">
+                <button class="btn" id="btn-preset-xy">Run X then Y</button>
+                <button class="btn" id="btn-preset-yx">Run Y then X</button>
+              </div>
+              <div class="banner banner-info small">
+                <strong>Color key:</strong>
+                <span style="color:#0f766e;font-weight:700;">Teal</span> = front cover &middot;
+                <span style="color:#b45309;font-weight:700;">Amber</span> = spine &middot;
+                <span style="color:#be123c;font-weight:700;">Red arrow</span> = original right-edge direction
+              </div>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:22px 0;" />
+
+          <h3>Side-by-side proof: Order 1 vs. Order 2</h3>
+          <p class="small muted">Compare both paths from the exact same starting position:</p>
+          <div id="m0-side-by-side"></div>
+          <div class="banner banner-fail">
+            <strong>What broke:</strong> Order 1 ends with the red arrow pointing <strong>straight down</strong> <code>(0, 0, -1)</code>, while Order 2 ends pointing <strong>away from you</strong> <code>(0, 1, 0)</code>. The two turns <strong>fail to commute</strong> — simply listing which moves happened is no longer enough!
+          </div>
+        </div>
+
+        <!-- Step 3: Interactive Bracket Wheel -->
+        <div class="card">
+          <h2>3. Measuring the leftover: The Bracket <code>[A, B]</code></h2>
+          <p>
+            Instead of giant 90&deg; flips, imagine <strong>tiny rotational nudges</strong> around the x-, y-, and z-axes, called <code>L_x</code>, <code>L_y</code>, and <code>L_z</code>. Each is stored as an exact 3&times;3 grid of <code>-1</code>, <code>0</code>, and <code>1</code>.
+          </p>
+          <p>
+            The <strong>bracket</strong> <code>[A, B] = A&middot;B &minus; B&middot;A</code> measures the exact leftover between doing B then A versus A then B. <strong>Click any pair below to see what leftover pops out!</strong>
+          </p>
+
+          <div class="split-grid">
+            <div>
+              <div class="small muted"><strong>First nudge (A):</strong></div>
+              <div class="btn-row" id="m0-pick-a">
+                <button class="btn btn-x btn-selected" data-axis="x">L_x</button>
+                <button class="btn btn-y" data-axis="y">L_y</button>
+                <button class="btn btn-z" data-axis="z">L_z</button>
+              </div>
+              <div class="small muted"><strong>Second nudge (B):</strong></div>
+              <div class="btn-row" id="m0-pick-b">
+                <button class="btn btn-x" data-axis="x">L_x</button>
+                <button class="btn btn-y btn-selected" data-axis="y">L_y</button>
+                <button class="btn btn-z" data-axis="z">L_z</button>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btn-swap-ab">&#8644; Swap order [B, A]</button>
+              </div>
+              <div id="m0-bracket-verdict"></div>
+            </div>
+            <div class="book-stage" id="m0-wheel-wrap"></div>
+          </div>
+
+          <div id="m0-bracket-grids" class="eq-row"></div>
+        </div>
+
+        <!-- Step 4: Motivation "Why" Check -->
+        <div class="card card-accent-purple">
+          <h2>4. Motivation &ldquo;Why&rdquo; Check (before moving on)</h2>
+          <p>Pause and answer both questions in your own plain words — no formulas needed:</p>
+          <ol>
+            <li><strong>What broke or went missing without this tool?</strong></li>
+            <li><strong>What job does the bracket do when we turn it on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why0">Show plain-English check</button>
+            <button class="btn btn-teal" data-goto="mod1">Continue to Module 1 &rarr;</button>
+          </div>
+          <div id="why0-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Reversing the order of two 3D rotations ends in a completely different orientation, so you can't just list the moves and ignore order.</p>
+            <p style="margin:0;"><strong>(b) Job of the bracket:</strong> The bracket <code>[A, B]</code> captures the exact leftover difference between the two orders — and remarkably, for rotational nudges, that leftover is another clean rotational nudge (with the sign flipping whenever you reverse order).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 1 ==================== -->
+      <section id="panel-mod1" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Module 1 &middot; Matrices &amp; your first graph</div>
+          <h1>Matrices as actions, commutators, and K_2</h1>
+          <p class="lead">
+            <strong>Big question:</strong> What is a matrix actually <em>doing</em>, and how can a two-dot picture become an algebra?<br />
+            <strong>One idea to land:</strong> A matrix is a rule that moves numbers between slots; <code>A&middot;B &minus; B&middot;A</code> measures order-failure all at once.
+          </p>
+        </div>
+
+        <!-- Step 1: Interactive 3-Slot Relay Race -->
+        <div class="card card-accent-teal">
+          <h2>1. Your first graph (K_2) as a 3-slot relay race</h2>
+          <p>
+            Draw two dots <strong>A</strong> and <strong>B</strong> joined by one line: <code>A &mdash; B</code> (the graph <strong>K_2</strong>).
+            Watch what each dot's 3&times;3 grid actually <em>does</em> to a 3-number state <code>(a, b, c)</code>:
+          </p>
+          <ul>
+            <li><strong>Dot B (<code>Y</code>):</strong> passes slot 3 up into slot 2 (and clears everything else).</li>
+            <li><strong>Dot A (<code>X</code>):</strong> passes slot 2 up into slot 1 (and clears everything else).</li>
+            <li><strong>Edge AB (<code>Z</code>):</strong> jumps straight from slot 3 into slot 1!</li>
+          </ul>
+
+          <div class="btn-row" style="align-items:center;">
+            <span class="small"><strong>Starting numbers (a, b, c):</strong></span>
+            <input class="num-input" id="relay-a" type="number" value="2" />
+            <input class="num-input" id="relay-b" type="number" value="5" />
+            <input class="num-input" id="relay-c" type="number" value="9" />
+            <button class="btn btn-teal" id="btn-relay-run">Run Both Orders!</button>
+          </div>
+
+          <div id="m1-relay-visual"></div>
+
+          <div class="banner banner-info small">
+            <strong>Why K_2 works:</strong> Doing <strong>Y then X</strong> relays slot 3 &rarr; slot 2 &rarr; slot 1, so the number in slot 3 survives as <strong>Z</strong> (<code>X&middot;Y = Z</code>). Doing <strong>X then Y</strong> wipes out slot 3 immediately, leaving <strong>0</strong> (<code>Y&middot;X = 0</code>). So the commutator is <code>[X, Y] = X&middot;Y &minus; Y&middot;X = Z</code> — the connecting edge!
+          </div>
+
+          <div id="m1-k2-grids" class="eq-row"></div>
+        </div>
+
+        <!-- Step 2: K_2 vs sl_2 Interactive Contrast -->
+        <div class="card card-accent-purple">
+          <h2>2. Two opposite worlds: Dies out vs. Cycles forever</h2>
+          <p>
+            What happens if you keep taking commutators of the leftover? Click the buttons below to step through both worlds side by side:
+          </p>
+          <div class="split-grid">
+            <div style="border:1.5px solid #99f6e4;border-radius:12px;padding:16px;background:var(--teal-bg);">
+              <h3 style="color:var(--teal);">World 1: K_2 (Heisenberg)</h3>
+              <p class="small muted">3&times;3 strictly upper-triangular grids</p>
+              <div class="btn-row">
+                <button class="btn btn-teal" id="btn-k2-step1">1. Compute [X, Y]</button>
+                <button class="btn" id="btn-k2-step2">2. Compute [X, Z] &amp; [Y, Z]</button>
+              </div>
+              <div id="m1-k2-stepper-out"></div>
+            </div>
+
+            <div style="border:1.5px solid #ddd6fe;border-radius:12px;padding:16px;background:#faf5ff;">
+              <h3 style="color:var(--purple);">World 2: sl_2</h3>
+              <p class="small muted">2&times;2 grids with diagonal summing to 0</p>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btn-sl2-he">[H, E]</button>
+                <button class="btn btn-primary" id="btn-sl2-hf">[H, F]</button>
+                <button class="btn btn-primary" id="btn-sl2-ef">[E, F]</button>
+              </div>
+              <div id="m1-sl2-stepper-out"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Interactive Grid Puzzle (Exercise 4) -->
+        <div class="card card-accent-rose">
+          <h2>3. Hands-on puzzle: Build an &ldquo;invisible&rdquo; move in K_2</h2>
+          <p>
+            Type whole numbers into the 3&times;3 grid below to build <strong>any nonzero strictly upper-triangular matrix <code>M</code></strong> (the gray cells must stay <code>0</code>) that commutes with <strong>both</strong> <code>X</code> and <code>Y</code> — meaning both <code>[M, X]</code> and <code>[M, Y]</code> become all zeros!
+          </p>
+
+          <div class="split-grid">
+            <div>
+              <div class="challenge-grid" id="m1-challenge-grid"></div>
+              <div class="btn-row" style="margin-top:14px;">
+                <button class="btn btn-teal" id="btn-test-challenge">Test my matrix</button>
+                <button class="btn" id="btn-try-id">Try Identity (trap!)</button>
+                <button class="btn" id="btn-try-x">Try X</button>
+                <button class="btn" id="btn-try-5z">Try 5&times;Z</button>
+                <button class="btn" id="btn-clear-challenge">Clear</button>
+              </div>
+            </div>
+            <div>
+              <div class="small muted"><strong>Live commutator check:</strong></div>
+              <div id="m1-challenge-comms" class="eq-row"></div>
+              <div id="m1-challenge-result"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Motivation "Why" Check -->
+        <div class="card card-accent-purple">
+          <h2>4. Motivation &ldquo;Why&rdquo; Check</h2>
+          <p>Answer both questions in your own plain words:</p>
+          <ol>
+            <li><strong>What broke or went missing without matrices, commutators, and our K_2 vs. sl_2 comparison?</strong></li>
+            <li><strong>What job does the commutator <code>A&middot;B &minus; B&middot;A</code> do when we turn it on?</strong></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn" id="btn-toggle-why1">Show plain-English check</button>
+            <a class="btn btn-primary" href="./lab/index.html?path=START_HERE.ipynb" target="_blank" rel="noopener">
+              Explore in Python Lab (JupyterLite) &#8599;
+            </a>
+          </div>
+          <div id="why1-answer" class="why-box" style="display:none;">
+            <p style="margin:0 0 8px;"><strong>(a) What broke:</strong> Checking one point at a time is piecemeal, and we wouldn't see the huge difference between algebras whose leftovers die out immediately (K_2) versus those that cycle forever (sl_2).</p>
+            <p style="margin:0;"><strong>(b) Job of the commutator:</strong> Packaging actions as matrices lets <code>A&middot;B &minus; B&middot;A</code> test order-sensitivity on every state at once — and lets a simple graph picture (<code>A &mdash; B</code>) dictate which moves produce a nonzero leftover.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GLOSSARY ==================== -->
+      <section id="panel-glossary" class="panel">
+        <div class="hero">
+          <div class="eyebrow">Plain-English Reference</div>
+          <h1>Glossary (Why each idea exists)</h1>
+          <p class="lead">Every term is paired with the job it does before its formal definition.</p>
+        </div>
+        <div class="card" id="glossary-list"></div>
+      </section>
+
+      <footer class="footer-note">
+        <span><strong>Lie Algebras from Zero</strong> &middot; Audited under MESHUGAH-1.1 + PED &middot; Exact integer arithmetic only</span>
+        <span>
+          <a href="https://github.com/rrtrytcg/lie-algebras-from-zero" target="_blank" rel="noopener">GitHub Repo</a>
+          &middot;
+          <a href="./lab/index.html?path=smoke_test_pyodide_flint.ipynb" target="_blank" rel="noopener">Day-0 Pyodide/FLINT Test</a>
+        </span>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
