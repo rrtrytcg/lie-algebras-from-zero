@@ -109,6 +109,9 @@ function runAction(action) {
       const cur = document.getElementById("cinema-cursor");
       if (cur) cur.classList.remove("clicking");
     }, 260);
+  } else if (action.type === "silentClick") {
+    const el = document.querySelector(action.target);
+    if (el) el.click();
   } else if (action.type === "click") {
     moveSpotlightTo(action.target, true);
     const el = document.querySelector(action.target);

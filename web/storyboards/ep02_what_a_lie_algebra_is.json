@@ -1,0 +1,119 @@
+{
+  "episode_id": "ep02_what_a_lie_algebra_is",
+  "title": "Lie Algebras from Zero — Episode 2: The Mod-2 Sign Trap & The 3 Rules of a Lie Algebra",
+  "module_tab": "mod2",
+  "voice": "Sulafat",
+  "default_style": "calm, gentle, unhurried, reflective math narrator with a soft warm tone and relaxed pacing",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. The Textbook Detail Everyone Glosses Over",
+      "style": "calm, soft, unhurried opening, warm and quietly intriguing",
+      "narration": "Welcome back to Lie Algebras from Zero. Today we uncover the three rules that define a Lie algebra — and a classic aha moment that even math undergraduates often gloss over. Why do textbooks write x comma x equals zero, instead of the more familiar skew-symmetry rule: x comma y equals minus y comma x? Over ordinary numbers, they look identical. Yet there is a hidden world where one of them breaks wide open.",
+      "caption": "Episode 2 — Why textbooks write [x, x] = 0 instead of [x, y] = −[y, x].",
+      "actions": [
+        { "type": "tab", "value": "mod2" },
+        { "type": "silentClick", "target": "#m2-mode-z" },
+        { "type": "silentClick", "target": "#m2-sl2-z" },
+        { "type": "scroll", "target": "#panel-mod2 .hero", "block": "start" }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b02_over_z_predict",
+      "chapter": "1. Predict First: Whole Numbers vs. Mod 2",
+      "style": "gentle, unhurried, inviting the viewer to pause and think",
+      "narration": "Look at a sneaky fake bracket rule where an element has a nonzero bracket with itself: x comma x equals x. Over whole numbers, both rules catch it immediately, because x plus x equals two x, which cannot be zero unless x is zero. Now pause and predict. What happens if we step into mod-two arithmetic, the field F two, where only zero and one exist and one plus one equals zero — meaning plus one and minus one are the exact same number? Will skew-symmetry still catch our fake bracket?",
+      "caption": "Pause and guess: over F_2 (where +1 = −1), does [x, y] = −[y, x] still stop [x, x] = x?",
+      "actions": [
+        { "type": "scroll", "target": "#m2-mode-z", "block": "center" },
+        { "type": "spotlight", "target": "#m2-trap-output", "at_frac": 0.22 },
+        { "type": "spotlight", "target": "#m2-mode-f2", "at_frac": 0.72 }
+      ],
+      "post_pause": 1.6
+    },
+    {
+      "id": "b03_f2_trap_reveal",
+      "chapter": "2. The Mod-2 Sign Trap (F_2)",
+      "style": "calm, lucid, crisp aha reveal",
+      "narration": "Let's switch to clock arithmetic mod two and watch what happens. Boom: skew-symmetry is completely fooled. Because plus one equals minus one in F two, skew-symmetry collapses into plain symmetry, and the forbidden bracket x comma x equals x slips right past the gate. Strict alternation, x comma x equals zero, is never fooled — and even better, applying it to x plus y automatically forces skew-symmetry in every number system.",
+      "caption": "In F_2, +1 = −1 so skew-symmetry collapses into symmetry — only [x, x] = 0 catches [x, x] = x!",
+      "actions": [
+        { "type": "spotlight", "target": "#m2-mode-f2", "at_frac": 0.06 },
+        { "type": "click", "target": "#m2-mode-f2", "at_frac": 0.16 },
+        { "type": "spotlight", "target": "#m2-trap-output", "at_frac": 0.34 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b04_sl2_predict",
+      "chapter": "3. Characteristic 2 Seed: Watch sl_2 Collapse",
+      "style": "gentle, curious, unhurried invitation to predict",
+      "narration": "And characteristic two does not just matter for textbook axioms — it transforms real Lie algebras. Remember s l two from Episode One? Over whole numbers, H comma E equals two E and H comma F equals minus two F, so s l two cycles forever. Pause and notice those factors of two. What do you think happens to s l two when we reduce every entry mod two?",
+      "caption": "Pause and guess: what happens to [H, E] = 2E and [H, F] = −2F when we switch to mod 2?",
+      "actions": [
+        { "type": "scroll", "target": "#m2-sl2-z", "block": "center" },
+        { "type": "spotlight", "target": "#m2-sl2-mod-out", "at_frac": 0.24 },
+        { "type": "spotlight", "target": "#m2-sl2-f2", "at_frac": 0.72 }
+      ],
+      "post_pause": 1.5
+    },
+    {
+      "id": "b05_sl2_f2_reveal",
+      "chapter": "3. Characteristic 2 Seed: Watch sl_2 Collapse",
+      "style": "calm, fascinated, connecting forward to Part II research",
+      "narration": "Let's view s l two over F two. Both two E and minus two F vanish straight to zero. Suddenly H commutes with both E and F, leaving only E comma F equals H. An algebra that cycled forever over the integers collapses into a Heisenberg-like dead end in characteristic two. Keep this moment in your pocket — when we reach the research bridge in Part Two, characteristic two and three will trigger dramatic structural jumps in graph Lie algebras too.",
+      "caption": "Over F_2, 2E ≡ 0 and −2F ≡ 0 — sl_2 collapses into a Heisenberg-like dead end!",
+      "actions": [
+        { "type": "spotlight", "target": "#m2-sl2-f2", "at_frac": 0.06 },
+        { "type": "click", "target": "#m2-sl2-f2", "at_frac": 0.16 },
+        { "type": "spotlight", "target": "#m2-sl2-mod-out", "at_frac": 0.34 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b06_jacobi_balance",
+      "chapter": "4. The Jacobi Balance Rule",
+      "style": "calm, clear, measured explanation",
+      "narration": "So far we have two rules: bilinearity, which lets us pull out scalars and split sums, and strict alternation, x comma x equals zero. One rule remains: the Jacobi balance identity. Take any three elements, form the three cyclic nested brackets, and add them up. Notice in s l two that the second and third terms are not zero — they are plus two H and minus two H — yet they cancel to exact zero.",
+      "caption": "Jacobi balance: [x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0 (nonzero leftovers cancel!).",
+      "actions": [
+        { "type": "scroll", "target": "#m2-jacobi-out", "block": "center" },
+        { "type": "click", "target": "[data-jac-alg='sl2']", "at_frac": 0.01 },
+        { "type": "spotlight", "target": "#m2-jacobi-out", "at_frac": 0.24 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b07_jacobi_sabotage",
+      "chapter": "5. Sabotaging Jacobi Live",
+      "style": "calm, vivid, crisp contrast",
+      "narration": "Why do we need Jacobi? Let's click Sabotage one sign and flip just one minus sign in s l two. Instantly, two H minus two H becomes two H plus two H — four H, broken. The same thing happens if we tamper with K two: changing a single bracket entry breaks the sum to Z, exposing a self-contradictory table.",
+      "caption": "Flip one sign and Jacobi shatters: sl_2 piles up to 4H ≠ 0, K_2 breaks to Z ≠ 0!",
+      "actions": [
+        { "type": "spotlight", "target": "#m2-sabotage-btn", "at_frac": 0.10 },
+        { "type": "click", "target": "#m2-sabotage-btn", "at_frac": 0.20 },
+        { "type": "spotlight", "target": "#m2-jacobi-out", "at_frac": 0.36 },
+        { "type": "spotlight", "target": "[data-jac-alg='k2']", "at_frac": 0.64 },
+        { "type": "click", "target": "[data-jac-alg='k2']", "at_frac": 0.72 },
+        { "type": "spotlight", "target": "#m2-jacobi-out", "at_frac": 0.84 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b08_why_takeaway",
+      "chapter": "6. The Takeaway & What Comes Next",
+      "style": "warm, calm, unhurried closing",
+      "narration": "Those three rules — bilinearity, strict alternation, and the Jacobi balance identity — are the exact minimal consistency filter of a Lie algebra. They free us from guessing matrices first, while protecting us even in mod-two arithmetic where one equals minus one. In Episode Three, we ask which pieces of an algebra can be safely collapsed to zero without leaking — subalgebras, ideals, and the center. Try springing the mod-two trap and sabotaging Jacobi yourself at the interactive link below.",
+      "caption": "Takeaway: Bilinearity + [x, x] = 0 + Jacobi = exact filter over Z and F_2. Next: Episode 3!",
+      "actions": [
+        { "type": "scroll", "target": "#btn-toggle-why2", "block": "center" },
+        { "type": "spotlight", "target": "#btn-toggle-why2", "at_frac": 0.26 },
+        { "type": "click", "target": "#btn-toggle-why2", "at_frac": 0.38 },
+        { "type": "scroll", "target": "#why2-answer", "block": "end", "at_frac": 0.44 },
+        { "type": "spotlight", "target": "#why2-answer", "at_frac": 0.56 }
+      ],
+      "post_pause": 1.2
+    }
+  ]
+}
