@@ -1,0 +1,323 @@
+{
+  "episode_id": "ep01_matrices_k2",
+  "title": "Lie Algebras from Zero \u2014 Episode 1: Matrices as Actions, Commutators, and K_2",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "total_duration_sec": 289.28,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. From One Arrow to a Matrix",
+      "caption": "Episode 1 \u2014 Packaging actions as matrices, and turning a two-dot graph into an algebra.",
+      "narration": "Welcome back to Lie Algebras from Zero. In Episode Zero, we tested order by watching one red arrow on a flipping book. Checking one arrow at a time works once \u2014 until two moves agree on one direction and secretly disagree on another. Today we package actions as exact whole-number grids called matrices, and turn our very first two-dot graph into an algebra.",
+      "wav_file": "web/audio/ep01_matrices_k2/b01_hook.wav",
+      "start_sec": 0.0,
+      "audio_sec": 25.64,
+      "post_pause_sec": 0.9,
+      "total_sec": 26.54,
+      "actions": [
+        {
+          "type": "tab",
+          "value": "mod1"
+        },
+        {
+          "type": "scroll",
+          "target": "#panel-mod1 .hero",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "b02_primer",
+      "chapter": "1. What a Matrix Actually Does",
+      "caption": "A matrix is an instruction sheet moving numbers between slots; A\u00b7B does B first, then A.",
+      "narration": "Forget scary linear algebra definitions. Think of a matrix as a simple instruction sheet with one row per output slot. In our example X acting on a list a, b, c: row one reads zero, one, zero \u2014 meaning copy slot two into slot one. Rows two and three are all zeros, so they clear out. And multiplying two grids, A times B, simply builds the single grid that does B first, then A.",
+      "wav_file": "web/audio/ep01_matrices_k2/b02_primer.wav",
+      "start_sec": 26.54,
+      "audio_sec": 28.71,
+      "post_pause_sec": 0.9,
+      "total_sec": 29.61,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#panel-mod1 .card",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#panel-mod1 .card .banner",
+          "at_frac": 0.22
+        }
+      ]
+    },
+    {
+      "id": "b03_relay_k2",
+      "chapter": "2. Your First Graph (K_2) as a 3-Slot Relay",
+      "caption": "K_2 3-slot relay: Y then X carries slot 3 \u2192 slot 1 (= Z); X then Y wipes it out (= 0).",
+      "narration": "Now draw two dots, A and B, joined by one line \u2014 the graph K two. Dot B is the grid Y, passing slot three up to slot two. Dot A is X, passing slot two up to slot one. Watch what happens to our three numbers: doing Y first, then X, relays slot three all the way to slot one \u2014 that is the edge Z. Reverse the order, X first then Y, and slot three is wiped out immediately, leaving zero. Watch if we change slot three to seven: seven still survives the first relay, and still vanishes in the reverse order.",
+      "wav_file": "web/audio/ep01_matrices_k2/b03_relay_k2.wav",
+      "start_sec": 56.15,
+      "audio_sec": 42.33,
+      "post_pause_sec": 0.9,
+      "total_sec": 43.23,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m1-relay-visual",
+          "block": "center"
+        },
+        {
+          "type": "setValue",
+          "target": "#relay-c",
+          "value": "9",
+          "at_frac": 0.01
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-relay-visual",
+          "at_frac": 0.24
+        },
+        {
+          "type": "setValue",
+          "target": "#relay-c",
+          "value": "7",
+          "at_frac": 0.72
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-relay-visual",
+          "at_frac": 0.84
+        }
+      ]
+    },
+    {
+      "id": "b04_k2_grids",
+      "chapter": "2. Your First Graph (K_2) as a 3-Slot Relay",
+      "caption": "Graph dictionary: dot A \u2194 X, dot B \u2194 Y, edge AB \u2194 Z = [X, Y] = X\u00b7Y \u2212 Y\u00b7X.",
+      "narration": "Putting the three grids side by side reveals the dictionary from a picture to algebra. Dot A becomes X. Dot B becomes Y. And their commutator, X times Y minus Y times X, equals Z \u2014 the single connecting edge. Every entry on or below the diagonal stays strictly zero, and we never touch a single decimal.",
+      "wav_file": "web/audio/ep01_matrices_k2/b04_k2_grids.wav",
+      "start_sec": 99.38,
+      "audio_sec": 25.4,
+      "post_pause_sec": 0.9,
+      "total_sec": 26.3,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m1-k2-grids",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-k2-grids",
+          "at_frac": 0.16
+        }
+      ]
+    },
+    {
+      "id": "b05_world1_k2",
+      "chapter": "3. Two Opposite Worlds: K_2 Dies Out",
+      "caption": "World 1 (K_2 / Heisenberg): [X, Y] = Z, then [X, Z] = 0 and [Y, Z] = 0 \u2014 dies out!",
+      "narration": "Here is a natural question: what happens if you keep taking commutators of the leftover? In World One, our K two Heisenberg algebra, step one produces the edge Z. Now let's click step two and bracket Z with X and Y. Because Z already pushed everything all the way to slot one, any further step falls off the top. Both commutators drop straight to zero \u2014 a clean dead end.",
+      "wav_file": "web/audio/ep01_matrices_k2/b05_world1_k2.wav",
+      "start_sec": 125.68,
+      "audio_sec": 31.04,
+      "post_pause_sec": 0.9,
+      "total_sec": 31.94,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#btn-k2-step1",
+          "block": "center"
+        },
+        {
+          "type": "click",
+          "target": "#btn-k2-step1",
+          "at_frac": 0.02
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-k2-stepper-out",
+          "at_frac": 0.26
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-k2-step2",
+          "at_frac": 0.46
+        },
+        {
+          "type": "click",
+          "target": "#btn-k2-step2",
+          "at_frac": 0.56
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-k2-stepper-out",
+          "at_frac": 0.78
+        }
+      ]
+    },
+    {
+      "id": "b06_world2_sl2",
+      "chapter": "4. Two Opposite Worlds: sl_2 Cycles Forever",
+      "caption": "World 2 (sl_2): [H, E] = 2E, [H, F] = \u22122F, [E, F] = H \u2014 cycles forever!",
+      "narration": "Does every algebra die out like that? Look at World Two: s l two, the two-by-two grids whose diagonal entries add to zero. Bracketing H and E gives two E. Bracketing H and F gives minus two F. And bracketing E and F hands us right back H. Unlike K two, s l two feeds back into itself forever and never dies to zero.",
+      "wav_file": "web/audio/ep01_matrices_k2/b06_world2_sl2.wav",
+      "start_sec": 157.62,
+      "audio_sec": 28.47,
+      "post_pause_sec": 1.0,
+      "total_sec": 29.47,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#btn-sl2-he",
+          "at_frac": 0.24
+        },
+        {
+          "type": "click",
+          "target": "#btn-sl2-he",
+          "at_frac": 0.34
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-sl2-hf",
+          "at_frac": 0.48
+        },
+        {
+          "type": "click",
+          "target": "#btn-sl2-hf",
+          "at_frac": 0.56
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-sl2-ef",
+          "at_frac": 0.68
+        },
+        {
+          "type": "click",
+          "target": "#btn-sl2-ef",
+          "at_frac": 0.76
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-sl2-stepper-out",
+          "at_frac": 0.88
+        }
+      ]
+    },
+    {
+      "id": "b07_puzzle_predict",
+      "chapter": "5. Predict First: The Invisible Move Puzzle",
+      "caption": "Pause and guess: which nonzero strictly upper-triangular grid commutes with both X and Y?",
+      "narration": "Before we reveal the puzzle answer, take a quiet moment to predict. Look at this three-by-three grid inside K two, where all gray cells must stay zero. Right now it holds X, which fails because X does not commute with Y. Can you guess a nonzero grid inside K two that commutes with both X and Y? And what about the identity matrix \u2014 would that work, or is it a trap?",
+      "wav_file": "web/audio/ep01_matrices_k2/b07_puzzle_predict.wav",
+      "start_sec": 187.09,
+      "audio_sec": 34.09,
+      "post_pause_sec": 1.6,
+      "total_sec": 35.69,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m1-challenge-grid",
+          "block": "center"
+        },
+        {
+          "type": "click",
+          "target": "#btn-try-x",
+          "at_frac": 0.01
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-challenge-grid",
+          "at_frac": 0.28
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-try-id",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "b08_puzzle_reveal",
+      "chapter": "5. Predict First: The Invisible Move Puzzle",
+      "caption": "Identity breaks the diagonal rule; 5\u00b7Z passes \u2014 multiples of Z commute with everything in K_2!",
+      "narration": "Let's test the identity matrix first. It commutes with everything, yes \u2014 but its ones sit on the forbidden diagonal, so it is outside K two. Now let's try five times Z, sitting cleanly in the top-right corner. Both commutators vanish to all zeros, and every gray cell stays zero. Any nonzero multiple of the edge Z is an invisible move that commutes with the entire algebra.",
+      "wav_file": "web/audio/ep01_matrices_k2/b08_puzzle_reveal.wav",
+      "start_sec": 222.78,
+      "audio_sec": 30.29,
+      "post_pause_sec": 0.9,
+      "total_sec": 31.19,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#btn-try-id",
+          "at_frac": 0.06
+        },
+        {
+          "type": "click",
+          "target": "#btn-try-id",
+          "at_frac": 0.16
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-challenge-result",
+          "at_frac": 0.3
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-try-5z",
+          "at_frac": 0.5
+        },
+        {
+          "type": "click",
+          "target": "#btn-try-5z",
+          "at_frac": 0.6
+        },
+        {
+          "type": "spotlight",
+          "target": "#m1-challenge-result",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "b09_why_takeaway",
+      "chapter": "6. The Takeaway & What Comes Next",
+      "caption": "Takeaway: [A, B] = AB \u2212 BA tests all states at once & separates K_2 from sl_2. Next: Episode 2!",
+      "narration": "That brings Module One together. Packaging actions as matrices lets A times B minus B times A test order-sensitivity on every state at once \u2014 and already separates worlds that die out like K two from worlds that cycle forever like s l two. In Episode Two, we discover the three exact rules of a Lie algebra, and spring a surprising mod-two sign trap. Try the relay race and puzzle yourself at the interactive link below.",
+      "wav_file": "web/audio/ep01_matrices_k2/b09_why_takeaway.wav",
+      "start_sec": 253.97,
+      "audio_sec": 34.11,
+      "post_pause_sec": 1.2,
+      "total_sec": 35.31,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#btn-toggle-why1",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-toggle-why1",
+          "at_frac": 0.28
+        },
+        {
+          "type": "click",
+          "target": "#btn-toggle-why1",
+          "at_frac": 0.4
+        },
+        {
+          "type": "scroll",
+          "target": "#why1-answer",
+          "block": "end",
+          "at_frac": 0.46
+        },
+        {
+          "type": "spotlight",
+          "target": "#why1-answer",
+          "at_frac": 0.56
+        }
+      ]
+    }
+  ]
+}

@@ -901,13 +901,25 @@ body.cinema-mode .container {
 }
 body.record-mode .topbar,
 body.record-mode .footer-note,
-body.record-mode #cinema-controls {
+body.record-mode #cinema-controls,
+body.record-mode [data-watch-storyboard] {
   display: none !important;
 }
+body.record-mode #cinema-bar {
+  top: 0;
+  bottom: auto;
+  border-top: none;
+  border-bottom: 2px solid var(--teal);
+  padding: 12px 28px;
+}
 body.record-mode .container {
-  max-width: 1020px;
-  padding-top: 20px;
-  padding-bottom: 135px;
+  max-width: 1040px;
+  padding-top: 98px;
+  padding-bottom: 130px;
+}
+body.record-mode .hero,
+body.record-mode .card {
+  scroll-margin-top: 98px;
 }
 
 .cinema-bar-inner {

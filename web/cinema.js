@@ -98,6 +98,17 @@ function runAction(action) {
     }
   } else if (action.type === "spotlight") {
     moveSpotlightTo(action.target, false);
+  } else if (action.type === "setValue") {
+    moveSpotlightTo(action.target, true);
+    const el = document.querySelector(action.target);
+    if (el) {
+      el.value = String(action.value ?? "");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    setTimeout(() => {
+      const cur = document.getElementById("cinema-cursor");
+      if (cur) cur.classList.remove("clicking");
+    }, 260);
   } else if (action.type === "click") {
     moveSpotlightTo(action.target, true);
     const el = document.querySelector(action.target);
@@ -261,5 +272,7 @@ const params = new URLSearchParams(window.location.search);
 if (params.get("record") === "1") {
   window.__CINEMA__.enterRecordMode();
 } else if (params.get("cinema") === "1") {
-  enterCinemaMode(DEFAULT_STORYBOARD, false);
+  const ep = params.get("ep");
+  const sbPath = ep ? `./storyboards/${ep}.json` : DEFAULT_STORYBOARD;
+  enterCinemaMode(sbPath, false);
 }
