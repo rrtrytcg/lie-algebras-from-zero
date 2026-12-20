@@ -1,0 +1,261 @@
+{
+  "episode_id": "ep03_ideals_and_center",
+  "title": "Lie Algebras from Zero \u2014 Episode 3: Subalgebras, Ideals, Quotients, and the Center",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "total_duration_sec": 271.81,
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. What Can You Safely Collapse to Zero?",
+      "caption": "Episode 3 \u2014 Which pieces can you safely collapse to zero (ideals), and which are invisible (center)?",
+      "narration": "Welcome back to Lie Algebras from Zero. In Episode Two, we learned the three exact rules of a Lie algebra \u2014 including why strict alternation saves us in mod-two arithmetic. Now imagine you have a large algebra and want to simplify it by collapsing one piece straight to zero. That raises two sharp questions: which pieces can you safely erase without breaking the bracket, and which elements are completely invisible to the bracket?",
+      "wav_file": "web/audio/ep03_ideals_and_center/b01_hook.wav",
+      "start_sec": 0.0,
+      "audio_sec": 28.91,
+      "post_pause_sec": 0.9,
+      "total_sec": 29.81,
+      "actions": [
+        {
+          "type": "tab",
+          "value": "mod3"
+        },
+        {
+          "type": "silentClick",
+          "target": "#m3-preset-p3-leak"
+        },
+        {
+          "type": "silentClick",
+          "target": "[data-c-alg='p3']"
+        },
+        {
+          "type": "scroll",
+          "target": "#panel-mod3 .hero",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "b02_p3_leak",
+      "chapter": "1. Meet P_3 & Watch a Subset Leak",
+      "caption": "P_3 (A \u2014 B \u2014 C): {A} is a subalgebra, yet [B, A] = \u2212e_AB leaks outside \u2014 not an ideal!",
+      "narration": "Meet our next graph: the three-dot path P three \u2014 A connected to B connected to C. It has five basis elements: three dots A, B, C, and two connecting edges, e A B and e B C. Right now we tried collapsing just the single dot A to zero. A by itself is a valid subalgebra \u2014 bracketing A with A stays zero. Yet watch the ideal check below: it leaks! Bracketing B from outside with A spits out minus e A B, which lies outside our subset.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b02_p3_leak.wav",
+      "start_sec": 29.81,
+      "audio_sec": 40.13,
+      "post_pause_sec": 0.9,
+      "total_sec": 41.03,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m3-graph-svg",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-graph-svg",
+          "at_frac": 0.14
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-ideal-verdict",
+          "at_frac": 0.6
+        }
+      ]
+    },
+    {
+      "id": "b03_p3_ideal_predict",
+      "chapter": "2. Predict First: Plugging the Leak",
+      "caption": "Pause and guess: what must you add to {A} so external brackets can no longer escape?",
+      "narration": "Take a quiet moment to predict how to plug that leak. If dot A is inside our collapsed piece, and bracketing with B keeps producing the touching edge e A B, what must we add to our subset so every external bracket stays trapped inside?",
+      "wav_file": "web/audio/ep03_ideals_and_center/b03_p3_ideal_predict.wav",
+      "start_sec": 70.84,
+      "audio_sec": 21.91,
+      "post_pause_sec": 1.6,
+      "total_sec": 23.51,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#m3-graph-svg",
+          "at_frac": 0.22
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-preset-p3-ideal",
+          "at_frac": 0.74
+        }
+      ]
+    },
+    {
+      "id": "b04_p3_ideal_reveal",
+      "chapter": "2. Predict First: Plugging the Leak",
+      "caption": "{A, e_AB} absorbs all external brackets \u2192 valid ideal! Rule: every vertex brings its touching edges.",
+      "narration": "Let's add the touching edge e A B and test A together with e A B. Immediately both checks turn green: every bracket from anywhere in P three lands right back inside our set. That absorbing property is the definition of an ideal \u2014 and collapsing an ideal to zero yields a clean, valid quotient algebra. On any graph, the visual rule is unforgettable: every vertex in an ideal must bring along all of its touching edges.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b04_p3_ideal_reveal.wav",
+      "start_sec": 94.35,
+      "audio_sec": 34.43,
+      "post_pause_sec": 0.9,
+      "total_sec": 35.33,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#m3-preset-p3-ideal",
+          "at_frac": 0.06
+        },
+        {
+          "type": "click",
+          "target": "#m3-preset-p3-ideal",
+          "at_frac": 0.16
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-ideal-verdict",
+          "at_frac": 0.4
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-graph-svg",
+          "at_frac": 0.74
+        }
+      ]
+    },
+    {
+      "id": "b05_sl2_trap",
+      "chapter": "3. The Classic Subalgebra Trap in sl_2",
+      "caption": "Subalgebra trap: {H, E} in sl_2 is closed internally ([H, E] = 2E), yet [F, H] = 2F leaks out!",
+      "narration": "Now test the classic trap in s l two over the integers: pick H and E. On its own, H and E looks completely self-contained \u2014 H comma E equals two E, staying inside the pair. So H and E is a genuine subalgebra. Yet try collapsing H and E to zero while keeping F outside: F comma H equals two F, which explodes right back into F! Over the integers, s l two refuses to break apart into any smaller proper ideal.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b05_sl2_trap.wav",
+      "start_sec": 129.68,
+      "audio_sec": 32.55,
+      "post_pause_sec": 1.0,
+      "total_sec": 33.55,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "#m3-preset-sl2-trap",
+          "at_frac": 0.08
+        },
+        {
+          "type": "click",
+          "target": "#m3-preset-sl2-trap",
+          "at_frac": 0.18
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-ideal-verdict",
+          "at_frac": 0.44
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-graph-svg",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "b06_center_p3",
+      "chapter": "4. The Center: Invisible Elements",
+      "caption": "Center of P_3 = {e_AB, e_BC} \u2014 every entry in their rows is 0 (invisible to the bracket!).",
+      "narration": "One special ideal lives inside every Lie algebra: the center \u2014 the collection of elements whose bracket with everything is zero. Look at the multiplication table of P three. Row A is active because A comma B equals e A B. Now click down to row e A B. Every single entry across the entire row is zero. Both edges e A B and e B C are completely invisible to the bracket \u2014 together they form the center of P three.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b06_center_p3.wav",
+      "start_sec": 163.23,
+      "audio_sec": 36.38,
+      "post_pause_sec": 0.9,
+      "total_sec": 37.28,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#m3-center-table",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-center-row-explain",
+          "at_frac": 0.24
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-center-table [data-row-idx='3']",
+          "at_frac": 0.48
+        },
+        {
+          "type": "click",
+          "target": "#m3-center-table [data-row-idx='3']",
+          "at_frac": 0.58
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-center-row-explain",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "b07_center_sl2",
+      "chapter": "5. Comparing Centers: P_3 vs. sl_2",
+      "caption": "Center of sl_2 (over Z) = {0} (trivial) \u2014 no nonzero element commutes with everything!",
+      "narration": "What about s l two? Pause for a moment: does any nonzero element of s l two over the integers commute with everything? Let's switch the scanner to s l two. Not a single all-zero row appears \u2014 H, E, and F each spark nonzero brackets with the others. So the center of s l two is trivial, just zero, contrasting sharply with the two-dimensional edge center of P three.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b07_center_sl2.wav",
+      "start_sec": 200.51,
+      "audio_sec": 30.06,
+      "post_pause_sec": 1.0,
+      "total_sec": 31.06,
+      "actions": [
+        {
+          "type": "spotlight",
+          "target": "[data-c-alg='sl2']",
+          "at_frac": 0.28
+        },
+        {
+          "type": "click",
+          "target": "[data-c-alg='sl2']",
+          "at_frac": 0.44
+        },
+        {
+          "type": "spotlight",
+          "target": "#m3-center-table",
+          "at_frac": 0.62
+        }
+      ]
+    },
+    {
+      "id": "b08_why_takeaway",
+      "chapter": "6. The Takeaway & What Comes Next",
+      "caption": "Takeaway: Ideals absorb external brackets (safe quotients); center = invisible moves. Next: Episode 4!",
+      "narration": "That locks in the intuition of Module Three. A subalgebra only protects brackets inside itself, so collapsing it can leak and break the outside algebra. An ideal absorbs brackets from the entire algebra so quotients stay consistent, while the center pinpoints every invisible element. In Episode Four, we build two descending bracket ladders \u2014 the derived and lower central series \u2014 to measure exactly how far any algebra sits from commutative. Try building ideals and scanning centers yourself at the interactive link below.",
+      "wav_file": "web/audio/ep03_ideals_and_center/b08_why_takeaway.wav",
+      "start_sec": 231.57,
+      "audio_sec": 39.04,
+      "post_pause_sec": 1.2,
+      "total_sec": 40.24,
+      "actions": [
+        {
+          "type": "scroll",
+          "target": "#btn-toggle-why3",
+          "block": "center"
+        },
+        {
+          "type": "spotlight",
+          "target": "#btn-toggle-why3",
+          "at_frac": 0.26
+        },
+        {
+          "type": "click",
+          "target": "#btn-toggle-why3",
+          "at_frac": 0.38
+        },
+        {
+          "type": "scroll",
+          "target": "#why3-answer",
+          "block": "end",
+          "at_frac": 0.44
+        },
+        {
+          "type": "spotlight",
+          "target": "#why3-answer",
+          "at_frac": 0.56
+        }
+      ]
+    }
+  ]
+}

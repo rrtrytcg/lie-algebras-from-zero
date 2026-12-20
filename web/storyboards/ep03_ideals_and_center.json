@@ -1,0 +1,119 @@
+{
+  "episode_id": "ep03_ideals_and_center",
+  "title": "Lie Algebras from Zero — Episode 3: Subalgebras, Ideals, Quotients, and the Center",
+  "module_tab": "mod3",
+  "voice": "Sulafat",
+  "default_style": "calm, gentle, unhurried, reflective math narrator with a soft warm tone and relaxed pacing",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. What Can You Safely Collapse to Zero?",
+      "style": "calm, soft, unhurried opening, warm and reflective",
+      "narration": "Welcome back to Lie Algebras from Zero. In Episode Two, we learned the three exact rules of a Lie algebra — including why strict alternation saves us in mod-two arithmetic. Now imagine you have a large algebra and want to simplify it by collapsing one piece straight to zero. That raises two sharp questions: which pieces can you safely erase without breaking the bracket, and which elements are completely invisible to the bracket?",
+      "caption": "Episode 3 — Which pieces can you safely collapse to zero (ideals), and which are invisible (center)?",
+      "actions": [
+        { "type": "tab", "value": "mod3" },
+        { "type": "silentClick", "target": "#m3-preset-p3-leak" },
+        { "type": "silentClick", "target": "[data-c-alg='p3']" },
+        { "type": "scroll", "target": "#panel-mod3 .hero", "block": "start" }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b02_p3_leak",
+      "chapter": "1. Meet P_3 & Watch a Subset Leak",
+      "style": "calm, lucid, visual demonstration",
+      "narration": "Meet our next graph: the three-dot path P three — A connected to B connected to C. It has five basis elements: three dots A, B, C, and two connecting edges, e A B and e B C. Right now we tried collapsing just the single dot A to zero. A by itself is a valid subalgebra — bracketing A with A stays zero. Yet watch the ideal check below: it leaks! Bracketing B from outside with A spits out minus e A B, which lies outside our subset.",
+      "caption": "P_3 (A — B — C): {A} is a subalgebra, yet [B, A] = −e_AB leaks outside — not an ideal!",
+      "actions": [
+        { "type": "scroll", "target": "#m3-graph-svg", "block": "center" },
+        { "type": "spotlight", "target": "#m3-graph-svg", "at_frac": 0.14 },
+        { "type": "spotlight", "target": "#m3-ideal-verdict", "at_frac": 0.60 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b03_p3_ideal_predict",
+      "chapter": "2. Predict First: Plugging the Leak",
+      "style": "gentle, unhurried, inviting the viewer to pause and think",
+      "narration": "Take a quiet moment to predict how to plug that leak. If dot A is inside our collapsed piece, and bracketing with B keeps producing the touching edge e A B, what must we add to our subset so every external bracket stays trapped inside?",
+      "caption": "Pause and guess: what must you add to {A} so external brackets can no longer escape?",
+      "actions": [
+        { "type": "spotlight", "target": "#m3-graph-svg", "at_frac": 0.22 },
+        { "type": "spotlight", "target": "#m3-preset-p3-ideal", "at_frac": 0.74 }
+      ],
+      "post_pause": 1.6
+    },
+    {
+      "id": "b04_p3_ideal_reveal",
+      "chapter": "2. Predict First: Plugging the Leak",
+      "style": "calm, clear, quietly satisfying reveal",
+      "narration": "Let's add the touching edge e A B and test A together with e A B. Immediately both checks turn green: every bracket from anywhere in P three lands right back inside our set. That absorbing property is the definition of an ideal — and collapsing an ideal to zero yields a clean, valid quotient algebra. On any graph, the visual rule is unforgettable: every vertex in an ideal must bring along all of its touching edges.",
+      "caption": "{A, e_AB} absorbs all external brackets → valid ideal! Rule: every vertex brings its touching edges.",
+      "actions": [
+        { "type": "spotlight", "target": "#m3-preset-p3-ideal", "at_frac": 0.06 },
+        { "type": "click", "target": "#m3-preset-p3-ideal", "at_frac": 0.16 },
+        { "type": "spotlight", "target": "#m3-ideal-verdict", "at_frac": 0.40 },
+        { "type": "spotlight", "target": "#m3-graph-svg", "at_frac": 0.74 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b05_sl2_trap",
+      "chapter": "3. The Classic Subalgebra Trap in sl_2",
+      "style": "calm, crisp, contrasting reveal",
+      "narration": "Now test the classic trap in s l two over the integers: pick H and E. On its own, H and E looks completely self-contained — H comma E equals two E, staying inside the pair. So H and E is a genuine subalgebra. Yet try collapsing H and E to zero while keeping F outside: F comma H equals two F, which explodes right back into F! Over the integers, s l two refuses to break apart into any smaller proper ideal.",
+      "caption": "Subalgebra trap: {H, E} in sl_2 is closed internally ([H, E] = 2E), yet [F, H] = 2F leaks out!",
+      "actions": [
+        { "type": "spotlight", "target": "#m3-preset-sl2-trap", "at_frac": 0.08 },
+        { "type": "click", "target": "#m3-preset-sl2-trap", "at_frac": 0.18 },
+        { "type": "spotlight", "target": "#m3-ideal-verdict", "at_frac": 0.44 },
+        { "type": "spotlight", "target": "#m3-graph-svg", "at_frac": 0.76 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b06_center_p3",
+      "chapter": "4. The Center: Invisible Elements",
+      "style": "calm, steady, insightful walkthrough",
+      "narration": "One special ideal lives inside every Lie algebra: the center — the collection of elements whose bracket with everything is zero. Look at the multiplication table of P three. Row A is active because A comma B equals e A B. Now click down to row e A B. Every single entry across the entire row is zero. Both edges e A B and e B C are completely invisible to the bracket — together they form the center of P three.",
+      "caption": "Center of P_3 = {e_AB, e_BC} — every entry in their rows is 0 (invisible to the bracket!).",
+      "actions": [
+        { "type": "scroll", "target": "#m3-center-table", "block": "center" },
+        { "type": "spotlight", "target": "#m3-center-row-explain", "at_frac": 0.24 },
+        { "type": "spotlight", "target": "#m3-center-table [data-row-idx='3']", "at_frac": 0.48 },
+        { "type": "click", "target": "#m3-center-table [data-row-idx='3']", "at_frac": 0.58 },
+        { "type": "spotlight", "target": "#m3-center-row-explain", "at_frac": 0.76 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b07_center_sl2",
+      "chapter": "5. Comparing Centers: P_3 vs. sl_2",
+      "style": "gentle, curious pause followed by crisp comparison",
+      "narration": "What about s l two? Pause for a moment: does any nonzero element of s l two over the integers commute with everything? Let's switch the scanner to s l two. Not a single all-zero row appears — H, E, and F each spark nonzero brackets with the others. So the center of s l two is trivial, just zero, contrasting sharply with the two-dimensional edge center of P three.",
+      "caption": "Center of sl_2 (over Z) = {0} (trivial) — no nonzero element commutes with everything!",
+      "actions": [
+        { "type": "spotlight", "target": "[data-c-alg='sl2']", "at_frac": 0.28 },
+        { "type": "click", "target": "[data-c-alg='sl2']", "at_frac": 0.44 },
+        { "type": "spotlight", "target": "#m3-center-table", "at_frac": 0.62 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b08_why_takeaway",
+      "chapter": "6. The Takeaway & What Comes Next",
+      "style": "warm, calm, unhurried closing",
+      "narration": "That locks in the intuition of Module Three. A subalgebra only protects brackets inside itself, so collapsing it can leak and break the outside algebra. An ideal absorbs brackets from the entire algebra so quotients stay consistent, while the center pinpoints every invisible element. In Episode Four, we build two descending bracket ladders — the derived and lower central series — to measure exactly how far any algebra sits from commutative. Try building ideals and scanning centers yourself at the interactive link below.",
+      "caption": "Takeaway: Ideals absorb external brackets (safe quotients); center = invisible moves. Next: Episode 4!",
+      "actions": [
+        { "type": "scroll", "target": "#btn-toggle-why3", "block": "center" },
+        { "type": "spotlight", "target": "#btn-toggle-why3", "at_frac": 0.26 },
+        { "type": "click", "target": "#btn-toggle-why3", "at_frac": 0.38 },
+        { "type": "scroll", "target": "#why3-answer", "block": "end", "at_frac": 0.44 },
+        { "type": "spotlight", "target": "#why3-answer", "at_frac": 0.56 }
+      ],
+      "post_pause": 1.2
+    }
+  ]
+}
