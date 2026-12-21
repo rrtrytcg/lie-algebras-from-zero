@@ -1,0 +1,102 @@
+{
+  "episode_id": "ep04_derived_lower_central_series",
+  "title": "Lie Algebras from Zero — Episode 4: Solvable vs. Nilpotent (Derived & Lower Central Series)",
+  "module_tab": "mod4",
+  "voice": "Sulafat",
+  "default_style": "calm, gentle, unhurried, reflective math narrator with a soft warm tone and relaxed pacing",
+  "beats": [
+    {
+      "id": "b01_hook",
+      "chapter": "0. Beyond Commutes vs. Doesn't",
+      "style": "calm, soft, unhurried opening, warm and reflective",
+      "narration": "Welcome back to Lie Algebras from Zero. By now we have met K two, P three, the pair H and E, and s l two. Simply calling all four non-commutative hides a huge structural gulf. Some die out to zero in two steps, some never shrink at all, and one lives right in between. Today we build two descending bracket ladders to measure exactly how far any Lie algebra sits from commutative.",
+      "caption": "Episode 4 — Two descending bracket ladders separate nilpotent algebras from merely solvable ones.",
+      "actions": [
+        { "type": "tab", "value": "mod4" },
+        { "type": "silentClick", "target": "[data-m4-alg='k2']" },
+        { "type": "scroll", "target": "#panel-mod4 .hero", "block": "start" }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b02_two_ladders_k2_p3",
+      "chapter": "1. The Two Bracket Ladders on K_2 & P_3",
+      "style": "calm, clear, structured walkthrough",
+      "narration": "Look at our two rulers side by side on K two. On the left is the derived series: at every rung, you bracket the leftover with itself. If this ladder hits zero, we call the algebra solvable. On the right is the stricter lower central series: you keep bracketing with the entire algebra. If this ladder hits zero, we call it nilpotent. In K two, both ladders drop from three directions to one to zero. Let's click P three: again, both ladders drop cleanly from five directions to two edges to zero — two-step nilpotent.",
+      "caption": "Derived series brackets with itself (solvable); lower central brackets with all of g (nilpotent).",
+      "actions": [
+        { "type": "scroll", "target": "#m4-rulers-out", "block": "center" },
+        { "type": "spotlight", "target": "#m4-rulers-out", "at_frac": 0.16 },
+        { "type": "spotlight", "target": "[data-m4-alg='p3']", "at_frac": 0.68 },
+        { "type": "click", "target": "[data-m4-alg='p3']", "at_frac": 0.76 },
+        { "type": "spotlight", "target": "#m4-rulers-out", "at_frac": 0.86 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b03_b2_predict",
+      "chapter": "2. Predict First: The B_2 Split",
+      "style": "gentle, unhurried, inviting the viewer to pause and think",
+      "narration": "Now comes the classic question every algebra student wonders: why do we need both ladders? Pause and test B two — the two-dimensional subalgebra spanned by H and E from Episode Three, where H comma E equals two E. After step one, both ladders shrink to the single direction E. Now predict what happens at step two: on the left ladder we bracket E with itself, while on the right ladder we bracket E with the whole algebra, including H. Will both ladders reach zero, or will they split apart?",
+      "caption": "Pause and guess on B_2 = span(H, E): after step 1 gives {E}, do both ladders reach {0}?",
+      "actions": [
+        { "type": "spotlight", "target": "[data-m4-alg='b2']", "at_frac": 0.24 },
+        { "type": "spotlight", "target": "#m4-rulers-out", "at_frac": 0.68 }
+      ],
+      "post_pause": 1.6
+    },
+    {
+      "id": "b04_b2_reveal",
+      "chapter": "2. Predict First: The B_2 Split",
+      "style": "calm, lucid aha reveal",
+      "narration": "Let's click B two and watch the split happen live. On the left, bracketing E with itself gives exact zero — so the derived series hits zero at step two: B two is solvable. Yet on the right, keeping H in play means H comma E equals two E regenerates E forever! The lower central series gets stuck at dimension one and never hits zero. Every nilpotent algebra is solvable, yet B two proves that solvable does not imply nilpotent.",
+      "caption": "B_2 splits the two rulers: Solvable (derived hits {0}), yet NOT nilpotent ([H, E] = 2E repeats forever)!",
+      "actions": [
+        { "type": "spotlight", "target": "[data-m4-alg='b2']", "at_frac": 0.06 },
+        { "type": "click", "target": "[data-m4-alg='b2']", "at_frac": 0.16 },
+        { "type": "spotlight", "target": "#m4-rulers-out", "at_frac": 0.34 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b05_sl2_extreme",
+      "chapter": "3. The Opposite Extreme: sl_2",
+      "style": "calm, crisp contrast",
+      "narration": "And what sits at the opposite extreme? Let's click s l two over the integers. Because H, E, and F endlessly regenerate one another, every single rung on both ladders stays stuck at three directions forever. So s l two is neither solvable nor nilpotent — completing our three-tier map from abelian and nilpotent, through solvable, out to simple.",
+      "caption": "sl_2 (over Z): both ladders stay stuck at dim 3 forever — neither solvable nor nilpotent!",
+      "actions": [
+        { "type": "spotlight", "target": "[data-m4-alg='sl2']", "at_frac": 0.12 },
+        { "type": "click", "target": "[data-m4-alg='sl2']", "at_frac": 0.22 },
+        { "type": "spotlight", "target": "#m4-rulers-out", "at_frac": 0.42 }
+      ],
+      "post_pause": 0.9
+    },
+    {
+      "id": "b06_twostep_gift",
+      "chapter": "4. The 2-Step Gift: Free Jacobi",
+      "style": "calm, quietly delighted insight",
+      "narration": "Before we wrap up, notice one extraordinary gift of two-step nilpotent algebras like K two and P three. When the lower central series drops to zero at step two, every single double bracket vanishes on its own. That means all three terms of the Jacobi balance rule are individually zero: zero plus zero plus zero equals zero — automatically, for every triple, without checking a single equation! That is the exact doorway to Episode Five: any graph picture at all becomes a guaranteed valid Lie algebra.",
+      "caption": "2-step nilpotent ([g, [g, g]] = 0) ⇒ Jacobi is 0 + 0 + 0 = 0 automatically for every graph!",
+      "actions": [
+        { "type": "scroll", "target": "#panel-mod4 .card-accent-purple", "block": "center" },
+        { "type": "spotlight", "target": "#panel-mod4 .card-accent-purple .banner-pass", "at_frac": 0.24 }
+      ],
+      "post_pause": 1.0
+    },
+    {
+      "id": "b07_why_takeaway",
+      "chapter": "5. The Takeaway & What Comes Next",
+      "style": "warm, calm, unhurried closing",
+      "narration": "That completes Module Four. Simply asking whether an algebra commutes misses the sharp separation between K two dying in two steps, B two splitting the two rulers, and s l two cycling forever. The derived and lower central series measure that distance cleanly — and two-step nilpotency hands us the Jacobi identity for free. In Episode Five, we draw arbitrary graphs on screen to build exact graph Lie algebras n sub G and finish Part One. Try stepping through all five algebras yourself at the interactive link below.",
+      "caption": "Takeaway: Two rulers separate nilpotent, solvable, and simple — and 2-step gives Jacobi free. Next: Ep. 5!",
+      "actions": [
+        { "type": "scroll", "target": "#btn-toggle-why4", "block": "center" },
+        { "type": "spotlight", "target": "#btn-toggle-why4", "at_frac": 0.26 },
+        { "type": "click", "target": "#btn-toggle-why4", "at_frac": 0.38 },
+        { "type": "scroll", "target": "#why4-answer", "block": "end", "at_frac": 0.44 },
+        { "type": "spotlight", "target": "#why4-answer", "at_frac": 0.56 }
+      ],
+      "post_pause": 1.2
+    }
+  ]
+}
